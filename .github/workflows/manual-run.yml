@@ -1,0 +1,46 @@
+name: NEXUS-NET Manual Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      subnet:
+        description: "Private network address"
+        required: true
+        default: "192.168.1.0/24"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install project
+        run: |
+          python -m pip install -e ".[test]"
+
+      - name: Run tests
+        run: pytest
+
+      - name: Validate network
+        env:
+          SUBNET: ${{ inputs.subnet }}
+        run: |
+          python - <<'PY'
+          import os
+          from nexus.discovery import validate_subnet
+
+          network = validate_subnet(os.environ["SUBNET"])
+          print("Network:", network)
+          print("Addresses:", network.num_addresses)
+          print("Validation successful")
+          PY
+
+      - name: Display project signature
+        run: nexus --signature
