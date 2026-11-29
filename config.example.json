@@ -1,0 +1,14 @@
+{
+  "network": {
+    "subnet": "192.168.1.0/24",
+    "timeout": 2,
+    "max_hosts": 254
+  },
+  "discovery": {
+    "enabled": true,
+    "ports": [22, 80, 443]
+  },
+  "authorization": {
+    "required": true
+  }
+}
