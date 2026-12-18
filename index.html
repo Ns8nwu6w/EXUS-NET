@@ -4,51 +4,78 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
+<meta name="description" content="NEXUS-NET: حاسبة وأداة تشخيص للشبكات الخاصة المصرح بفحصها.">
 <title>NEXUS-NET</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:24px;
- background:#101827;color:#edf4ff;
- font-family:Arial,sans-serif;
-}
-header{display:flex;justify-content:space-between;align-items:center}
-h1{color:#55d6be;font-size:30px}
-button,input{font:inherit;border-radius:10px;padding:13px}
-button{border:0;background:#55d6be;color:#101827;font-weight:bold}
-.card{
- background:#1c293b;padding:20px;
- border-radius:16px;margin-top:22px;
-}
-input{width:100%;margin:12px 0;background:#101827;color:white;border:1px solid #52647b}
-p{line-height:1.7;color:#c4d2e3}
-#result{overflow-wrap:anywhere}
+body{margin:0;padding:24px;background:#101827;color:#edf4ff;font-family:system-ui,Arial,sans-serif}
+main{max-width:860px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1{color:#55d6be;font-size:clamp(28px,6vw,42px);margin:0}
+button,input{font:inherit;border-radius:12px;padding:13px 16px}
+button{border:0;background:#55d6be;color:#101827;font-weight:700;cursor:pointer;min-height:48px}
+button.secondary{background:#24344d;color:#edf4ff}
+.card{background:#1c293b;padding:22px;border:1px solid #2b3d57;border-radius:18px;margin-top:22px}
+input{width:100%;margin:12px 0;background:#101827;color:white;border:1px solid #52647b;font-size:16px}
+p{line-height:1.8;color:#c4d2e3}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.rows{display:grid;gap:8px;margin-top:16px}
+.row{display:grid;grid-template-columns:minmax(140px,.8fr) 1.4fr;gap:12px;background:#101827;border:1px solid #2b3d57;border-radius:12px;padding:11px 13px}
+.key{color:#55d6be;font-weight:700}
+.value{overflow-wrap:anywhere}
+a{color:#55d6be}
+@media(max-width:560px){body{padding:16px}.row{grid-template-columns:1fr;gap:3px}}
 </style>
 </head>
 <body>
+<main>
 <header>
 <h1>NEXUS-NET</h1>
-<button onclick="toggleLanguage()" id="lang">English</button>
+<button class="secondary" onclick="toggleLanguage()" id="lang">English</button>
 </header>
 
 <section class="card">
 <h2 id="title">اكتشاف وتشخيص الشبكات</h2>
-<p id="desc">أداة لتشخيص الشبكات الخاصة التي تملك تصريحاً بفحصها.</p>
+<p id="desc">حاسبة شبكات خاصة فورية. الفحص الفعلي للأجهزة يعمل من نسخة Python المحلية، لأن المتصفح لا يستطيع الوصول إلى شبكتك الخاصة.</p>
 <label id="label" for="subnet">عنوان الشبكة</label>
-<input id="subnet" placeholder="192.168.1.0/24" dir="ltr">
-<button onclick="validateNetwork()" id="check">التحقق من الشبكة</button>
-<p id="result">أدخل عنوان الشبكة للبدء.</p>
+<input id="subnet" placeholder="192.168.1.0/24" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="18">
+<div class="actions">
+<button onclick="validateNetwork()" id="check">حساب الشبكة</button>
+<button class="secondary" onclick="clearField()" id="clear">مسح الخانة</button>
+</div>
+<div id="result" aria-live="polite"><p id="hint">أدخل عنوان الشبكة للبدء.</p></div>
 </section>
 
 <section class="card">
 <h3 id="about">عن المشروع</h3>
-<p>NEXUS-NET — Network Discovery & Diagnostics</p>
-<p>Version 1.0.0</p>
-<p>Signature: SHA-256</p>
+<p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
+<p>Version 1.1.0 · Signature: SHA-256</p>
+<p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
+</main>
 
 <script>
 let english=false;
+const input=document.getElementById("subnet");
+const result=document.getElementById("result");
+
+function cleanInput(){
+  const match=input.value.match(/\d{1,3}(?:\.\d{1,3}){3}\/\d{1,2}/);
+  if(match) input.value=match[0];
+  else input.value=input.value.replace(/[^0-9.\/]/g,"").slice(0,18);
+}
+input.addEventListener("input",cleanInput);
+input.addEventListener("paste",event=>{
+  const text=event.clipboardData?.getData("text")||"";
+  if(text.length>18||/[\r\n\u0600-\u06FF]/.test(text)){
+    event.preventDefault();
+    input.value=text;
+    cleanInput();
+  }
+});
+input.addEventListener("keydown",event=>{if(event.key==="Enter")validateNetwork()});
+
+function clearField(){input.value="";input.focus();result.innerHTML=`<p>${english?"Enter a network address.":"أدخل عنوان الشبكة للبدء."}</p>`}
 
 function toggleLanguage(){
  english=!english;
@@ -56,36 +83,46 @@ function toggleLanguage(){
  document.documentElement.dir=english?"ltr":"rtl";
  document.getElementById("lang").textContent=english?"العربية":"English";
  document.getElementById("title").textContent=english?"Network Discovery & Diagnostics":"اكتشاف وتشخيص الشبكات";
- document.getElementById("desc").textContent=english?"For private networks you own or are authorized to test.":"أداة لتشخيص الشبكات الخاصة التي تملك تصريحاً بفحصها.";
+ document.getElementById("desc").textContent=english?"Instant private-network calculator. Actual device scanning runs in the local Python version because browsers cannot access your private network.":"حاسبة شبكات خاصة فورية. الفحص الفعلي للأجهزة يعمل من نسخة Python المحلية، لأن المتصفح لا يستطيع الوصول إلى شبكتك الخاصة.";
  document.getElementById("label").textContent=english?"Network address":"عنوان الشبكة";
- document.getElementById("check").textContent=english?"Validate network":"التحقق من الشبكة";
+ document.getElementById("check").textContent=english?"Calculate network":"حساب الشبكة";
+ document.getElementById("clear").textContent=english?"Clear field":"مسح الخانة";
  document.getElementById("about").textContent=english?"About the project":"عن المشروع";
- document.getElementById("result").textContent=english?"Enter a network address.":"أدخل عنوان الشبكة للبدء.";
+ clearField();
 }
 
+function ipToInt(octets){return octets.reduce((value,part)=>((value<<8)+part)>>>0,0)}
+function intToIp(value){return [24,16,8,0].map(shift=>(value>>>shift)&255).join(".")}
+
 function validateNetwork(){
- const value=document.getElementById("subnet").value.trim();
- const result=document.getElementById("result");
- const match=value.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
- if(!match){
- result.textContent=english?"Invalid network format.":"صيغة عنوان الشبكة غير صحيحة.";
- return;
- }
- const octets=match.slice(1,5).map(Number);
- const mask=Number(match[5]);
- if(octets.some(x=>x>255)||mask>32){
- result.textContent=english?"Invalid IPv4 address.":"عنوان IPv4 غير صحيح.";
- return;
- }
- const privateNet=
- octets[0]===10||
- (octets[0]===172&&octets[1]>=16&&octets[1]<=31)||
- (octets[0]===192&&octets[1]===168);
- if(!privateNet||mask<24){
- result.textContent=english?"Only supported private networks up to 256 addresses are accepted.":"يُقبل فقط نطاق خاص لا يتجاوز 256 عنواناً.";
- return;
- }
- result.textContent=english?"Network format valid. Actual scanning requires a connected backend service.":"صيغة الشبكة صحيحة. الفحص الفعلي يحتاج إلى ربط الواجهة بخادم تشغيل.";
+ cleanInput();
+ const match=input.value.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+ if(!match){result.innerHTML=`<p>${english?"Invalid network format. Example: 192.168.1.0/24":"صيغة عنوان الشبكة غير صحيحة. مثال: 192.168.1.0/24"}</p>`;return}
+ const octets=match.slice(1,5).map(Number), prefix=Number(match[5]);
+ if(octets.some(x=>x>255)||prefix>32){result.innerHTML=`<p>${english?"Invalid IPv4 address.":"عنوان IPv4 غير صحيح."}</p>`;return}
+ const privateNet=octets[0]===10||(octets[0]===172&&octets[1]>=16&&octets[1]<=31)||(octets[0]===192&&octets[1]===168);
+ if(!privateNet||prefix<24){result.innerHTML=`<p>${english?"Only private networks up to 256 addresses are supported.":"يُدعم فقط نطاق خاص لا يتجاوز 256 عنوانًا."}</p>`;return}
+
+ const mask=prefix===0?0:(0xffffffff<<(32-prefix))>>>0;
+ const network=(ipToInt(octets)&mask)>>>0;
+ const broadcast=(network|(~mask>>>0))>>>0;
+ const total=2**(32-prefix);
+ const usable=prefix>=31?total:total-2;
+ const rows=english?[
+  ["Network",`${intToIp(network)}/${prefix}`],["Broadcast",intToIp(broadcast)],
+  ["Subnet mask",intToIp(mask)],["Wildcard mask",intToIp(~mask>>>0)],
+  ["First usable",intToIp(prefix>=31?network:network+1)],
+  ["Last usable",intToIp(prefix>=31?broadcast:broadcast-1)],
+  ["Total addresses",total],["Usable hosts",usable]
+ ]:[
+  ["الشبكة",`${intToIp(network)}/${prefix}`],["عنوان البث",intToIp(broadcast)],
+  ["قناع الشبكة",intToIp(mask)],["القناع العكسي",intToIp(~mask>>>0)],
+  ["أول عنوان قابل للاستخدام",intToIp(prefix>=31?network:network+1)],
+  ["آخر عنوان قابل للاستخدام",intToIp(prefix>=31?broadcast:broadcast-1)],
+  ["إجمالي العناوين",total],["الأجهزة القابلة للاستخدام",usable]
+ ];
+ result.innerHTML=`<div class="rows">${rows.map(([key,value])=>`<div class="row"><div class="key">${key}</div><div class="value" dir="auto">${value}</div></div>`).join("")}</div>
+ <p>${english?"Run the Python CLI locally for actual device discovery.":"شغّل نسخة Python محليًا لاكتشاف الأجهزة فعليًا."}</p>`;
 }
 </script>
 </body>
