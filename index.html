@@ -47,9 +47,58 @@ a{color:#55d6be}
 </section>
 
 <section class="card">
+<h3 id="splitTitle">تقسيم الشبكة إلى شبكات فرعية</h3>
+<p id="splitDesc">قسّم الشبكة المدخلة أعلاه إلى شبكات فرعية متساوية باختيار طول البادئة الجديد، مثل تقسيم /24 إلى أربع شبكات /26.</p>
+<label id="splitLabel" for="newPrefix">طول البادئة الجديد</label>
+<input id="newPrefix" type="number" min="24" max="32" step="1" value="26" dir="ltr">
+<div class="actions">
+<button onclick="splitNetwork()" id="splitBtn">تقسيم الشبكة</button>
+<button class="secondary" onclick="copySplit()" id="copyBtn" hidden>نسخ قائمة الشبكات</button>
+</div>
+<div id="splitResult" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h3 id="vlsmTitle">مخطط VLSM وتخطيط العناوين</h3>
+<p id="vlsmDesc">أدخل عدد الأجهزة المطلوب لكل شبكة فرعية داخل الشبكة أعلاه، وسيوزّعها المخطط بأحجام مناسبة دون تداخل، مع تصدير CSV أو JSON.</p>
+<label id="vlsmLabel" for="vlsmHosts">أعداد الأجهزة (مفصولة بفواصل)</label>
+<input id="vlsmHosts" placeholder="50,20,10,2" dir="ltr" autocomplete="off">
+<div class="actions">
+<button onclick="planVlsm()" id="vlsmBtn">إنشاء المخطط</button>
+<button class="secondary" onclick="exportVlsm('csv')" id="vlsmCsv" hidden>تصدير CSV</button>
+<button class="secondary" onclick="exportVlsm('json')" id="vlsmJson" hidden>تصدير JSON</button>
+</div>
+<div id="vlsmResult" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h3 id="mergeTitle">دمج الشبكات (Supernet)</h3>
+<p id="mergeDesc">أدخل شبكتين خاصتين أو أكثر مفصولة بفواصل لحساب أصغر شبكة جامعة لها.</p>
+<label id="mergeLabel" for="mergeInput">الشبكات</label>
+<input id="mergeInput" placeholder="192.168.1.0/25, 192.168.1.128/25" dir="ltr" autocomplete="off">
+<div class="actions"><button onclick="mergeNetworks()" id="mergeBtn">دمج</button></div>
+<div id="mergeResult" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h3 id="ipv6Title">حاسبة IPv6 الخاصة</h3>
+<p id="ipv6Desc">احسب تفاصيل شبكة IPv6 خاصة (ULA مثل fd00::/64) أو محلية الربط (fe80::/64).</p>
+<label id="ipv6Label" for="ipv6Input">شبكة IPv6</label>
+<input id="ipv6Input" placeholder="fd00::/64" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false">
+<div class="actions"><button onclick="calcIpv6()" id="ipv6Btn">حساب IPv6</button></div>
+<div id="ipv6Result" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h3 id="riskTitle">مخاطر المنافذ الشائعة</h3>
+<p id="riskDesc">مرجع دفاعي سريع: إذا وجدت أحد هذه المنافذ مفتوحًا في شبكتك فاتبع التوصية. الفحص الفعلي من نسخة Python: ‏nexus --profile full --risk --report</p>
+<div id="riskTable" class="rows"></div>
+</section>
+
+<section class="card">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 1.1.0 · Signature: SHA-256</p>
+<p>Version 2.0.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
@@ -88,26 +137,56 @@ function toggleLanguage(){
  document.getElementById("check").textContent=english?"Calculate network":"حساب الشبكة";
  document.getElementById("clear").textContent=english?"Clear field":"مسح الخانة";
  document.getElementById("about").textContent=english?"About the project":"عن المشروع";
+ document.getElementById("splitTitle").textContent=english?"Split into subnets":"تقسيم الشبكة إلى شبكات فرعية";
+ document.getElementById("splitDesc").textContent=english?"Split the network entered above into equal subnets by choosing the new prefix length, e.g. a /24 into four /26 subnets.":"قسّم الشبكة المدخلة أعلاه إلى شبكات فرعية متساوية باختيار طول البادئة الجديد، مثل تقسيم /24 إلى أربع شبكات /26.";
+ document.getElementById("splitLabel").textContent=english?"New prefix length":"طول البادئة الجديد";
+ document.getElementById("splitBtn").textContent=english?"Split network":"تقسيم الشبكة";
+ document.getElementById("copyBtn").textContent=english?"Copy subnet list":"نسخ قائمة الشبكات";
+ document.getElementById("splitResult").innerHTML="";
+ document.getElementById("copyBtn").hidden=true;
+ document.getElementById("vlsmTitle").textContent=english?"VLSM planner & address plan":"مخطط VLSM وتخطيط العناوين";
+ document.getElementById("vlsmDesc").textContent=english?"Enter the host count for each subnet inside the network above; the planner allocates right-sized, non-overlapping blocks, with CSV/JSON export.":"أدخل عدد الأجهزة المطلوب لكل شبكة فرعية داخل الشبكة أعلاه، وسيوزّعها المخطط بأحجام مناسبة دون تداخل، مع تصدير CSV أو JSON.";
+ document.getElementById("vlsmLabel").textContent=english?"Host counts (comma-separated)":"أعداد الأجهزة (مفصولة بفواصل)";
+ document.getElementById("vlsmBtn").textContent=english?"Build plan":"إنشاء المخطط";
+ document.getElementById("vlsmCsv").textContent=english?"Export CSV":"تصدير CSV";
+ document.getElementById("vlsmJson").textContent=english?"Export JSON":"تصدير JSON";
+ document.getElementById("mergeTitle").textContent=english?"Merge networks (supernet)":"دمج الشبكات (Supernet)";
+ document.getElementById("mergeDesc").textContent=english?"Enter two or more private networks, comma-separated, to compute the smallest covering supernet.":"أدخل شبكتين خاصتين أو أكثر مفصولة بفواصل لحساب أصغر شبكة جامعة لها.";
+ document.getElementById("mergeLabel").textContent=english?"Networks":"الشبكات";
+ document.getElementById("mergeBtn").textContent=english?"Merge":"دمج";
+ document.getElementById("ipv6Title").textContent=english?"Private IPv6 calculator":"حاسبة IPv6 الخاصة";
+ document.getElementById("ipv6Desc").textContent=english?"Calculate a private (ULA, e.g. fd00::/64) or link-local (fe80::/64) IPv6 network.":"احسب تفاصيل شبكة IPv6 خاصة (ULA مثل fd00::/64) أو محلية الربط (fe80::/64).";
+ document.getElementById("ipv6Label").textContent=english?"IPv6 network":"شبكة IPv6";
+ document.getElementById("ipv6Btn").textContent=english?"Calculate IPv6":"حساب IPv6";
+ document.getElementById("riskTitle").textContent=english?"Common port risks":"مخاطر المنافذ الشائعة";
+ document.getElementById("riskDesc").textContent=english?"Quick defensive reference: if you find one of these ports open on your network, follow the advice. Real scanning runs in Python: nexus --profile full --risk --report":"مرجع دفاعي سريع: إذا وجدت أحد هذه المنافذ مفتوحًا في شبكتك فاتبع التوصية. الفحص الفعلي من نسخة Python: ‏nexus --profile full --risk --report";
+ renderRiskTable();
  clearField();
 }
 
 function ipToInt(octets){return octets.reduce((value,part)=>((value<<8)+part)>>>0,0)}
 function intToIp(value){return [24,16,8,0].map(shift=>(value>>>shift)&255).join(".")}
 
-function validateNetwork(){
+function parseNetwork(){
  cleanInput();
  const match=input.value.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
- if(!match){result.innerHTML=`<p>${english?"Invalid network format. Example: 192.168.1.0/24":"صيغة عنوان الشبكة غير صحيحة. مثال: 192.168.1.0/24"}</p>`;return}
+ if(!match){result.innerHTML=`<p>${english?"Invalid network format. Example: 192.168.1.0/24":"صيغة عنوان الشبكة غير صحيحة. مثال: 192.168.1.0/24"}</p>`;return null}
  const octets=match.slice(1,5).map(Number), prefix=Number(match[5]);
- if(octets.some(x=>x>255)||prefix>32){result.innerHTML=`<p>${english?"Invalid IPv4 address.":"عنوان IPv4 غير صحيح."}</p>`;return}
+ if(octets.some(x=>x>255)||prefix>32){result.innerHTML=`<p>${english?"Invalid IPv4 address.":"عنوان IPv4 غير صحيح."}</p>`;return null}
  const privateNet=octets[0]===10||(octets[0]===172&&octets[1]>=16&&octets[1]<=31)||(octets[0]===192&&octets[1]===168);
- if(!privateNet||prefix<24){result.innerHTML=`<p>${english?"Only private networks up to 256 addresses are supported.":"يُدعم فقط نطاق خاص لا يتجاوز 256 عنوانًا."}</p>`;return}
-
- const mask=prefix===0?0:(0xffffffff<<(32-prefix))>>>0;
+ if(!privateNet||prefix<24){result.innerHTML=`<p>${english?"Only private networks up to 256 addresses are supported.":"يُدعم فقط نطاق خاص لا يتجاوز 256 عنوانًا."}</p>`;return null}
+ const mask=(0xffffffff<<(32-prefix))>>>0;
  const network=(ipToInt(octets)&mask)>>>0;
  const broadcast=(network|(~mask>>>0))>>>0;
  const total=2**(32-prefix);
  const usable=prefix>=31?total:total-2;
+ return {network,prefix,broadcast,mask,total,usable};
+}
+
+function validateNetwork(){
+ const parsed=parseNetwork();
+ if(!parsed)return;
+ const {network,prefix,broadcast,mask,total,usable}=parsed;
  const rows=english?[
   ["Network",`${intToIp(network)}/${prefix}`],["Broadcast",intToIp(broadcast)],
   ["Subnet mask",intToIp(mask)],["Wildcard mask",intToIp(~mask>>>0)],
@@ -124,6 +203,212 @@ function validateNetwork(){
  result.innerHTML=`<div class="rows">${rows.map(([key,value])=>`<div class="row"><div class="key">${key}</div><div class="value" dir="auto">${value}</div></div>`).join("")}</div>
  <p>${english?"Run the Python CLI locally for actual device discovery.":"شغّل نسخة Python محليًا لاكتشاف الأجهزة فعليًا."}</p>`;
 }
+
+let splitList=[];
+function splitNetwork(){
+ const out=document.getElementById("splitResult");
+ const copyBtn=document.getElementById("copyBtn");
+ const parsed=parseNetwork();
+ splitList=[];copyBtn.hidden=true;
+ if(!parsed){out.innerHTML=`<p>${english?"Enter a valid private network above first.":"أدخل شبكة خاصة صحيحة أعلاه أولًا."}</p>`;return}
+ const newPrefix=Number(document.getElementById("newPrefix").value);
+ if(!Number.isInteger(newPrefix)||newPrefix<parsed.prefix||newPrefix>32){
+  out.innerHTML=`<p>${english?`New prefix must be between /${parsed.prefix} and /32.`:`طول البادئة الجديد يجب أن يكون بين /${parsed.prefix} و/32.`}</p>`;return}
+ const count=2**(newPrefix-parsed.prefix);
+ if(count>64){
+  out.innerHTML=`<p>${english?"That would create more than 64 subnets; choose a smaller prefix length.":"هذا ينتج أكثر من 64 شبكة فرعية؛ اختر طول بادئة أصغر."}</p>`;return}
+ const size=2**(32-newPrefix);
+ const usable=newPrefix>=31?size:size-2;
+ const rows=[];
+ for(let i=0;i<count;i++){
+  const start=(parsed.network+i*size)>>>0, end=(start+size-1)>>>0;
+  const cidr=`${intToIp(start)}/${newPrefix}`;
+  splitList.push(cidr);
+  const first=newPrefix>=31?start:start+1, last=newPrefix>=31?end:end-1;
+  rows.push([cidr,`${intToIp(first)} – ${intToIp(last)} · ${usable} ${english?"usable hosts":"جهازًا قابلًا للاستخدام"}`]);
+ }
+ out.innerHTML=`<p>${english?`${count} subnet(s) of /${newPrefix}:`:`${count} شبكة فرعية ببادئة /${newPrefix}:`}</p><div class="rows">${rows.map(([key,value])=>`<div class="row"><div class="key" dir="ltr">${key}</div><div class="value" dir="auto">${value}</div></div>`).join("")}</div>`;
+ copyBtn.hidden=false;
+}
+
+async function copySplit(){
+ if(!splitList.length)return;
+ const text=splitList.join("\n");
+ try{await navigator.clipboard.writeText(text)}
+ catch{
+  const area=document.createElement("textarea");
+  area.value=text;document.body.appendChild(area);area.select();
+  document.execCommand("copy");area.remove();
+ }
+ const btn=document.getElementById("copyBtn");
+ btn.textContent=english?"Copied!":"تم النسخ!";
+ setTimeout(()=>{btn.textContent=english?"Copy subnet list":"نسخ قائمة الشبكات"},1500);
+}
+
+let vlsmPlan=[];
+function planVlsm(){
+ const out=document.getElementById("vlsmResult");
+ const parsed=parseNetwork();
+ vlsmPlan=[];
+ document.getElementById("vlsmCsv").hidden=true;
+ document.getElementById("vlsmJson").hidden=true;
+ if(!parsed){out.innerHTML=`<p>${english?"Enter a valid private network above first.":"أدخل شبكة خاصة صحيحة أعلاه أولًا."}</p>`;return}
+ const counts=document.getElementById("vlsmHosts").value.split(",").map(s=>Number(s.trim())).filter(n=>Number.isInteger(n)&&n>0);
+ if(!counts.length){out.innerHTML=`<p>${english?"Enter host counts like 50,20,10.":"أدخل أعداد أجهزة مثل 50,20,10."}</p>`;return}
+ const requests=[...counts].sort((a,b)=>b-a);
+ let cursor=parsed.network;
+ const rows=[];
+ for(const hosts of requests){
+  let size=1;while(size-2<hosts)size*=2;
+  const prefix=32-Math.log2(size);
+  const aligned=Math.ceil(cursor/size)*size;
+  if(aligned+size-1>parsed.broadcast){
+   out.innerHTML=`<p>${english?`Not enough space in this network for ${hosts} hosts.`:`لا توجد مساحة كافية في هذه الشبكة لعدد ${hosts} جهازًا.`}</p>`;vlsmPlan=[];return}
+  const cidr=`${intToIp(aligned>>>0)}/${prefix}`;
+  const first=aligned+1,last=aligned+size-2;
+  vlsmPlan.push({requested_hosts:hosts,cidr,first_usable:intToIp(first>>>0),last_usable:intToIp(last>>>0),broadcast:intToIp((aligned+size-1)>>>0),usable_hosts:size-2});
+  rows.push([cidr,`${hosts} ${english?"hosts":"جهازًا"} · ${intToIp(first>>>0)} – ${intToIp(last>>>0)}`]);
+  cursor=aligned+size;
+ }
+ const used=vlsmPlan.reduce((sum,item)=>sum+item.usable_hosts+2,0);
+ out.innerHTML=`<p>${english?`Plan uses ${used} of ${parsed.total} addresses; ${parsed.total-used} free.`:`المخطط يستخدم ${used} من ${parsed.total} عنوانًا؛ المتبقي ${parsed.total-used}.`}</p><div class="rows">${rows.map(([key,value])=>`<div class="row"><div class="key" dir="ltr">${key}</div><div class="value" dir="auto">${value}</div></div>`).join("")}</div>`;
+ document.getElementById("vlsmCsv").hidden=false;
+ document.getElementById("vlsmJson").hidden=false;
+}
+
+function exportVlsm(kind){
+ if(!vlsmPlan.length)return;
+ let text,mime,name;
+ if(kind==="csv"){
+  text="requested_hosts,cidr,first_usable,last_usable,broadcast,usable_hosts\n"+
+   vlsmPlan.map(r=>[r.requested_hosts,r.cidr,r.first_usable,r.last_usable,r.broadcast,r.usable_hosts].join(",")).join("\n");
+  mime="text/csv";name="nexus-vlsm-plan.csv";
+ }else{
+  text=JSON.stringify(vlsmPlan,null,2);mime="application/json";name="nexus-vlsm-plan.json";
+ }
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([text],{type:mime}));
+ link.download=name;link.click();URL.revokeObjectURL(link.href);
+}
+
+function parseCidrString(value){
+ const match=value.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+ if(!match)return null;
+ const octets=match.slice(1,5).map(Number),prefix=Number(match[5]);
+ if(octets.some(x=>x>255)||prefix>32)return null;
+ const privateNet=octets[0]===10||(octets[0]===172&&octets[1]>=16&&octets[1]<=31)||(octets[0]===192&&octets[1]===168);
+ if(!privateNet)return null;
+ const mask=prefix===0?0:(0xffffffff<<(32-prefix))>>>0;
+ const network=(ipToInt(octets)&mask)>>>0;
+ return {network,prefix,broadcast:(network|(~mask>>>0))>>>0};
+}
+
+function mergeNetworks(){
+ const out=document.getElementById("mergeResult");
+ const parts=document.getElementById("mergeInput").value.split(",").map(s=>s.trim()).filter(Boolean);
+ const nets=parts.map(parseCidrString);
+ if(parts.length<2||nets.some(n=>!n)){
+  out.innerHTML=`<p>${english?"Enter at least two valid private networks.":"أدخل شبكتين خاصتين صحيحتين على الأقل."}</p>`;return}
+ const first=Math.min(...nets.map(n=>n.network));
+ const last=Math.max(...nets.map(n=>n.broadcast));
+ const diff=(first^last)>>>0;
+ const hostBits=diff===0?0:32-Math.clz32(diff);
+ const prefix=32-hostBits;
+ const mask=prefix===0?0:(0xffffffff<<(32-prefix))>>>0;
+ const supernet=(first&mask)>>>0;
+ out.innerHTML=`<div class="rows"><div class="row"><div class="key">${english?"Supernet":"الشبكة الجامعة"}</div><div class="value" dir="ltr">${intToIp(supernet)}/${prefix}</div></div><div class="row"><div class="key">${english?"Addresses covered":"العناوين المشمولة"}</div><div class="value">${2**(32-prefix)}</div></div></div>`;
+}
+
+function expandIpv6(address){
+ const halves=address.split("::");
+ if(halves.length>2)return null;
+ let groups;
+ if(halves.length===2){
+  const left=halves[0]?halves[0].split(":"):[];
+  const right=halves[1]?halves[1].split(":"):[];
+  if(left.length+right.length>7)return null;
+  groups=[...left,...Array(8-left.length-right.length).fill("0"),...right];
+ }else{
+  groups=address.split(":");
+  if(groups.length!==8)return null;
+ }
+ if(groups.some(g=>!/^[0-9a-fA-F]{1,4}$/.test(g)))return null;
+ return groups.map(g=>parseInt(g,16));
+}
+
+function compressIpv6(groups){
+ let bestStart=-1,bestLen=0,curStart=-1,curLen=0;
+ groups.forEach((g,i)=>{
+  if(g===0){if(curStart<0){curStart=i;curLen=1}else curLen++;
+   if(curLen>bestLen){bestLen=curLen;bestStart=curStart}}
+  else{curStart=-1;curLen=0}
+ });
+ const hex=groups.map(g=>g.toString(16));
+ if(bestLen<2)return hex.join(":");
+ const left=hex.slice(0,bestStart).join(":");
+ const right=hex.slice(bestStart+bestLen).join(":");
+ return `${left}::${right}`;
+}
+
+function calcIpv6(){
+ const out=document.getElementById("ipv6Result");
+ const value=document.getElementById("ipv6Input").value.trim();
+ const match=value.match(/^([0-9a-fA-F:]+)\/(\d{1,3})$/);
+ const groups=match?expandIpv6(match[1]):null;
+ const prefix=match?Number(match[2]):-1;
+ if(!groups||prefix<0||prefix>128){
+  out.innerHTML=`<p>${english?"Invalid IPv6 network. Example: fd00::/64":"شبكة IPv6 غير صحيحة. مثال: fd00::/64"}</p>`;return}
+ const firstByte=groups[0]>>8;
+ const isUla=(firstByte&0xfe)===0xfc;
+ const isLinkLocal=groups[0]>=0xfe80&&groups[0]<=0xfebf;
+ if(!isUla&&!isLinkLocal){
+  out.innerHTML=`<p>${english?"Only private (ULA) or link-local IPv6 networks are supported.":"يُدعم فقط IPv6 الخاص (ULA) أو محلي الربط."}</p>`;return}
+ let addr=0n;
+ groups.forEach(g=>{addr=(addr<<16n)|BigInt(g)});
+ const hostBits=BigInt(128-prefix);
+ const network=hostBits===0n?addr:(addr>>hostBits)<<hostBits;
+ const last=network+(hostBits===0n?0n:(1n<<hostBits)-1n);
+ const toGroups=v=>Array.from({length:8},(_,i)=>Number((v>>BigInt(16*(7-i)))&0xffffn));
+ const netGroups=toGroups(network),lastGroups=toGroups(last);
+ const rows=english?[
+  ["Network",`${compressIpv6(netGroups)}/${prefix}`],
+  ["Expanded",netGroups.map(g=>g.toString(16).padStart(4,"0")).join(":")],
+  ["First address",compressIpv6(netGroups)],
+  ["Last address",compressIpv6(lastGroups)],
+  ["Total addresses",(1n<<hostBits).toString()],
+  ["Type",isLinkLocal?"link-local":"unique-local (ULA)"]
+ ]:[
+  ["الشبكة",`${compressIpv6(netGroups)}/${prefix}`],
+  ["الصيغة الكاملة",netGroups.map(g=>g.toString(16).padStart(4,"0")).join(":")],
+  ["أول عنوان",compressIpv6(netGroups)],
+  ["آخر عنوان",compressIpv6(lastGroups)],
+  ["إجمالي العناوين",(1n<<hostBits).toString()],
+  ["النوع",isLinkLocal?"محلي الربط":"خاص ULA"]
+ ];
+ out.innerHTML=`<div class="rows">${rows.map(([key,val])=>`<div class="row"><div class="key">${key}</div><div class="value" dir="auto">${val}</div></div>`).join("")}</div>`;
+}
+
+const PORT_RISKS=[
+ [23,"Telnet","critical","Unencrypted; disable and use SSH.","غير مشفر؛ عطّله واستخدم SSH."],
+ [445,"SMB","high","Never expose beyond your LAN.","لا تعرّضه خارج شبكتك المحلية أبدًا."],
+ [3389,"RDP","high","Use VPN/gateway + NLA.","استخدم VPN أو بوابة مع NLA."],
+ [6379,"Redis","critical","Bind locally, set a password.","اربطه محليًا وضع كلمة مرور."],
+ [27017,"MongoDB","critical","Enable auth, private bind.","فعّل المصادقة والربط الخاص."],
+ [21,"FTP","high","Prefer SFTP/FTPS.","فضّل SFTP/FTPS."],
+ [22,"SSH","medium","Key auth, no passwords.","مفاتيح فقط دون كلمات مرور."],
+ [80,"HTTP","medium","Redirect to HTTPS.","حوّل إلى HTTPS."],
+ [443,"HTTPS","low","Keep TLS/server updated.","حدّث TLS والخادم."],
+ [554,"RTSP","medium","Change camera passwords, VLAN.","غيّر كلمات مرور الكاميرات واعزلها VLAN."],
+ [3306,"MySQL","high","Private VLAN only.","شبكة خاصة معزولة فقط."],
+ [5900,"VNC","high","Tunnel via SSH/VPN.","مرّره عبر SSH/VPN."]
+];
+function renderRiskTable(){
+ const labels=english?{critical:"CRITICAL",high:"HIGH",medium:"MEDIUM",low:"LOW"}
+  :{critical:"حرج",high:"عالٍ",medium:"متوسط",low:"منخفض"};
+ document.getElementById("riskTable").innerHTML=PORT_RISKS.map(([port,service,level,en,ar])=>
+  `<div class="row"><div class="key" dir="ltr">${port} ${service} · ${labels[level]}</div><div class="value">${english?en:ar}</div></div>`).join("");
+}
+renderRiskTable();
 </script>
 </body>
 </html>
