@@ -44,6 +44,7 @@ from nexus.image_advanced import (
 )
 from nexus.image_info import image_info
 from nexus.signature import get_signature
+from nexus.username_search import search_username
 
 
 def parse_ports(value: str) -> tuple[int, ...]:
@@ -220,11 +221,43 @@ def main(argv=None) -> int:
                              "an upload warning. Nothing is uploaded "
                              "automatically; you upload there yourself."
                              + extra_legal)
+    parser.add_argument("--username-search", metavar="USERNAME",
+                        help="Check whether a public profile with YOUR "
+                             "OWN username (or one whose owner gave you "
+                             "explicit permission) exists on ~99 "
+                             "well-known sites: one plain request per "
+                             "site, found/not-found/unknown reported "
+                             "honestly, sites that block automated "
+                             "checks stay 'unknown' with a manual link. "
+                             "Tracking or harassing people and "
+                             "collecting private data are prohibited; "
+                             "an account with the same name does not "
+                             "mean it is the same person; you accept "
+                             "full legal responsibility and the tool's "
+                             "author is not responsible for misuse.")
+    parser.add_argument("--search-timeout", type=float, default=8.0,
+                        metavar="SECONDS",
+                        help="Per-site timeout for --username-search "
+                             "(default 8, max 15)")
+    parser.add_argument("--search-workers", type=int, default=8,
+                        metavar="N",
+                        help="Parallel site checks for "
+                             "--username-search (default 8, max 16; "
+                             "keep it low to respect site limits)")
     parser.add_argument("--version", action="version",
                         version=f"NEXUS-NET {__version__}")
     parser.add_argument("--signature", action="store_true", help="Display the project signature digest")
     args = parser.parse_args(argv)
 
+    if args.username_search:
+        try:
+            _print(search_username(
+                args.username_search,
+                timeout=args.search_timeout,
+                workers=args.search_workers))
+        except ValueError as error:
+            parser.error(str(error))
+        return 0
     if args.image_info:
         try:
             _print(image_info(args.image_info, show_location=args.show_location))

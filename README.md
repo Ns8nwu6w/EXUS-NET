@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.4.0.
+بفحصها. الإصدار 2.5.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.4.0.
+private networks. Version 2.5.0.
 
 ## Live web version / نسخة الويب
 
@@ -22,8 +22,12 @@ CSV/JSON، دمج الشبكات في شبكة جامعة، حاسبة عناو�
 والضغط على «إظهار موقع الصورة»، وعندها تظهر الإحداثيات وروابط خرائط
 Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكان عبر Nominatim. وتضم
 نسخة الويب أيضًا أدوات الخصوصية والأمان العشر وأدوات الصورة والموقع
-المتقدمة الثماني (انظر المميزات والشروط أدناه)، مخفية خلف موافقة صريحة
-ومعالجة محلية. جميع النصوص العربية في الواجهة بالعربية الفصحى. اكتشاف الأجهزة
+المتقدمة الثماني وأداة البحث عن اسم المستخدم في 99 موقعًا معروفًا
+(انظر المميزات والشروط أدناه)، مخفية خلف موافقة صريحة. في الويب يفحص
+المتصفح فعليًا 11 موقعًا عبر واجهاتها العامة التي تسمح بقيود النطاقات
+(CORS)، ويجهّز لبقية المواقع روابط حسابات للفحص اليدوي بضغطة واحدة،
+لأن المتصفح لا يستطيع فحص أغلب المواقع مباشرة؛ والفحص الآلي الكامل
+في نسخة سطر الأوامر. جميع النصوص العربية في الواجهة بالعربية الفصحى. اكتشاف الأجهزة
 فعليًا يحتاج نسخة Python المحلية، لأن المتصفح لا يستطيع الوصول إلى شبكتك
 الخاصة.
 
@@ -108,6 +112,33 @@ Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكا�
   (8) reverse-search links (Google Lens/Yandex/TinEye) behind an
   upload warning — nothing is uploaded automatically, you upload on
   the service's site yourself
+- Username search (web + CLI, 2.5.0): check whether a public profile
+  with your own username (or one whose owner gave explicit permission)
+  exists on 99 well-known sites (GitHub, GitLab, X, Instagram, TikTok,
+  YouTube, Reddit, Twitch, Steam, Telegram, Snapchat, Pinterest,
+  Medium, DEV, Hacker News, Keybase, Spotify, SoundCloud, Vimeo,
+  Flickr, Behance, Dribbble, CodePen, Replit, npm, PyPI, Docker Hub,
+  Roblox, and more), hidden behind explicit consent to the terms
+  below. CLI (`--username-search`): one plain GET per site with a
+  clear User-Agent, short timeouts and limited concurrency, reported
+  honestly as found / not found / unknown from HTTP status, public
+  APIs, and known page markers; sites that block automated checks or
+  need login (X, Instagram, Facebook, LinkedIn, TikTok, Threads,
+  Twitch, Spotify, Dailymotion, 500px, Topcoder, Imgur, Stack Overflow
+  name search) are never requested
+  and stay "unknown" with a manual link — no login bypass, no private
+  data, no captcha/block evasion. Discord has no public username
+  profile URL and cannot be checked this way. Web: the browser really
+  checks 11 sites through CORS-allowing public APIs (GitHub, GitLab,
+  DEV, Hacker News, Keybase, crates.io, Bluesky, Codeforces,
+  Chess.com, Lichess, Wikipedia) and prepares ready profile links for
+  the other 88 for one-tap manual checking, stating the CORS limit
+  honestly in the UI. The site list was written by hand for this
+  project from each service's well-known public profile URL pattern,
+  inspired by the idea behind Sherlock
+  (sherlock-project/sherlock, ~124.7k stars, MIT) and Maigret
+  (soxoj/maigret, ~42.4k stars, MIT); no code or site data was copied
+  from either project
 - Easier structure (2.4.0): sticky section navigation, tool search
   filter, clear Arabic (Fusha) headings with technical names explained,
   large touch-friendly buttons and a single-column mobile layout;
@@ -207,6 +238,14 @@ nexus --deep-metadata photo.jpg            # XMP/IPTC/maker note + ExifTool if i
 nexus --geoclip photo.jpg                  # only if you installed geoclip; a guess, not evidence
 nexus --ai-hints photo.jpg                 # probability indicators, never proof
 nexus --reverse-search                     # Lens/Yandex/TinEye links + upload warning
+```
+
+Username search (your own username, or with the owner's permission;
+terms below):
+
+```bash
+nexus --username-search USERNAME              # 99 sites, found/not/unknown
+nexus --username-search USERNAME --search-workers 4 --search-timeout 8
 ```
 
 Project signature:
@@ -317,6 +356,39 @@ nexus --signature
   hundreds of kilometres, the sun/shadow check assumes the camera
   clock/GPS are correct, and OCR makes mistakes.
 
+## شروط البحث عن اسم المستخدم والمسؤولية / Username-search terms & liability
+
+- ابحث عن اسم المستخدم الخاص بك فقط، أو عن اسم لديك إذن صريح من صاحبه
+  بالبحث عنه.
+- يُمنع تتبع الأشخاص أو التحرش بهم أو جمع بيانات خاصة عنهم.
+- النتيجة روابط حسابات عامة فقط، ووجود حساب بالاسم نفسه لا يعني أنه
+  الشخص نفسه.
+- في سطر الأوامر طلب واحد بسيط لكل موقع بمهلة قصيرة وتزامن محدود
+  وUser-Agent واضح، والمواقع التي تمنع الفحص الآلي أو تحتاج تسجيل
+  دخول لا تُطلب أصلًا وتُصنف «غير مؤكد» مع رابط للفحص اليدوي؛ لا تجاوز
+  لتسجيل الدخول ولا كشط لبيانات خاصة ولا تجاوز لحظر أو كابتشا. وفي
+  الويب يُرسل الاسم فقط إلى واجهات المواقع الأحد عشر القابلة للفحص من
+  المتصفح عند ضغطك الزر، وبقية الروابط لا تُفتح ولا تُرسل حتى تضغطها
+  بنفسك.
+- المسؤولية القانونية كاملة عليك وحدك عن كيفية استخدام النتائج، وصاحب
+  الأداة غير مسؤول عن أي إساءة استخدام.
+
+- Search only your own username, or a username whose owner gave you
+  explicit permission.
+- Tracking or harassing people and collecting private data are
+  prohibited.
+- Results are public profile links only; an account with the same
+  name does not mean it is the same person.
+- In the CLI: one plain request per site, short timeouts, limited
+  concurrency, clear User-Agent; sites that block automated checks
+  or need login are never requested and stay "unknown" with a manual
+  link — no login bypass, no private-data scraping, no captcha/block
+  evasion. On the web the name is sent only to the 11 browser-checkable
+  APIs when you tap search; the other links are neither opened nor
+  sent anywhere until you tap them yourself.
+- You alone bear full legal responsibility for how you use the
+  results; the tool's author is not responsible for misuse.
+
 ## Safety
 
 Use this toolkit only on networks you own or have explicit permission to
@@ -335,6 +407,20 @@ pytest
 
 ## Changelog
 
+- 2.5.0 — Username search across 99 well-known sites (web + CLI),
+  hidden behind explicit consent to bilingual legal terms (own
+  username or owner's permission only; no tracking/harassment/private
+  data; public links only; same name ≠ same person; full legal
+  responsibility on the user). CLI checks each site with one plain
+  request (clear User-Agent, 8s default timeout, 8 default workers)
+  and reports found / not found / unknown honestly from HTTP status,
+  public APIs and known page markers; 13 sites that block automated
+  checks or need login are manual-link only and never requested.
+  Web really checks 11 sites via CORS-allowing public APIs and gives
+  ready manual profile links for the other 88, stating the browser
+  CORS limit in the UI. Hand-built site list inspired by Sherlock
+  (sherlock-project/sherlock, ~124.7k stars, MIT) and Maigret
+  (soxoj/maigret, ~42.4k stars, MIT); nothing copied from either.
 - 2.4.0 — Eight advanced image/location tools (web + CLI) behind
   explicit consent, local-first with disclosed external actions only:
   multi-photo Leaflet map (bundled locally; OSM tiles on disclosed
