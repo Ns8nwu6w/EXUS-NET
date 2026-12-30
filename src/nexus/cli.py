@@ -18,6 +18,20 @@ from nexus.discovery import (
     wake_on_lan,
 )
 from nexus import __version__
+from nexus.extra_tools import (
+    LEGAL_WARNING,
+    check_url,
+    compare_files,
+    detect_image_edit,
+    document_info,
+    email_headers,
+    ip_info,
+    media_info,
+    pwned_password,
+    sha256_file,
+    site_check,
+    strip_image_metadata,
+)
 from nexus.image_info import image_info
 from nexus.signature import get_signature
 
@@ -93,6 +107,64 @@ def main(argv=None) -> int:
                              "legal responsibility; tracking people or violating "
                              "privacy is prohibited. The tool only reads "
                              "metadata already in the file, locally.")
+    extra_legal = (" By using this flag you confirm the item is yours "
+                   "or you have explicit permission to inspect it, and "
+                   "you accept full legal responsibility; tracking "
+                   "people or violating privacy is prohibited.")
+    parser.add_argument("--strip-image", metavar="PATH",
+                        help="Write a metadata-free copy of a JPEG/PNG "
+                             "(removes EXIF/GPS/XMP/Photoshop-IRB/comments "
+                             "or PNG eXIf/text chunks) and verify it; "
+                             "original untouched." + extra_legal)
+    parser.add_argument("--output", metavar="PATH",
+                        help="Output path for --strip-image "
+                             "(default: <name>-clean.<ext>)")
+    parser.add_argument("--detect-edit", metavar="PATH",
+                        help="Heuristic hints an image was edited/resaved "
+                             "(Software tag, date gaps, thumbnail); hints "
+                             "only, never proof." + extra_legal)
+    parser.add_argument("--media-info", metavar="PATH",
+                        help="MP4/MOV (mvhd dates/duration, ©xyz location "
+                             "hidden unless --show-location) or MP3 ID3 "
+                             "metadata, read locally." + extra_legal)
+    parser.add_argument("--doc-info", metavar="PATH",
+                        help="PDF Info/XMP or DOCX core.xml metadata "
+                             "(author/software/dates), read locally."
+                             + extra_legal)
+    parser.add_argument("--sha256", metavar="PATH",
+                        help="SHA-256 fingerprint of a local file")
+    parser.add_argument("--compare", metavar="PATH",
+                        help="With --sha256: compare against this second file")
+    parser.add_argument("--url-check", metavar="URL",
+                        help="Analyse a link locally: tracking parameters, "
+                             "known shorteners, punycode, IP host, @ trick, "
+                             "clean link. The link is not opened unless "
+                             "--follow-redirects." + extra_legal)
+    parser.add_argument("--follow-redirects", action="store_true",
+                        help="With --url-check: trace redirect hops "
+                             "(HEAD requests) to reveal a shortener's "
+                             "real destination without rendering it")
+    parser.add_argument("--ip-info", nargs="?", const="", metavar="IP",
+                        help="Approximate IP country/city/ISP via ipwho.is "
+                             "(no IP = your own public IP). Disclosure: "
+                             "the queried IP is sent to ipwho.is; location "
+                             "is approximate; never track people."
+                             + extra_legal)
+    parser.add_argument("--pwned-check", action="store_true",
+                        help="Check YOUR OWN password (typed at a hidden "
+                             "prompt, never stored) against Have I Been "
+                             "Pwned using k-anonymity: only the first 5 "
+                             "chars of its SHA-1 hash are sent")
+    parser.add_argument("--site-check", metavar="HOST",
+                        help="Full TLS certificate + security-headers "
+                             "check for a site you own/are authorised to "
+                             "test (browsers cannot read these "
+                             "cross-origin)." + extra_legal)
+    parser.add_argument("--email-headers", metavar="PATH",
+                        help="Analyse pasted email headers from a file "
+                             "('-' for stdin): From/Reply-To/Return-Path "
+                             "and SPF/DKIM/DMARC, with mismatch warnings. "
+                             "Only messages delivered to you." + extra_legal)
     parser.add_argument("--version", action="version",
                         version=f"NEXUS-NET {__version__}")
     parser.add_argument("--signature", action="store_true", help="Display the project signature digest")
@@ -101,6 +173,62 @@ def main(argv=None) -> int:
     if args.image_info:
         try:
             _print(image_info(args.image_info, show_location=args.show_location))
+        except ValueError as error:
+            parser.error(str(error))
+        return 0
+    extra_action = (
+        args.strip_image or args.detect_edit or args.media_info
+        or args.doc_info or args.sha256 or args.url_check
+        or args.ip_info is not None or args.pwned_check
+        or args.site_check or args.email_headers)
+    if extra_action:
+        # Every result JSON carries the bilingual legal_warning field,
+        # and each flag's --help text states the terms up front.
+        try:
+            if args.strip_image:
+                _print(strip_image_metadata(args.strip_image,
+                                            output=args.output))
+            elif args.detect_edit:
+                _print(detect_image_edit(args.detect_edit))
+            elif args.media_info:
+                _print(media_info(args.media_info,
+                                  show_location=args.show_location))
+            elif args.doc_info:
+                _print(document_info(args.doc_info))
+            elif args.sha256:
+                if args.compare:
+                    _print(compare_files(args.sha256, args.compare))
+                else:
+                    _print({**sha256_file(args.sha256),
+                            "legal_warning": LEGAL_WARNING})
+            elif args.url_check:
+                _print(check_url(args.url_check,
+                                 follow=args.follow_redirects))
+            elif args.ip_info is not None:
+                _print(ip_info(args.ip_info or None))
+            elif args.pwned_check:
+                import getpass
+
+                password = getpass.getpass(
+                    "Your own password (hidden, not stored): ")
+                _print(pwned_password(password))
+            elif args.site_check:
+                _print(site_check(args.site_check))
+            elif args.email_headers:
+                if args.email_headers == "-":
+                    import sys
+
+                    text = sys.stdin.read()
+                else:
+                    from pathlib import Path
+
+                    header_path = Path(args.email_headers).expanduser()
+                    if not header_path.is_file():
+                        raise ValueError(
+                            f"File not found: {args.email_headers}")
+                    text = header_path.read_text(
+                        encoding="utf-8", errors="replace")
+                _print(email_headers(text))
         except ValueError as error:
             parser.error(str(error))
         return 0

@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.2.0.
+بفحصها. الإصدار 2.3.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.2.0.
+private networks. Version 2.3.0.
 
 ## Live web version / نسخة الويب
 
@@ -18,7 +18,9 @@ IPv6 الخاصة (ULA/link-local)، ومرجع مخاطر المنافذ الش
 المعالجة في متصفحك فقط ولا تُرفع الصورة إلى أي خادم. موقع GPS إن وجد
 يبقى مخفيًا (ولا يدخل في التصدير) ولا يظهر إلا بعد الموافقة على الشروط
 والضغط على «إظهار موقع الصورة»، وعندها تظهر الإحداثيات وروابط خرائط
-Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكان عبر Nominatim. اكتشاف الأجهزة
+Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكان عبر Nominatim. وتضم
+نسخة الويب أيضًا أدوات الخصوصية والأمان العشر الإضافية (انظر المميزات
+والشروط أدناه)، مخفية خلف موافقة صريحة ومعالجة محلية. اكتشاف الأجهزة
 فعليًا يحتاج نسخة Python المحلية، لأن المتصفح لا يستطيع الوصول إلى شبكتك
 الخاصة.
 
@@ -50,6 +52,31 @@ Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكا�
   [exifr](https://github.com/MikeKovarik/exifr) 7.1.3, MIT, in
   `vendor/exifr/` — no CDN, no upload); the CLI reads the file locally
   with a built-in stdlib EXIF parser (Pillow optional for other formats)
+- Extra privacy/security tools (web + CLI), hidden by default behind
+  explicit consent to the legal terms below (web: agree + enable
+  button; CLI: each flag's help states the terms and every result
+  carries the legal warning). Files are processed locally — web in
+  your browser, CLI on your machine — and never uploaded. The ten
+  tools: (1) strip EXIF/GPS from JPEG (APP1/APP13/COM) / PNG
+  (eXIf/text) with a verified clean copy; (2) image-edit hints
+  (Software tag, date gaps, thumbnail, XMP/Photoshop) — heuristics
+  only, never proof; (3) MP4/MOV info (mvhd dates/duration, ©xyz
+  location hidden until revealed) and MP3 ID3 tags; (4) PDF
+  Info/XMP and DOCX core.xml/app.xml metadata; (5) SHA-256 file
+  fingerprint and two-file comparison (WebCrypto on web); (6) link
+  check without opening it — tracking parameters, known shorteners,
+  punycode, IP host, @ trick, clean link (browser cannot reveal a
+  shortener's destination cross-origin; CLI `--follow-redirects`
+  traces the chain); (7) approximate IP country/city/ISP via
+  ipwho.is, disclosed and only on tap — approximate, never for
+  tracking people; (8) pwned-password check for your own password
+  via Have I Been Pwned k-anonymity (only the first 5 SHA-1 chars
+  are sent, nothing stored); (9) site certificate/security — the
+  browser honestly cannot read TLS certificates or headers
+  cross-origin, so the web tool says so and the CLI `--site-check`
+  does the full TLS + security-header check; (10) pasted
+  email-header analysis (From/Reply-To/Return-Path, SPF/DKIM/DMARC,
+  mismatch warnings) for messages delivered to you
 - Arabic/English web calculator and planners
 - SHA-256 project signature verification
 - Python CLI plus native C and C++ utilities
@@ -108,6 +135,28 @@ nexus --image-info photo.jpg                  # GPS hidden by default
 nexus --image-info photo.jpg --show-location  # reveal GPS + map links (terms below)
 ```
 
+Extra privacy/security tools (terms below; files stay local):
+
+```bash
+nexus --strip-image photo.jpg                 # verified clean copy
+nexus --strip-image photo.jpg --output clean.jpg
+nexus --detect-edit photo.jpg                 # hints only, not proof
+nexus --media-info clip.mp4                   # ©xyz location hidden
+nexus --media-info clip.mp4 --show-location   # reveal it (terms below)
+nexus --media-info song.mp3                   # ID3 tags
+nexus --doc-info report.pdf                   # Info/XMP metadata
+nexus --doc-info letter.docx                  # core.xml/app.xml
+nexus --sha256 file.bin
+nexus --sha256 file.bin --compare other.bin
+nexus --url-check "https://bit.ly/x?utm_source=a"   # not opened
+nexus --url-check "https://bit.ly/x" --follow-redirects  # trace hops
+nexus --ip-info 203.0.113.7                   # sends IP to ipwho.is
+nexus --ip-info                               # your own public IP
+nexus --pwned-check                           # hidden prompt, k-anonymity
+nexus --site-check example.com                # TLS cert + headers
+nexus --email-headers headers.txt             # or '-' for stdin
+```
+
 Project signature:
 
 ```bash
@@ -140,6 +189,50 @@ nexus --signature
 - If the image has no GPS data, the tool says so plainly and never
   guesses a location.
 
+## شروط أدوات الخصوصية والأمان الإضافية / Extra-tools terms & liability
+
+- الاستخدام فقط على ملفات وصور وفيديوهات ومستندات وكلمات مرور وروابط
+  ورسائل ومواقع تملكها، أو لديك إذن صريح بفحصها. كلمة المرور المفحوصة
+  كلمتك أنت، وترويسات الإيميل من رسائل وصلتك أنت.
+- المسؤولية القانونية كاملة على المستخدم وحده عن كيفية استخدام
+  النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.
+- ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص، بما في ذلك إساءة
+  استخدام معلومات IP أو موقع ملف.
+- الملفات تُعالج محليًا (في المتصفح أو على جهازك) ولا تُرفع إلى أي
+  جهة. الاستثناءات المعلنة وبفعل صريح منك فقط: استعلام IP يرسل الـIP
+  إلى ipwho.is، وفحص كلمة المرور يرسل أول 5 خانات من بصمة SHA-1 إلى
+  Have I Been Pwned، وتتبع تحويلات رابط أو فحص موقع يرسل طلبات لتلك
+  الوجهة.
+- النتائج إرشادية دفاعية: مؤشرات تعديل الصورة ليست إثباتًا، وموقع IP
+  تقريبي، وغياب كلمة المرور من التسريبات لا يضمن أمانها، ورابط نظيف
+  لا يضمن سلامة وجهته، ونتائج مصادقة الإيميل موثوقة فقط إذا كتبها
+  مزود بريدك.
+- في الويب الأدوات مخفية افتراضيًا ولا تُفعَّل إلا بعد الموافقة على
+  هذه الشروط؛ وفي CLI نص الشروط في مساعدة كل علم والتحذير القانوني
+  داخل كل نتيجة.
+
+- Use the extra tools only on files, photos, videos, documents,
+  passwords, links, messages, and sites you own, or have explicit
+  permission to inspect. The password you check is your own; email
+  headers come from messages delivered to you.
+- You alone bear full legal responsibility for how you use the
+  results; the tool's author is not responsible for misuse.
+- Tracking people or violating anyone's privacy is prohibited,
+  including misuse of IP info or a file's location.
+- Files are processed locally (browser or your machine) and never
+  uploaded. Disclosed exceptions, only by your explicit action: IP
+  lookup sends the IP to ipwho.is; the password check sends the
+  first 5 SHA-1 chars to Have I Been Pwned; redirect tracing and
+  site checks send requests to that destination.
+- Results are defensive guidance: image-edit hints are not proof, IP
+  location is approximate, absence from breach data does not
+  guarantee a password is safe, a clean link does not guarantee a
+  safe destination, and email auth results are trustworthy only when
+  written by your own provider.
+- On the web the tools are hidden by default and enabled only after
+  agreeing to these terms; in the CLI the terms are in each flag's
+  help and the legal warning is inside every result.
+
 ## Safety
 
 Use this toolkit only on networks you own or have explicit permission to
@@ -158,6 +251,17 @@ pytest
 
 ## Changelog
 
+- 2.3.0 — Ten extra defensive privacy/security tools (web + CLI),
+  hidden behind explicit consent to bilingual legal terms, local
+  processing only: image metadata stripper with verification,
+  image-edit hints (honest heuristic limits), MP4/MP3 media info
+  (©xyz location hidden until revealed), PDF/DOCX document info,
+  SHA-256 + compare, link checker (tracking/shortener/punycode/IP/@
+  trick; redirect tracing in CLI), approximate IP info via ipwho.is
+  (disclosed, on tap), pwned-password k-anonymity check, site
+  TLS/header check (full in CLI; browser limit stated honestly in
+  the web UI), and pasted email-header analysis. No new libraries:
+  vendored exifr + WebCrypto on web, Python stdlib in CLI.
 - 2.2.0 — Image GPS location now hidden by default behind explicit
   consent to legal terms (web: agree + "Show photo location" button;
   CLI: `--show-location`); coordinates excluded from display/export

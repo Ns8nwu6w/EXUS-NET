@@ -31,6 +31,10 @@ a{color:#55d6be}
 small{color:#8fa5bd;line-height:1.7}
 button:disabled{opacity:.45;cursor:not-allowed}
 input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#55d6be}
+textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px solid #52647b;border-radius:12px;padding:13px 16px;font:inherit;font-size:15px;min-height:150px}
+.tool{border-top:1px solid #2b3d57;padding-top:18px;margin-top:22px}
+.tool h4{color:#55d6be;margin:0 0 6px;font-size:18px}
+.tool label{display:block;margin-top:10px;color:#c4d2e3}
 .agree{display:flex;gap:10px;align-items:flex-start;line-height:1.8;cursor:pointer;margin:12px 0;color:#ffd9a0}
 .terms{margin:8px 0;padding-inline-start:22px;line-height:1.9}
 @media(max-width:560px){body{padding:16px}.row{grid-template-columns:1fr;gap:3px}}
@@ -112,6 +116,104 @@ input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-colo
 </section>
 
 <section class="card">
+<h3 data-xt="title">أدوات الخصوصية والأمان الإضافية (10 أدوات)</h3>
+<p data-xt="desc">حذف بيانات الصورة، كشف مؤشرات التعديل، معلومات الفيديو والصوت والمستندات، بصمة SHA-256، فحص الروابط، معلومات IP تقريبية، فحص كلمة مرور مسربة، حدود فحص شهادة الموقع في المتصفح، وتحليل ترويسات الإيميل. المعالجة محلية في متصفحك ولا تُرفع ملفاتك إلى أي خادم؛ الاستثناءات المعلنة صراحة عند كل أداة (IP وكلمة المرور) لا تحدث إلا بضغطك الزر.</p>
+<div class="warn" id="extraGate">
+<strong data-xt="termsTitle">شروط الاستخدام والمسؤولية القانونية — اقرأها قبل الموافقة:</strong>
+<ul class="terms" id="extraTerms"></ul>
+<label class="agree"><input type="checkbox" id="extraAgree"><span data-xt="agree">أوافق على هذه الشروط وأتحمل المسؤولية القانونية كاملة.</span></label>
+<div class="actions"><button id="extraUnlock" disabled data-xt="unlock">تفعيل الأدوات</button></div>
+</div>
+
+<div id="extraTools" hidden>
+
+<div class="tool">
+<h4 data-xt="t1">1) حذف بيانات EXIF وموقع الصورة</h4>
+<p data-xt="t1d">ينتج نسخة نظيفة من JPEG (حذف APP1/APP13/COM) أو PNG (حذف eXIf والنصوص) دون إعادة ترميز البكسلات، مع تحقق بإعادة فحص النسخة النظيفة قبل التنزيل. الأصل لا يُمس.</p>
+<input type="file" id="stripFile" accept="image/jpeg,image/png">
+<div class="actions"><button id="stripBtn" data-xt="stripBtn">تنظيف الصورة</button></div>
+<div id="stripResult" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+<h4 data-xt="t2">2) كشف مؤشرات تعديل الصورة</h4>
+<p data-xt="t2d">هيورستك فقط: برنامج التحرير، فروق التواريخ، المصغرة، XMP/Photoshop. مؤشرات لا إثبات — غيابها لا يثبت أن الصورة أصلية، ووجودها لا يثبت تعديل البكسلات.</p>
+<input type="file" id="editFile" accept="image/*">
+<div class="actions"><button id="editBtn" data-xt="editBtn">فحص المؤشرات</button></div>
+<div id="editResult" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+<h4 data-xt="t3">3) معلومات فيديو/صوت (MP4 وMP3)</h4>
+<p data-xt="t3d">تواريخ ومدة وأبعاد MP4/MOV وموقع ©xyz إن وجد (يبقى مخفيًا حتى تضغط إظهاره)، ووسوم ID3 لملفات MP3. محليًا فقط.</p>
+<input type="file" id="mediaFile" accept="video/mp4,video/quicktime,audio/mpeg,.mp4,.mov,.m4v,.m4a,.mp3">
+<div class="actions"><button id="mediaBtn" data-xt="mediaBtn">قراءة المعلومات</button></div>
+<div id="mediaResult" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+<h4 data-xt="t4">4) معلومات مستند (PDF وDOCX)</h4>
+<p data-xt="t4d">المؤلف والبرنامج والتواريخ من PDF (Info/XMP) أو DOCX ‏(core.xml/app.xml). محليًا فقط. بيانات في تيارات مضغوطة أو PDF مشفر قد لا تُقرأ، فـ«غير موجود» لا يعني الغياب المؤكد.</p>
+<input type="file" id="docFile" accept="application/pdf,.pdf,.docx">
+<div class="actions"><button id="docBtn" data-xt="docBtn">قراءة المعلومات</button></div>
+<div id="docResult" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+<h4 data-xt="t5">5) بصمة SHA-256 ومقارنة ملفين</h4>
+<p data-xt="t5d">بصمة ملف عبر WebCrypto محليًا، وملف ثانٍ اختياري للمقارنة (تطابق البصمة يعني تطابق المحتوى بايتًا ببايت).</p>
+<label data-xt="fileA" for="hashFileA">الملف الأول</label>
+<input type="file" id="hashFileA">
+<label data-xt="fileB" for="hashFileB">الملف الثاني (اختياري للمقارنة)</label>
+<input type="file" id="hashFileB">
+<div class="actions"><button id="hashBtn" data-xt="hashBtn">حساب البصمة</button></div>
+<div id="hashResult" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+<h4 data-xt="t6">6) فحص رابط دون فتحه</h4>
+<p data-xt="t6d">معاملات تتبع، مختصرات معروفة، Punycode، مضيف IP، خدعة @، ورابط نظيف. لا يُفتح الرابط تلقائيًا. حدّ صريح: المتصفح لا يستطيع كشف وجهة المختصر (قيود النطاقات)؛ كشف سلسلة التحويلات في CLI: ‏nexus --url-check &lt;url&gt; --follow-redirects</p>
+<input id="urlInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" data-xt-ph="urlPh" placeholder="https://example.com/?utm_source=...">
+<div class="actions"><button id="urlBtn" data-xt="urlBtn">فحص الرابط</button></div>
+<div id="urlResult" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+<h4 data-xt="t7">7) معلومات IP تقريبية</h4>
+<p class="warn" data-xt="t7d">إفصاح: عند ضغط الزر فقط يُرسل الـIP المستعلم عنه إلى خدمة ipwho.is (وعنوانك العام ظاهر لها كما في أي طلب). النتيجة تقريبية على مستوى المدينة في أفضل حال وغالبًا خاطئة مع VPN أو الجوال. ممنوع تتبع الأشخاص. اترك الخانة فارغة لعنوانك العام.</p>
+<input id="ipInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="203.0.113.7">
+<div class="actions"><button id="ipBtn" data-xt="ipBtn">استعلام (يرسل إلى ipwho.is)</button></div>
+<div id="ipResult" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+<h4 data-xt="t8">8) فحص كلمة مرور مسربة (Have I Been Pwned)</h4>
+<p data-xt="t8d">لكلمات مرورك أنت فقط. لا تُخزن ولا تُرسل كلمة المرور: تُرسل أول 5 خانات فقط من بصمة SHA-1 (k-anonymity) وتتم المقارنة في متصفحك. «غير موجودة» لا يعني أمانًا مضمونًا.</p>
+<input type="password" id="pwInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false">
+<div class="actions"><button id="pwBtn" data-xt="pwBtn">فحص كلمتي</button></div>
+<div id="pwResult" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+<h4 data-xt="t9">9) شهادة وأمان موقع</h4>
+<p class="warn" data-xt="t9d">حدّ المتصفح بصدق: المتصفح لا يتيح قراءة شهادة TLS أو ترويسات الأمان لمواقع أخرى (قيود النطاقات)، فلا ندّعي فحصها هنا. ما يمكن هنا: التحقق من https ومحاولة وصول معلنة. الفحص الكامل (الشهادة والانتهاء والترويسات) في CLI: ‏nexus --site-check example.com — لمواقعك أو المصرح لك بفحصها فقط.</p>
+<input id="siteInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com">
+<div class="actions"><button id="siteBtn" data-xt="siteBtn">تحقق أساسي (يرسل طلبًا للموقع)</button></div>
+<div id="siteResult" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+<h4 data-xt="t10">10) تحليل ترويسات إيميل ملصقة</h4>
+<p data-xt="t10d">لرسائل وصلتك أنت فقط. From وReply-To وReturn-Path ونتائج SPF/DKIM/DMARC وتحذيرات عدم التطابق. نتائج المصادقة موثوقة فقط إذا كتبها مزود بريدك؛ الترويسات قابلة للتزوير، وعدم التطابق تحذير لا إثبات تصيد.</p>
+<textarea id="emailInput" dir="ltr" spellcheck="false" data-xt-ph="emailPh" placeholder="From: ...&#10;Reply-To: ...&#10;Authentication-Results: ..."></textarea>
+<div class="actions"><button id="emailBtn" data-xt="emailBtn">تحليل الترويسات</button></div>
+<div id="emailResult" aria-live="polite"></div>
+</div>
+
+</div>
+</section>
+
+<section class="card">
 <h3 id="riskTitle">مخاطر المنافذ الشائعة</h3>
 <p id="riskDesc">مرجع دفاعي سريع: إذا وجدت أحد هذه المنافذ مفتوحًا في شبكتك فاتبع التوصية. الفحص الفعلي من نسخة Python: ‏nexus --profile full --risk --report</p>
 <div id="riskTable" class="rows"></div>
@@ -120,12 +222,12 @@ input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-colo
 <section class="card">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 2.2.0 · Signature: SHA-256</p>
+<p>Version 2.3.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<script src="vendor/exifr/full.umd.js?v=2.2.0"></script>
+<script src="vendor/exifr/full.umd.js?v=2.3.0"></script>
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -190,6 +292,7 @@ function toggleLanguage(){
  document.getElementById("imgExport").textContent=english?"Export JSON":"تصدير JSON";
  document.getElementById("imgResult").innerHTML="";imageReport=null;imageState=null;
  document.getElementById("imgExport").hidden=true;
+ if(typeof renderExtraLabels==="function")renderExtraLabels();
  renderRiskTable();
  clearField();
 }
@@ -665,6 +768,903 @@ function exportImageJson(){
  link.href=URL.createObjectURL(new Blob([JSON.stringify(imageReport,null,2)],{type:"application/json"}));
  link.download="nexus-image-info.json";link.click();URL.revokeObjectURL(link.href);
 }
+
+/*EXTRA-TOOLS-START*/
+/* ---- Extra privacy/security tools (2.3.0), gated by explicit consent.
+   Local processing only; disclosed network calls happen on button tap. ---- */
+let extraUnlocked=false;
+const XT={
+ ar:{
+  title:"أدوات الخصوصية والأمان الإضافية (10 أدوات)",
+  desc:"حذف بيانات الصورة، كشف مؤشرات التعديل، معلومات الفيديو والصوت والمستندات، بصمة SHA-256، فحص الروابط، معلومات IP تقريبية، فحص كلمة مرور مسربة، حدود فحص شهادة الموقع في المتصفح، وتحليل ترويسات الإيميل. المعالجة محلية في متصفحك ولا تُرفع ملفاتك إلى أي خادم؛ الاستثناءات المعلنة صراحة عند كل أداة (IP وكلمة المرور) لا تحدث إلا بضغطك الزر.",
+  termsTitle:"شروط الاستخدام والمسؤولية القانونية — اقرأها قبل الموافقة:",
+  terms:[
+   "الاستخدام فقط على ملفات وصور وفيديوهات ومستندات وكلمات مرور وروابط ورسائل ومواقع تملكها، أو لديك إذن صريح بفحصها. كلمة المرور المفحوصة كلمتك أنت، وترويسات الإيميل من رسائل وصلتك أنت.",
+   "المسؤولية القانونية كاملة عليك وحدك عن كيفية استخدام النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.",
+   "ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص، بما في ذلك إساءة استخدام معلومات IP أو موقع ملف.",
+   "الملفات تُعالج محليًا في متصفحك ولا تُرفع إلى أي خادم. الاستثناءات المعلنة عند كل أداة وبضغطك فقط: استعلام IP يرسل الـIP إلى ipwho.is، وفحص كلمة المرور يرسل أول 5 خانات من بصمة SHA-1 إلى Have I Been Pwned، والتحقق الأساسي من موقع يرسل طلبًا لذلك الموقع.",
+   "النتائج إرشادية دفاعية: مؤشرات التعديل ليست إثباتًا، وموقع IP تقريبي، وغياب كلمة المرور من التسريبات لا يضمن أمانها، ورابط نظيف لا يضمن سلامة وجهته."
+  ],
+  agree:"أوافق على هذه الشروط وأتحمل المسؤولية القانونية كاملة.",
+  unlock:"تفعيل الأدوات",
+  t1:"1) حذف بيانات EXIF وموقع الصورة",
+  t1d:"ينتج نسخة نظيفة من JPEG (حذف APP1/APP13/COM) أو PNG (حذف eXIf والنصوص) دون إعادة ترميز البكسلات، مع تحقق بإعادة فحص النسخة النظيفة قبل التنزيل. الأصل لا يُمس.",
+  stripBtn:"تنظيف الصورة",
+  t2:"2) كشف مؤشرات تعديل الصورة",
+  t2d:"هيورستك فقط: برنامج التحرير، فروق التواريخ، المصغرة، XMP/Photoshop. مؤشرات لا إثبات — غيابها لا يثبت أن الصورة أصلية، ووجودها لا يثبت تعديل البكسلات.",
+  editBtn:"فحص المؤشرات",
+  t3:"3) معلومات فيديو/صوت (MP4 وMP3)",
+  t3d:"تواريخ ومدة وأبعاد MP4/MOV وموقع ©xyz إن وجد (يبقى مخفيًا حتى تضغط إظهاره)، ووسوم ID3 لملفات MP3. محليًا فقط.",
+  mediaBtn:"قراءة المعلومات",
+  t4:"4) معلومات مستند (PDF وDOCX)",
+  t4d:"المؤلف والبرنامج والتواريخ من PDF (Info/XMP) أو DOCX (core.xml/app.xml). محليًا فقط. بيانات في تيارات مضغوطة أو PDF مشفر قد لا تُقرأ، ف«غير موجود» لا يعني الغياب المؤكد.",
+  docBtn:"قراءة المعلومات",
+  t5:"5) بصمة SHA-256 ومقارنة ملفين",
+  t5d:"بصمة ملف عبر WebCrypto محليًا، وملف ثانٍ اختياري للمقارنة (تطابق البصمة يعني تطابق المحتوى بايتًا ببايت).",
+  fileA:"الملف الأول",fileB:"الملف الثاني (اختياري للمقارنة)",hashBtn:"حساب البصمة",
+  t6:"6) فحص رابط دون فتحه",
+  t6d:"معاملات تتبع، مختصرات معروفة، Punycode، مضيف IP، خدعة @، ورابط نظيف. لا يُفتح الرابط تلقائيًا. حدّ صريح: المتصفح لا يستطيع كشف وجهة المختصر (قيود النطاقات)؛ كشف سلسلة التحويلات في CLI: nexus --url-check <url> --follow-redirects",
+  urlBtn:"فحص الرابط",urlPh:"https://example.com/?utm_source=...",
+  t7:"7) معلومات IP تقريبية",
+  t7d:"إفصاح: عند ضغط الزر فقط يُرسل الـIP المستعلم عنه إلى خدمة ipwho.is (وعنوانك العام ظاهر لها كما في أي طلب). النتيجة تقريبية على مستوى المدينة في أفضل حال وغالبًا خاطئة مع VPN أو الجوال. ممنوع تتبع الأشخاص. اترك الخانة فارغة لعنوانك العام.",
+  ipBtn:"استعلام (يرسل إلى ipwho.is)",
+  t8:"8) فحص كلمة مرور مسربة (Have I Been Pwned)",
+  t8d:"لكلمات مرورك أنت فقط. لا تُخزن ولا تُرسل كلمة المرور: تُرسل أول 5 خانات فقط من بصمة SHA-1 (k-anonymity) وتتم المقارنة في متصفحك. «غير موجودة» لا يعني أمانًا مضمونًا.",
+  pwBtn:"فحص كلمتي",
+  t9:"9) شهادة وأمان موقع",
+  t9d:"حدّ المتصفح بصدق: المتصفح لا يتيح قراءة شهادة TLS أو ترويسات الأمان لمواقع أخرى (قيود النطاقات)، فلا ندّعي فحصها هنا. ما يمكن هنا: التحقق من https ومحاولة وصول معلنة. الفحص الكامل (الشهادة والانتهاء والترويسات) في CLI: nexus --site-check example.com — لمواقعك أو المصرح لك بفحصها فقط.",
+  siteBtn:"تحقق أساسي (يرسل طلبًا للموقع)",
+  t10:"10) تحليل ترويسات إيميل ملصقة",
+  t10d:"لرسائل وصلتك أنت فقط. From وReply-To وReturn-Path ونتائج SPF/DKIM/DMARC وتحذيرات عدم التطابق. نتائج المصادقة موثوقة فقط إذا كتبها مزود بريدك؛ الترويسات قابلة للتزوير، وعدم التطابق تحذير لا إثبات تصيد.",
+  emailBtn:"تحليل الترويسات",emailPh:"From: ...\nReply-To: ...\nAuthentication-Results: ..."
+ },
+ en:{
+  title:"Extra privacy & security tools (10 tools)",
+  desc:"Strip image metadata, image-edit hints, video/audio and document info, SHA-256 fingerprint, link check, approximate IP info, pwned-password check, honest browser limits for site-certificate checks, and email-header analysis. Processed locally in your browser; your files are never uploaded. The disclosed exceptions (IP, password) happen only when you tap the button.",
+  termsTitle:"Terms of use & legal liability — read before you agree:",
+  terms:[
+   "Use only on files, photos, videos, documents, passwords, links, messages, and sites you own, or have explicit permission to inspect. The password you check is your own; email headers come from messages delivered to you.",
+   "You alone bear full legal responsibility for how you use the results; the tool's author is not responsible for misuse.",
+   "Tracking people or violating anyone's privacy is prohibited, including misuse of IP info or a file's location.",
+   "Files are processed locally in your browser and never uploaded. Disclosed exceptions, on your tap only: IP lookup sends the IP to ipwho.is; the password check sends the first 5 chars of the SHA-1 hash to Have I Been Pwned; the basic site check sends a request to that site.",
+   "Results are defensive guidance: edit hints are not proof, IP location is approximate, absence from breach data does not guarantee a password is safe, and a clean link does not guarantee a safe destination."
+  ],
+  agree:"I agree to these terms and accept full legal responsibility.",
+  unlock:"Enable the tools",
+  t1:"1) Strip EXIF / photo location",
+  t1d:"Produces a clean JPEG (drops APP1/APP13/COM) or PNG (drops eXIf/text chunks) without re-encoding pixels, verified by re-scanning the clean copy before download. The original is untouched.",
+  stripBtn:"Clean the image",
+  t2:"2) Image-edit hints",
+  t2d:"Heuristics only: editor software, date gaps, thumbnail, XMP/Photoshop blocks. Hints, not proof — absence does not prove originality, presence does not prove pixels were altered.",
+  editBtn:"Check hints",
+  t3:"3) Video/audio info (MP4 & MP3)",
+  t3d:"MP4/MOV dates, duration, dimensions and ©xyz location if present (stays hidden until you tap reveal), plus MP3 ID3 tags. Local only.",
+  mediaBtn:"Read info",
+  t4:"4) Document info (PDF & DOCX)",
+  t4d:"Author/software/dates from PDF (Info/XMP) or DOCX (core.xml/app.xml). Local only. Metadata in compressed streams or encrypted PDFs may be unreadable, so 'not found' is not proof of absence.",
+  docBtn:"Read info",
+  t5:"5) SHA-256 fingerprint & compare two files",
+  t5d:"File fingerprint via WebCrypto, locally, with an optional second file to compare (matching hashes mean byte-for-byte identical content).",
+  fileA:"First file",fileB:"Second file (optional, to compare)",hashBtn:"Compute fingerprint",
+  t6:"6) Check a link without opening it",
+  t6d:"Tracking parameters, known shorteners, punycode, IP host, @ trick, and a clean link. The link is never opened automatically. Honest limit: the browser cannot reveal a shortener's destination (cross-origin limits); trace redirects in the CLI: nexus --url-check <url> --follow-redirects",
+  urlBtn:"Check link",urlPh:"https://example.com/?utm_source=...",
+  t7:"7) Approximate IP info",
+  t7d:"Disclosure: only when you tap the button is the queried IP sent to ipwho.is (your own public IP is visible to it, as with any request). Results are approximate — city-level at best, often wrong with VPN/mobile. Never track people. Leave empty for your own public IP.",
+  ipBtn:"Look up (sends to ipwho.is)",
+  t8:"8) Pwned-password check (Have I Been Pwned)",
+  t8d:"Your own passwords only. The password is never stored or sent: only the first 5 chars of its SHA-1 hash are sent (k-anonymity) and matching happens in your browser. 'Not found' does not guarantee safety.",
+  pwBtn:"Check my password",
+  t9:"9) Site certificate & security",
+  t9d:"Honest browser limit: browsers do not expose TLS certificates or security headers of other sites (cross-origin limits), so we do not claim to check them here. Possible here: https check and a disclosed reachability attempt. Full check (certificate, expiry, headers) in the CLI: nexus --site-check example.com — only sites you own or are authorised to test.",
+  siteBtn:"Basic check (sends a request to the site)",
+  t10:"10) Pasted email-header analysis",
+  t10d:"Only messages delivered to you. From, Reply-To, Return-Path, SPF/DKIM/DMARC results and mismatch warnings. Auth results are trustworthy only when written by your provider; headers can be forged, and mismatches are warnings, not proof of phishing.",
+  emailBtn:"Analyse headers",emailPh:"From: ...\nReply-To: ...\nAuthentication-Results: ..."
+ }
+};
+function xt(key){return XT[english?"en":"ar"][key]||key}
+function renderExtraLabels(){
+ document.querySelectorAll("[data-xt]").forEach(el=>{el.textContent=xt(el.dataset.xt)});
+ document.querySelectorAll("[data-xt-ph]").forEach(el=>{el.placeholder=xt(el.dataset.xtPh)});
+ const terms=document.getElementById("extraTerms");
+ if(terms)terms.innerHTML=xt("terms").map(t=>`<li>${esc(t)}</li>`).join("");
+}
+function extraGuard(out){
+ if(extraUnlocked)return true;
+ if(out)out.innerHTML=`<p class="warn">${english?"Agree to the terms above first.":"وافق على الشروط أعلاه أولًا."}</p>`;
+ return false;
+}
+function rowsHtml(rows){
+ const shown=rows.filter(([,v])=>v!==null&&v!==undefined&&v!=="");
+ if(!shown.length)return "";
+ return `<div class="rows">${shown.map(([k,v])=>`<div class="row"><div class="key">${esc(k)}</div><div class="value" dir="auto">${esc(v)}</div></div>`).join("")}</div>`;
+}
+function warnHtml(warnings){
+ if(!warnings.length)return `<p class="ok">${english?"No warnings.":"لا تحذيرات."}</p>`;
+ const labels=english?{high:"HIGH",medium:"MEDIUM",low:"LOW",info:"INFO",strong:"STRONG",weak:"WEAK"}
+  :{high:"عالٍ",medium:"متوسط",low:"منخفض",info:"معلومة",strong:"قوي",weak:"ضعيف"};
+ return `<div class="rows">${warnings.map(w=>`<div class="row"><div class="key">${esc(labels[w.level]||w.level)}</div><div class="value" dir="auto">${esc(english?w.en:w.ar)}</div></div>`).join("")}</div>`;
+}
+async function shaHex(algorithm,buffer){
+ const digest=await crypto.subtle.digest(algorithm,buffer);
+ return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function pickFile(id){return document.getElementById(id)?.files?.[0]||null}
+function needFile(out){
+ out.innerHTML=`<p class="warn">${english?"Choose a file first.":"اختر ملفًا أولًا."}</p>`;
+}
+
+/* 1) Strip image metadata */
+function stripJpegBytes(bytes){
+ if(bytes[0]!==0xFF||bytes[1]!==0xD8)throw new Error("jpeg");
+ const drop={0xE1:"APP1 (EXIF/XMP)",0xED:"APP13 (Photoshop IRB)",0xFE:"COM"};
+ const parts=[bytes.slice(0,2)],removed=[];
+ let pos=2;
+ while(pos+4<=bytes.length){
+  if(bytes[pos]!==0xFF)throw new Error("jpeg-structure");
+  const marker=bytes[pos+1];
+  if(marker===0xDA){parts.push(bytes.slice(pos));return{clean:joinBytes(parts),removed}}
+  if(marker===0xD9){parts.push(bytes.slice(pos,pos+2));return{clean:joinBytes(parts),removed}}
+  if(marker===0x01||(marker>=0xD0&&marker<=0xD7)){parts.push(bytes.slice(pos,pos+2));pos+=2;continue}
+  const length=(bytes[pos+2]<<8)|bytes[pos+3];
+  if(length<2||pos+2+length>bytes.length)throw new Error("jpeg-length");
+  if(drop[marker])removed.push(drop[marker]);
+  else parts.push(bytes.slice(pos,pos+2+length));
+  pos+=2+length;
+ }
+ throw new Error("jpeg-truncated");
+}
+function stripPngBytes(bytes){
+ const sig=[0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A];
+ if(sig.some((b,i)=>bytes[i]!==b))throw new Error("png");
+ const drop=new Set(["eXIf","tEXt","zTXt","iTXt"]);
+ const parts=[bytes.slice(0,8)],removed=[];
+ let pos=8,seenEnd=false;
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ while(pos+8<=bytes.length){
+  const length=view.getUint32(pos);
+  const type=String.fromCharCode(...bytes.slice(pos+4,pos+8));
+  const end=pos+12+length;
+  if(end>bytes.length)throw new Error("png-truncated");
+  if(drop.has(type))removed.push(type);
+  else parts.push(bytes.slice(pos,end));
+  pos=end;
+  if(type==="IEND"){seenEnd=true;break}
+ }
+ if(!seenEnd)throw new Error("png-truncated");
+ return{clean:joinBytes(parts),removed};
+}
+function joinBytes(parts){
+ const total=parts.reduce((s,p)=>s+p.length,0);
+ const out=new Uint8Array(total);let offset=0;
+ for(const part of parts){out.set(part,offset);offset+=part.length}
+ return out;
+}
+function remainingMeta(bytes,isJpeg){
+ try{
+  const again=isJpeg?stripJpegBytes(bytes):stripPngBytes(bytes);
+  return again.removed;
+ }catch{return["unparseable"]}
+}
+async function runStrip(){
+ const out=document.getElementById("stripResult");
+ if(!extraGuard(out))return;
+ const file=pickFile("stripFile");if(!file)return needFile(out);
+ try{
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  const isJpeg=bytes[0]===0xFF&&bytes[1]===0xD8;
+  const isPng=bytes[0]===0x89&&bytes[1]===0x50;
+  if(!isJpeg&&!isPng)throw new Error("format");
+  const{clean,removed}=isJpeg?stripJpegBytes(bytes):stripPngBytes(bytes);
+  const remaining=remainingMeta(clean,isJpeg);
+  let exifNote="";
+  try{
+   const meta=await exifr.parse(new Blob([clean]),true)||{};
+   const gpsKeys=Object.keys(meta).filter(k=>/gps|latitude|longitude/i.test(k));
+   exifNote=gpsKeys.length
+    ?(english?"WARNING: GPS keys still parsed after cleaning!":"تحذير: ما تزال مفاتيح GPS تُقرأ بعد التنظيف!")
+    :(english?"Re-parse with exifr: no GPS/EXIF location keys found.":"إعادة القراءة بـexifr: لا مفاتيح موقع GPS/EXIF.");
+  }catch{exifNote=english?"exifr re-parse found no metadata.":"إعادة قراءة exifr لم تجد بيانات وصفية."}
+  const cleanName=file.name.replace(/(\.[^.]+)?$/,"-clean$1");
+  const url=URL.createObjectURL(new Blob([clean],{type:isJpeg?"image/jpeg":"image/png"}));
+  out.innerHTML=rowsHtml([
+   [english?"File":"الملف",file.name],
+   [english?"Removed segments":"المقاطع المحذوفة",removed.length?removed.join(", "):(english?"none found":"لا شيء")],
+   [english?"Size before → after":"الحجم قبل ← بعد",`${humanSize(bytes.length)} → ${humanSize(clean.length)}`],
+   [english?"Verification":"التحقق",remaining.length
+     ?(english?"FAILED — metadata remains: ":"فشل — تبقى بيانات: ")+remaining.join(", ")
+     :(english?"Clean: re-scan found no metadata segments. ":"نظيفة: إعادة الفحص لم تجد مقاطع بيانات وصفية. ")+exifNote]
+  ])+(remaining.length?"":`<div class="actions" style="margin-top:12px"><a href="${url}" download="${esc(cleanName)}">${english?"Download clean copy":"تنزيل النسخة النظيفة"}</a></div>`);
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Could not clean this file. Only valid JPEG/PNG are supported.":"تعذّر تنظيف هذا الملف. يُدعم JPEG/PNG الصحيح فقط."}</p>`;
+ }
+}
+
+/* 2) Image-edit hints */
+const EDITOR_NAMES=["photoshop","lightroom","gimp","snapseed","picsart","canva","affinity","pixelmator","paint.net","acdsee","capture one","darktable","rawtherapee","facetune","airbrush","meitu","vsco","instagram","adobe"];
+async function runDetectEdit(){
+ const out=document.getElementById("editResult");
+ if(!extraGuard(out))return;
+ const file=pickFile("editFile");if(!file)return needFile(out);
+ const findings=[];
+ const add=(level,en,ar)=>findings.push({level,en,ar});
+ let meta={};
+ try{meta=await exifr.parse(file,true)||{}}catch{meta={}}
+ const software=String(meta.Software||"");
+ if(software){
+  if(EDITOR_NAMES.some(n=>software.toLowerCase().includes(n)))
+   add("strong",`Software tag names an editor: ${software}. The file was saved by editing software.`,`حقل البرنامج يسمي محررًا: ${software}. حُفظ الملف ببرنامج تحرير.`);
+  else add("info",`Software tag present: ${software}.`,`يوجد حقل برنامج: ${software}.`);
+ }
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ if(bytes[0]===0xFF&&bytes[1]===0xD8){
+  let pos=2;
+  while(pos+4<=bytes.length&&bytes[pos]===0xFF){
+   const marker=bytes[pos+1];
+   if(marker===0xDA||marker===0xD9)break;
+   if(marker===0x01||(marker>=0xD0&&marker<=0xD7)){pos+=2;continue}
+   const length=(bytes[pos+2]<<8)|bytes[pos+3];
+   const segment=new TextDecoder("latin1").decode(bytes.slice(pos+4,pos+2+length));
+   if(marker===0xED)add("strong","Photoshop IRB block (APP13) present — saved by Photoshop or compatible editor.","يوجد بلوك Photoshop IRB (APP13) — حُفظ بفوتوشوب أو محرر متوافق.");
+   else if(marker===0xE1&&segment.slice(0,64).includes("ns.adobe.com/xap"))
+    add("medium","XMP packet present — metadata written by an editor/cataloguer (common after editing, also after innocent tagging).","توجد حزمة XMP — كُتبت البيانات بمحرر أو مفهرس (شائع بعد التحرير، وأيضًا بعد وسم بريء).");
+   else if(marker===0xFE)add("info","JPEG comment segment (COM) present.","يوجد تعليق JPEG (COM).");
+   pos+=2+length;
+  }
+ }
+ const asDate=v=>v instanceof Date?v:(v?new Date(v):null);
+ const original=asDate(meta.DateTimeOriginal),modified=asDate(meta.ModifyDate),digitized=asDate(meta.CreateDate);
+ if(original&&modified&&!isNaN(original)&&!isNaN(modified)&&(modified-original)>3600e3)
+  add("medium",`ModifyDate is ${Math.round((modified-original)/3600e3)}h after capture — re-saved well after the photo was taken.`,`تاريخ التعديل بعد التصوير بـ${Math.round((modified-original)/3600e3)} ساعة — أُعيد الحفظ بعد الالتقاط بمدة.`);
+ if(original&&digitized&&!isNaN(original)&&!isNaN(digitized)&&Math.abs(digitized-original)>3600e3)
+  add("medium","CreateDate differs from DateTimeOriginal by over an hour — unusual for an untouched camera file.","تاريخ الإنشاء يختلف عن تاريخ التصوير بأكثر من ساعة — غير معتاد في ملف كاميرا لم يُمس.");
+ const keys=Object.keys(meta);
+ if(!keys.length)
+  add("info","No EXIF metadata at all. Messaging apps and editors often strip it; this alone proves nothing either way.","لا توجد بيانات EXIF أصلًا. تطبيقات المراسلة والمحررات تحذفها غالبًا؛ وهذا وحده لا يثبت شيئًا.");
+ else if(!meta.Make&&!meta.Model)
+  add("weak","EXIF exists but camera Make/Model are missing — possible re-save that dropped camera tags.","يوجد EXIF لكن اسم الكاميرا وطرازها مفقودان — احتمال إعادة حفظ أسقطت وسوم الكاميرا.");
+ let thumbnail=null;
+ try{thumbnail=await exifr.thumbnail(file)}catch{thumbnail=null}
+ if(thumbnail&&thumbnail.length)
+  add("info",`Embedded EXIF thumbnail present (${humanSize(thumbnail.length)}). A stale thumbnail differing from the main image is a classic edit clue; pixels are not compared here.`,`توجد مصغرة EXIF مضمّنة (${humanSize(thumbnail.length)}). المصغرة القديمة المختلفة دليل تحرير كلاسيكي؛ لا تُقارن البكسلات هنا.`);
+ else if(keys.length)
+  add("weak","EXIF present but no embedded thumbnail — many editors drop it on save (some cameras never write one).","يوجد EXIF بلا مصغرة — محررات كثيرة تسقطها عند الحفظ (وبعض الكاميرات لا تكتبها أصلًا).");
+ const strong=findings.filter(f=>f.level==="strong").length;
+ const medium=findings.filter(f=>f.level==="medium").length;
+ const verdict=(strong||medium>=2)
+  ?(english?"Likely edited or re-saved (hints, not proof).":"غالبًا محررة أو معاد حفظها (مؤشرات، لا إثبات).")
+  :(medium||findings.some(f=>f.level==="weak"))
+   ?(english?"Some hints — inconclusive.":"بعض المؤشرات — غير حاسم.")
+   :(english?"No edit hints found.":"لا مؤشرات تعديل.");
+ out.innerHTML=`<p class="${strong||medium>=2?"warn":"ok"}">${esc(verdict)}</p>`+warnHtml(findings)
+  +`<p><small>${english?"Heuristics only — NOT proof. No pixel forensics (ELA etc.) is performed. Absence of hints does not prove the image is original.":"هيورستك فقط — ليست إثباتًا. لا تحليل جنائي للبكسلات. غياب المؤشرات لا يثبت أن الصورة أصلية."}</small></p>`;
+}
+
+/* 3) Media info */
+function mp4Boxes(bytes,start,end){
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ const boxes=[];let pos=start;
+ while(pos+8<=end){
+  let size=view.getUint32(pos);const type=String.fromCharCode(...bytes.slice(pos+4,pos+8));
+  let header=8;
+  if(size===1){size=Number(view.getBigUint64(pos+8));header=16}
+  else if(size===0)size=end-pos;
+  if(size<header||pos+size>end)break;
+  boxes.push({type,body:pos+header,end:pos+size});
+  pos+=size;
+ }
+ return boxes;
+}
+function ilstText(bytes,box){
+ for(const inner of mp4Boxes(bytes,box.body,box.end)){
+  if(inner.type==="data"&&inner.end-inner.body>8)
+   return new TextDecoder().decode(bytes.slice(inner.body+8,inner.end)).replace(/\0/g,"").trim()||null;
+ }
+ const text=new TextDecoder().decode(bytes.slice(box.body,box.end)).replace(/\0/g,"").trim();
+ return text||null;
+}
+function parseMp4(bytes){
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ const info={tracks:[],tags:{}};let location=null;
+ const macTime=v=>v?new Date((v-2082844800)*1000).toISOString():null;
+ const walk=(start,end,depth)=>{
+  if(depth>8)return;
+  for(const box of mp4Boxes(bytes,start,end)){
+   const payload=box.body;
+   if(box.type==="mvhd"&&box.end-payload>=20){
+    const version=bytes[payload];
+    if(version===1&&box.end-payload>=32){
+     info.created=macTime(Number(view.getBigUint64(payload+4)));
+     info.modified=macTime(Number(view.getBigUint64(payload+12)));
+     const scale=view.getUint32(payload+20);
+     if(scale)info.duration=Math.round(Number(view.getBigUint64(payload+24))/scale*1000)/1000;
+    }else{
+     info.created=macTime(view.getUint32(payload+4));
+     info.modified=macTime(view.getUint32(payload+8));
+     const scale=view.getUint32(payload+12);
+     if(scale)info.duration=Math.round(view.getUint32(payload+16)/scale*1000)/1000;
+    }
+   }else if(box.type==="tkhd"&&box.end-payload>=8){
+    const width=view.getUint32(box.end-8)>>>16,height=view.getUint32(box.end-4)>>>16;
+    if(width||height)info.tracks.push({width,height});
+   }else if(box.type==="hdlr"&&box.end-payload>=12){
+    const handler=String.fromCharCode(...bytes.slice(payload+8,payload+12));
+    (info.handlers=info.handlers||[]).push({vide:"video",soun:"audio",text:"text",meta:"metadata"}[handler]||handler);
+   }else if(box.type==="©xyz"||box.type==="\u00A9xyz"){
+    location=ilstText(bytes,box);
+   }else if(["©too","©nam","©day","©cmt","©wrt","©gen","desc"].includes(box.type)){
+    const text=ilstText(bytes,box);if(text)info.tags[box.type]=text;
+   }else if(["moov","trak","mdia","udta","ilst","minf","stbl","edts","dinf"].includes(box.type)){
+    walk(box.body,box.end,depth+1);
+   }else if(box.type==="meta"){
+    walk(box.body+4,box.end,depth+1);
+   }
+  }
+ };
+ walk(0,bytes.length,0);
+ if(!location){
+  const text=new TextDecoder("latin1").decode(bytes);
+  const idx=text.indexOf("\xA9xyz");
+  if(idx>=0){
+   const match=text.slice(idx,idx+128).match(/[+-]\d{2,3}(?:\.\d+)?[+-]\d{3}(?:\.\d+)?(?:[+-]\d+(?:\.\d+)?)?\/?/);
+   if(match)location=match[0];
+  }
+ }
+ if(location){
+  const match=String(location).match(/([+-]\d{2,3}(?:\.\d+)?)([+-]\d{3}(?:\.\d+)?)([+-]\d+(?:\.\d+)?)?/);
+  if(match)info.location={latitude:parseFloat(match[1]),longitude:parseFloat(match[2]),
+   altitude:match[3]?parseFloat(match[3]):null,raw:String(location).trim()};
+ }
+ return info;
+}
+function parseMp3(bytes){
+ const info={tags:{}};
+ const frameNames={TIT2:"title",TPE1:"artist",TALB:"album",TYER:"year",TDRC:"date",TCON:"genre",TCOM:"composer",TPE2:"album_artist",TRCK:"track",TENC:"encoded_by",TSSE:"encoder",TCOP:"copyright",TPUB:"publisher"};
+ const decodeText=raw=>{
+  if(!raw.length)return "";
+  const enc=raw[0],body=raw.slice(1);
+  try{
+   if(enc===1)return new TextDecoder("utf-16").decode(body).replace(/\0/g," ").trim();
+   if(enc===2)return new TextDecoder("utf-16be").decode(body).replace(/\0/g," ").trim();
+   if(enc===0)return new TextDecoder("windows-1252").decode(body).replace(/\0/g," ").trim();
+   return new TextDecoder().decode(body).replace(/\0/g," ").trim();
+  }catch{return ""}
+ };
+ if(bytes[0]===0x49&&bytes[1]===0x44&&bytes[2]===0x33&&bytes.length>=10){
+  const major=bytes[3];
+  const size=((bytes[6]&0x7F)<<21)|((bytes[7]&0x7F)<<14)|((bytes[8]&0x7F)<<7)|(bytes[9]&0x7F);
+  info.id3=`2.${major}.${bytes[4]}`;
+  let pos=10;const end=Math.min(10+size,bytes.length),header=major===2?6:10;
+  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  while(pos+header<=end){
+   let id,frameSize;
+   if(major===2){
+    id=String.fromCharCode(...bytes.slice(pos,pos+3));
+    frameSize=(bytes[pos+3]<<16)|(bytes[pos+4]<<8)|bytes[pos+5];
+   }else{
+    id=String.fromCharCode(...bytes.slice(pos,pos+4));
+    frameSize=major===4
+     ?((bytes[pos+4]&0x7F)<<21)|((bytes[pos+5]&0x7F)<<14)|((bytes[pos+6]&0x7F)<<7)|(bytes[pos+7]&0x7F)
+     :view.getUint32(pos+4);
+   }
+   if(!id.replace(/\0/g,"")||frameSize<=0)break;
+   const body=bytes.slice(pos+header,pos+header+frameSize);
+   if(frameNames[id])info.tags[frameNames[id]]=decodeText(body);
+   else if(id==="APIC")info.tags.cover_art=english?"present":"موجودة";
+   else if(id.startsWith("T"))info.tags[id]=decodeText(body);
+   pos+=header+frameSize;
+  }
+ }
+ if(bytes.length>=128){
+  const tail=bytes.slice(bytes.length-128);
+  if(tail[0]===0x54&&tail[1]===0x41&&tail[2]===0x47){
+   const field=(a,b)=>new TextDecoder("windows-1252").decode(tail.slice(a,b)).replace(/\0/g,"").trim();
+   info.id3v1={title:field(3,33),artist:field(33,63),album:field(63,93),year:field(93,97)};
+  }
+ }
+ return info;
+}
+let mediaLocation=null;
+async function runMedia(){
+ const out=document.getElementById("mediaResult");
+ if(!extraGuard(out))return;
+ const file=pickFile("mediaFile");if(!file)return needFile(out);
+ mediaLocation=null;
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ const isMp4=String.fromCharCode(...bytes.slice(4,8))==="ftyp"||/\.(mp4|mov|m4v|m4a)$/i.test(file.name);
+ const isMp3=(bytes[0]===0x49&&bytes[1]===0x44&&bytes[2]===0x33)||/\.mp3$/i.test(file.name);
+ if(!isMp4&&!isMp3){
+  out.innerHTML=`<p class="warn">${english?"Unsupported file: only MP4/MOV and MP3 are parsed.":"ملف غير مدعوم: يُحلل MP4/MOV وMP3 فقط."}</p>`;return;
+ }
+ if(isMp3&&!isMp4){
+  const info=parseMp3(bytes);
+  out.innerHTML=rowsHtml([
+   [english?"File":"الملف",file.name],["ID3",info.id3||null],
+   ...Object.entries(info.tags),
+   ...(info.id3v1?Object.entries(info.id3v1).map(([k,v])=>["ID3v1 "+k,v]):[])
+  ])+`<p class="ok">${english?"No embedded location in MP3 tags read here.":"لا موقع مضمّن في وسوم MP3 المقروءة هنا."}</p>`;
+  return;
+ }
+ const info=parseMp4(bytes);
+ mediaLocation=info.location||null;
+ let html=rowsHtml([
+  [english?"File":"الملف",file.name],
+  [english?"Created (UTC)":"الإنشاء (UTC)",info.created],
+  [english?"Modified (UTC)":"التعديل (UTC)",info.modified],
+  [english?"Duration":"المدة",info.duration!==undefined?info.duration+" s":null],
+  [english?"Tracks":"المسارات",info.handlers?info.handlers.join(", "):null],
+  [english?"Dimensions":"الأبعاد",info.tracks.length?info.tracks.map(t=>`${t.width} × ${t.height}`).join(", "):null],
+  ...Object.entries(info.tags)
+ ]);
+ if(mediaLocation){
+  html+=`<p class="warn">${english?"This file contains embedded location data (©xyz), hidden below. Anyone you share the original with can extract it.":"هذا الملف يحمل موقعًا مضمّنًا (©xyz) مخفيًا أدناه. أي شخص تشاركه الأصل يستطيع استخراجه."}</p>
+  <div class="actions"><button class="secondary" id="mediaLocBtn">${english?"Show file location":"إظهار موقع الملف"}</button></div>
+  <div id="mediaLocOut" aria-live="polite"></div>`;
+ }else{
+  html+=`<p class="ok">${english?"No embedded location found in this file.":"لا موقع مضمّنًا في هذا الملف."}</p>`;
+ }
+ out.innerHTML=html;
+ const btn=document.getElementById("mediaLocBtn");
+ if(btn)btn.addEventListener("click",()=>{
+  if(!mediaLocation)return;
+  const{latitude:lat,longitude:lon,altitude}=mediaLocation;
+  document.getElementById("mediaLocOut").innerHTML=rowsHtml([
+   [english?"Location":"الموقع",`${lat}, ${lon}${altitude!==null?` · ${altitude} m`:""}`]
+  ])+`<div class="actions" style="margin-top:12px">
+   <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" target="_blank" rel="noopener noreferrer">${english?"Search in Google Maps":"بحث في خرائط Google"}</a>
+   <a href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}" target="_blank" rel="noopener noreferrer">${english?"Open in OpenStreetMap":"فتح في OpenStreetMap"}</a></div>
+   <p><small>${english?"Coordinates are sent to the map service only if you tap a link.":"تُرسل الإحداثيات لخدمة الخرائط فقط إن ضغطت رابطًا."}</small></p>`;
+ });
+}
+
+/* 4) Document info */
+function pdfString(raw){
+ raw=raw.trim();
+ if(raw.startsWith("<")&&raw.endsWith(">")){
+  let hex=raw.slice(1,-1).replace(/\s+/g,"");
+  if(hex.length%2)hex+="0";
+  const bytes=new Uint8Array(hex.match(/../g)?.map(h=>parseInt(h,16))||[]);
+  if(bytes[0]===0xFE&&bytes[1]===0xFF)return new TextDecoder("utf-16be").decode(bytes.slice(2)).trim();
+  return new TextDecoder("windows-1252").decode(bytes).trim();
+ }
+ if(raw.startsWith("(")&&raw.endsWith(")")){
+  const body=raw.slice(1,-1).replace(/\\([()\\])/g,"$1").replace(/\\n/g,"\n").replace(/\\r/g,"").replace(/\\t/g,"\t");
+  const bytes=new Uint8Array([...body].map(c=>c.charCodeAt(0)&0xFF));
+  if(bytes[0]===0xFE&&bytes[1]===0xFF)return new TextDecoder("utf-16be").decode(bytes.slice(2)).trim();
+  try{return new TextDecoder().decode(bytes).trim()}catch{return body.trim()}
+ }
+ return raw;
+}
+function pdfDate(value){
+ const m=String(value).match(/^D:(\d{4})(\d{2})?(\d{2})?(\d{2})?(\d{2})?(\d{2})?/);
+ if(!m)return value;
+ return `${m[1]}-${m[2]||"01"}-${m[3]||"01"}T${m[4]||"00"}:${m[5]||"00"}:${m[6]||"00"}`;
+}
+function parsePdf(bytes){
+ const text=new TextDecoder("latin1").decode(bytes);
+ const info={fields:{},xmp:{}};
+ const version=text.match(/^%PDF-(\d+\.\d+)/);
+ if(version)info.version=version[1];
+ info.encrypted=text.includes("/Encrypt");
+ const pages=text.match(/\/Type\s*\/Page[^s]/g);
+ info.pages=pages?pages.length:null;
+ const keys={Title:"title",Author:"author",Creator:"creator_tool",Producer:"producer",Subject:"subject",Keywords:"keywords",CreationDate:"created",ModDate:"modified"};
+ for(const[key,name]of Object.entries(keys)){
+  const match=text.match(new RegExp("/"+key+"\\s*(\\((?:\\\\.|[^()\\\\])*\\)|<[0-9A-Fa-f\\s]*>)"));
+  if(match){
+   const value=pdfString(match[1]);
+   if(value)info.fields[name]=(name==="created"||name==="modified")?pdfDate(value):value;
+  }
+ }
+ const xmpMatch=text.match(/<x:xmpmeta[\s\S]*?<\/x:xmpmeta>/);
+ if(xmpMatch){
+  const xmp=xmpMatch[0];
+  const patterns={creator_tool:/<xmp:CreatorTool>([^<]+)<\/xmp:CreatorTool>/,created:/<xmp:CreateDate>([^<]+)<\/xmp:CreateDate>/,modified:/<xmp:ModifyDate>([^<]+)<\/xmp:ModifyDate>/,producer:/<pdf:Producer>([^<]+)<\/pdf:Producer>/,title:/<dc:title>[\s\S]*?<rdf:li[^>]*>([^<]+)<\/rdf:li>/,author:/<dc:creator>[\s\S]*?<rdf:li[^>]*>([^<]+)<\/rdf:li>/};
+  for(const[name,pattern]of Object.entries(patterns)){
+   const found=xmp.match(pattern);
+   if(found)info.xmp[name]=found[1].trim();
+  }
+  for(const[name,attr]of Object.entries({creator_tool:"xmp:CreatorTool",created:"xmp:CreateDate",modified:"xmp:ModifyDate",producer:"pdf:Producer"})){
+   if(!info.xmp[name]){
+    const found=xmp.match(new RegExp(attr+'="([^"]+)"'));
+    if(found)info.xmp[name]=found[1].trim();
+   }
+  }
+ }
+ return info;
+}
+async function unzipEntry(bytes,wanted){
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ let eocd=-1;
+ for(let i=bytes.length-22;i>=Math.max(0,bytes.length-22-65536);i--){
+  if(view.getUint32(i,true)===0x06054b50){eocd=i;break}
+ }
+ if(eocd<0)throw new Error("zip");
+ const count=view.getUint16(eocd+10,true);
+ let pos=view.getUint32(eocd+16,true);
+ for(let n=0;n<count;n++){
+  if(view.getUint32(pos,true)!==0x02014b50)break;
+  const method=view.getUint16(pos+10,true);
+  const compSize=view.getUint32(pos+20,true);
+  const nameLen=view.getUint16(pos+28,true);
+  const extraLen=view.getUint16(pos+30,true);
+  const commentLen=view.getUint16(pos+32,true);
+  const localOffset=view.getUint32(pos+42,true);
+  const name=new TextDecoder().decode(bytes.slice(pos+46,pos+46+nameLen));
+  if(name===wanted){
+   const localNameLen=view.getUint16(localOffset+26,true);
+   const localExtraLen=view.getUint16(localOffset+28,true);
+   const dataStart=localOffset+30+localNameLen+localExtraLen;
+   const compressed=bytes.slice(dataStart,dataStart+compSize);
+   if(method===0)return compressed;
+   if(method===8){
+    const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+   }
+   throw new Error("zip-method");
+  }
+  pos+=46+nameLen+extraLen+commentLen;
+ }
+ return null;
+}
+function xmlFields(xmlText,mapping){
+ const fields={};
+ const doc=new DOMParser().parseFromString(xmlText,"application/xml");
+ for(const[name,tag]of Object.entries(mapping)){
+  const el=doc.getElementsByTagName(tag)[0];
+  if(el&&el.textContent.trim())fields[name]=el.textContent.trim();
+ }
+ return fields;
+}
+async function runDoc(){
+ const out=document.getElementById("docResult");
+ if(!extraGuard(out))return;
+ const file=pickFile("docFile");if(!file)return needFile(out);
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ try{
+  if(bytes[0]===0x25&&bytes[1]===0x50&&bytes[2]===0x44&&bytes[3]===0x46){
+   const info=parsePdf(bytes);
+   out.innerHTML=rowsHtml([
+    [english?"File":"الملف",file.name],["PDF",info.version||null],
+    [english?"Pages (approx)":"الصفحات (تقريبًا)",info.pages],
+    [english?"Encrypted":"مشفر",info.encrypted?(english?"yes":"نعم"):(english?"no":"لا")],
+    ...Object.entries(info.fields).map(([k,v])=>["Info · "+k,v]),
+    ...Object.entries(info.xmp).map(([k,v])=>["XMP · "+k,v])
+   ])+`<p><small>${english?"Metadata in compressed object streams or encrypted PDFs may be unreadable; 'not found' is not proof of absence.":"بيانات التيارات المضغوطة أو PDF المشفر قد لا تُقرأ؛ «غير موجود» ليس إثبات غياب."}</small></p>`;
+   return;
+  }
+  if(bytes[0]===0x50&&bytes[1]===0x4B){
+   const rows=[[english?"File":"الملف",file.name]];
+   const core=await unzipEntry(bytes,"docProps/core.xml");
+   if(core)rows.push(...Object.entries(xmlFields(new TextDecoder().decode(core),
+    {title:"dc:title",author:"dc:creator",last_modified_by:"cp:lastModifiedBy",created:"dcterms:created",modified:"dcterms:modified",keywords:"cp:keywords",category:"cp:category",description:"dc:description",revision:"cp:revision"})).map(([k,v])=>["core · "+k,v]));
+   const app=await unzipEntry(bytes,"docProps/app.xml");
+   if(app)rows.push(...Object.entries(xmlFields(new TextDecoder().decode(app),
+    {application:"Application",company:"Company",pages:"Pages",words:"Words",characters:"Characters"})).map(([k,v])=>["app · "+k,v]));
+   out.innerHTML=rowsHtml(rows)+(core||app?"":`<p class="warn">${english?"No docProps/core.xml or app.xml metadata found.":"لا بيانات docProps/core.xml أو app.xml."}</p>`);
+   return;
+  }
+  throw new Error("format");
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Could not read this document. Only PDF and DOCX are supported.":"تعذّرت قراءة هذا المستند. يُدعم PDF وDOCX فقط."}</p>`;
+ }
+}
+
+/* 5) SHA-256 + compare */
+async function runHash(){
+ const out=document.getElementById("hashResult");
+ if(!extraGuard(out))return;
+ const fileA=pickFile("hashFileA");if(!fileA)return needFile(out);
+ const fileB=pickFile("hashFileB");
+ const hashA=await shaHex("SHA-256",await fileA.arrayBuffer());
+ const rows=[[fileA.name+" · SHA-256",hashA],[english?"Size":"الحجم",humanSize(fileA.size)]];
+ let verdict="";
+ if(fileB){
+  const hashB=await shaHex("SHA-256",await fileB.arrayBuffer());
+  rows.push([fileB.name+" · SHA-256",hashB],[english?"Size":"الحجم",humanSize(fileB.size)]);
+  verdict=hashA===hashB
+   ?`<p class="ok">${english?"Identical: same SHA-256, byte-for-byte same content.":"متطابقان: نفس SHA-256، محتوى متطابق بايتًا ببايت."}</p>`
+   :`<p class="warn">${english?"Different files: SHA-256 does not match.":"ملفان مختلفان: بصمة SHA-256 لا تتطابق."}</p>`;
+ }
+ out.innerHTML=rowsHtml(rows)+verdict;
+}
+/* 6) URL check */
+const TRACKING_PARAMS=new Set(["fbclid","gclid","dclid","gclsrc","msclkid","mc_cid","mc_eid","igshid","igsh","twclid","yclid","ysclid","rb_clickid","_ga","_gl","spm","vero_id","vero_conv","wickedid","oly_anon_id","oly_enc_id","s_cid","ref_src","ref_url","si","feature","mkt_tok","trk","sc_campaign","sc_channel","sc_medium","sc_source","hmb_campaign","hmb_medium","hmb_source","pk_campaign","pk_kwd","piwik_campaign","piwik_kwd","at_medium","at_campaign","guccounter","guce_referrer","guce_referrer_sig","gbraid","wbraid","gad_source","gad_medium","gad_campaignid","srsltid","ttclid","li_fat_id","epik","qclid","rdt_cid"]);
+const TRACKING_PREFIXES=["utm_","pk_","mtm_","matomo_","hsa_","ad_"];
+const SHORTENER_HOSTS=new Set(["bit.ly","t.co","tinyurl.com","goo.gl","ow.ly","is.gd","v.gd","buff.ly","rb.gy","cutt.ly","shorturl.at","qr.ae","2u.pw","s.id","rebrand.ly","bl.ink","short.io","t.ly","tiny.cc","lnkd.in","dlvr.it","ift.tt","soo.gd","clck.ru","u.to","x.co","shorte.st","adf.ly","ouo.io","exe.io","za.gl","gg.gg","tr.im","qr.net","trib.al","flip.it","hubs.ly","bit.do","mcaf.ee","su.pr","snip.ly","po.st","shar.es","aka.ms","fb.me","youtu.be","amzn.to","ebay.to","w.wiki","redd.it","pin.it","spoti.fi"]);
+function isTrackingParam(name){
+ const lowered=name.toLowerCase();
+ return TRACKING_PARAMS.has(lowered)||TRACKING_PREFIXES.some(p=>lowered.startsWith(p));
+}
+function punycodeDecodeLabel(label){
+ // RFC 3492 decode for one xn-- label; returns null on failure.
+ try{
+  const input=label.slice(4).toLowerCase();
+  const output=[];
+  let index=input.lastIndexOf("-");
+  const basic=index>=0?input.slice(0,index):"";
+  for(const ch of basic)output.push(ch.codePointAt(0));
+  let rest=index>=0?input.slice(index+1):input;
+  let n=128,idx=0,bias=72;
+  const digitValue=ch=>{
+   const code=ch.charCodeAt(0);
+   if(code>=97&&code<=122)return code-97;
+   if(code>=65&&code<=90)return code-65;
+   if(code>=48&&code<=57)return code-48+26;
+   return 36;
+  };
+  const adapt=(delta,numPoints,first)=>{
+   delta=first?Math.floor(delta/700):Math.floor(delta/2);
+   delta+=Math.floor(delta/numPoints);
+   let k=0;
+   while(delta>455){delta=Math.floor(delta/35);k+=36}
+   return k+Math.floor(36*delta/(delta+38));
+  };
+  let pos=0;
+  while(pos<rest.length){
+   const oldIdx=idx;let weight=1;
+   for(let k=36;;k+=36){
+    if(pos>=rest.length)throw new Error("puny");
+    const digit=digitValue(rest[pos++]);
+    if(digit>=36)throw new Error("puny");
+    idx+=digit*weight;
+    const t=k<=bias?1:(k>=bias+26?26:k-bias);
+    if(digit<t)break;
+    weight*=36-t;
+   }
+   const outLen=output.length+1;
+   bias=adapt(idx-oldIdx,outLen,oldIdx===0);
+   n+=Math.floor(idx/outLen);
+   idx%=outLen;
+   output.splice(idx,0,n);
+   idx++;
+  }
+  return String.fromCodePoint(...output);
+ }catch{return null}
+}
+function checkUrlData(raw){
+ const warnings=[];
+ const add=(level,en,ar)=>warnings.push({level,en,ar});
+ let candidate=(raw||"").trim();
+ if(!candidate)throw new Error("empty");
+ let assumed=false;
+ if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(candidate)){candidate="https://"+candidate;assumed=true}
+ const url=new URL(candidate);
+ if(url.protocol!=="http:"&&url.protocol!=="https:")throw new Error("scheme");
+ const host=url.hostname.toLowerCase();
+ if(assumed)add("info","No scheme given; https:// was assumed for analysis.","لم يُعطَ مخطط؛ افترضنا https:// للتحليل.");
+ if(url.protocol==="http:")add("medium","Plain http (not https): traffic is unencrypted.","http عادي (ليس https): الحركة غير مشفرة.");
+ if(url.username||url.password)
+  add("high",`@ trick: text before @ (${decodeURIComponent(url.username)}) is NOT the site — the real host is ${host}. Classic phishing disguise.`,`خدعة @: النص قبل @ (${decodeURIComponent(url.username)}) ليس الموقع — المضيف الحقيقي ${host}. تمويه تصيّد كلاسيكي.`);
+ const ipv4=/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
+ const isIp=ipv4||host.includes(":");
+ if(isIp){
+  add("medium",`Host is a raw IP address (${host}) instead of a domain name — common in phishing/malware links.`,`المضيف عنوان IP خام (${host}) بدل اسم نطاق — شائع في روابط التصيد والبرمجيات الخبيثة.`);
+  if(/^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|::1|fe80:)/.test(host))
+   add("high","IP is private/loopback/link-local — the link points inside a local network.","الـIP خاص/محلي — الرابط يشير داخل شبكة محلية.");
+ }
+ if(host.includes("xn--")){
+  const decoded=host.split(".").map(part=>part.startsWith("xn--")?(punycodeDecodeLabel(part)||part):part).join(".");
+  add("medium",`Punycode host (${host}) decodes to ${decoded} — check it is not a look-alike of a brand you trust (homograph attack).`,`مضيف Punycode (${host}) يفك إلى ${decoded} — تأكد أنه ليس شبيهًا بعلامة تثق بها (هجوم الحروف المتشابهة).`);
+ }
+ const labels=host.split(".");
+ const registrable=isIp?host:labels.slice(-2).join(".");
+ const isShortener=SHORTENER_HOSTS.has(host)||SHORTENER_HOSTS.has(registrable);
+ if(isShortener)
+  add("medium",`Known URL shortener (${host}): the real destination is hidden until followed. The browser cannot reveal it (cross-origin limits); trace it in the CLI with --url-check --follow-redirects.`,`مختصر روابط معروف (${host}): الوجهة الحقيقية مخفية حتى يُتبع. المتصفح لا يستطيع كشفها (قيود النطاقات)؛ تتبّعها في CLI بـ --url-check --follow-redirects.`);
+ if(!isIp&&labels.length>=5)
+  add("low",`Many subdomains (${labels.length-2}) — sometimes used to bury the real domain; read the host right-to-left.`,`نطاقات فرعية كثيرة (${labels.length-2}) — تُستخدم أحيانًا لدفن النطاق الحقيقي؛ اقرأ المضيف من اليمين لليسار.`);
+ if(url.port&&url.port!=="80"&&url.port!=="443")
+  add("low",`Unusual port ${url.port}.`,`منفذ غير معتاد ${url.port}.`);
+ const tracking=[];
+ const clean=new URL(url.href);
+ clean.username="";clean.password="";clean.hash="";
+ for(const name of [...clean.searchParams.keys()]){
+  if(isTrackingParam(name)){tracking.push(name);clean.searchParams.delete(name)}
+ }
+ if(tracking.length)
+  add("info",`${tracking.length} tracking parameter(s): ${[...new Set(tracking)].join(", ")}. The clean link below drops them.`,`${tracking.length} معاملة تتبع: ${[...new Set(tracking)].join(", ")}. الرابط النظيف أدناه يحذفها.`);
+ return{host,isIp,isShortener,tracking:[...new Set(tracking)],cleanUrl:clean.href,warnings};
+}
+function runUrl(){
+ const out=document.getElementById("urlResult");
+ if(!extraGuard(out))return;
+ try{
+  const result=checkUrlData(document.getElementById("urlInput").value);
+  out.innerHTML=rowsHtml([
+   [english?"Real host":"المضيف الحقيقي",result.host],
+   [english?"Clean link (not opened)":"الرابط النظيف (لم يُفتح)",result.cleanUrl]
+  ])+warnHtml(result.warnings)
+  +`<div class="actions" style="margin-top:12px"><button class="secondary" id="urlCopy">${english?"Copy clean link":"نسخ الرابط النظيف"}</button></div>
+    <p><small>${english?"Analysis is local; the link was not opened. A clean result does not guarantee the destination is safe.":"التحليل محلي؛ لم يُفتح الرابط. نتيجة نظيفة لا تضمن سلامة الوجهة."}</small></p>`;
+  document.getElementById("urlCopy").addEventListener("click",async()=>{
+   try{await navigator.clipboard.writeText(result.cleanUrl)}catch{}
+  });
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Not a valid http(s) URL.":"ليس رابط http(s) صحيحًا."}</p>`;
+ }
+}
+
+/* 7) IP info via ipwho.is (disclosed, on tap only) */
+async function runIp(){
+ const out=document.getElementById("ipResult");
+ if(!extraGuard(out))return;
+ const target=document.getElementById("ipInput").value.trim();
+ if(target&&!/^[0-9a-fA-F:.]+$/.test(target)){
+  out.innerHTML=`<p class="warn">${english?"Enter a valid IP address, or leave empty for your own.":"أدخل IP صحيحًا، أو اتركه فارغًا لعنوانك."}</p>`;return;
+ }
+ out.innerHTML=`<p>${english?"Querying ipwho.is…":"جارٍ الاستعلام من ipwho.is…"}</p>`;
+ try{
+  const res=await fetch("https://ipwho.is/"+encodeURIComponent(target));
+  if(!res.ok)throw new Error("http "+res.status);
+  const data=await res.json();
+  if(data.success===false)throw new Error(data.message||"lookup failed");
+  const conn=data.connection||{},tz=data.timezone||{};
+  out.innerHTML=rowsHtml([
+   ["IP",data.ip],[english?"Type":"النوع",data.type],
+   [english?"Country":"الدولة",data.country],
+   [english?"Region":"المنطقة",data.region],
+   [english?"City (approx)":"المدينة (تقريبًا)",data.city],
+   [english?"Coordinates (approx)":"الإحداثيات (تقريبًا)",
+    data.latitude!==undefined?`${data.latitude}, ${data.longitude}`:null],
+   ["ISP",conn.isp],[english?"Organisation":"الجهة",conn.org],
+   ["ASN",conn.asn],[english?"Timezone":"المنطقة الزمنية",tz.id]
+  ])+`<p class="warn">${english?"Approximate only — city-level at best, often wrong with VPN/mobile. The queried IP was sent to ipwho.is by your tap. Never use this to track people.":"تقريبي فقط — على مستوى المدينة في أفضل حال وغالبًا خاطئ مع VPN/الجوال. أُرسل الـIP إلى ipwho.is بضغطتك. ممنوع تتبع الأشخاص."}</p>`;
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Lookup failed (network or service error). Try again later.":"فشل الاستعلام (خطأ شبكة أو خدمة). حاول لاحقًا."}</p>`;
+ }
+}
+
+/* 8) Pwned password, k-anonymity */
+async function runPassword(){
+ const out=document.getElementById("pwResult");
+ if(!extraGuard(out))return;
+ const input=document.getElementById("pwInput");
+ const password=input.value;
+ if(!password){
+  out.innerHTML=`<p class="warn">${english?"Type your own password first.":"اكتب كلمة مرورك أنت أولًا."}</p>`;return;
+ }
+ out.innerHTML=`<p>${english?"Checking (only the 5-char hash prefix is sent)…":"جارٍ الفحص (تُرسل بادئة البصمة من 5 خانات فقط)…"}</p>`;
+ try{
+  const digest=(await shaHex("SHA-1",new TextEncoder().encode(password))).toUpperCase();
+  const prefix=digest.slice(0,5),suffix=digest.slice(5);
+  const res=await fetch("https://api.pwnedpasswords.com/range/"+prefix,
+   {headers:{"Add-Padding":"true"}});
+  if(!res.ok)throw new Error("http "+res.status);
+  const body=await res.text();
+  let count=0;
+  for(const line of body.split(/\r?\n/)){
+   const[candidate,occurrences]=line.split(":");
+   if(candidate&&candidate.trim().toUpperCase()===suffix){count=parseInt(occurrences,10)||0;break}
+  }
+  input.value="";
+  out.innerHTML=count>0
+   ?`<p class="warn">${english?`Found in breach data ${count.toLocaleString()} time(s). Change this password everywhere you used it and enable MFA.`:`وُجدت في بيانات تسريبات ${count.toLocaleString()} مرة. غيّرها في كل مكان استخدمتها فيه وفعّل التحقق بخطوتين.`}</p>`
+   :`<p class="ok">${english?"Not found in Have I Been Pwned breach data. That does not guarantee it is strong or safe — use a unique passphrase and MFA.":"غير موجودة في بيانات تسريبات Have I Been Pwned. هذا لا يضمن قوتها أو أمانها — استخدم عبارة مرور فريدة وتحققًا بخطوتين."}</p>`;
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Check failed (network or service error). Your password was not sent.":"فشل الفحص (خطأ شبكة أو خدمة). لم تُرسل كلمة مرورك."}</p>`;
+ }
+}
+
+/* 9) Site check: honest browser limits + disclosed reachability */
+async function runSite(){
+ const out=document.getElementById("siteResult");
+ if(!extraGuard(out))return;
+ let target=document.getElementById("siteInput").value.trim();
+ if(!target){
+  out.innerHTML=`<p class="warn">${english?"Enter a host, e.g. example.com.":"أدخل مضيفًا، مثل example.com."}</p>`;return;
+ }
+ if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(target))target="https://"+target;
+ let url;
+ try{url=new URL(target)}catch{
+  out.innerHTML=`<p class="warn">${english?"Not a valid host or URL.":"مضيف أو رابط غير صحيح."}</p>`;return;
+ }
+ const isHttps=url.protocol==="https:";
+ out.innerHTML=`<p>${english?"Sending a disclosed reachability request…":"جارٍ إرسال طلب وصول معلن…"}</p>`;
+ let reachable=null;
+ try{
+  await fetch(url.origin+"/",{mode:"no-cors",cache:"no-store"});
+  reachable=true;
+ }catch{reachable=false}
+ out.innerHTML=rowsHtml([
+  [english?"Host":"المضيف",url.hostname],
+  ["HTTPS",isHttps?(english?"yes":"نعم"):(english?"NO — plain http, unencrypted":"لا — http عادي غير مشفر")],
+  [english?"Reachable from your browser":"قابل للوصول من متصفحك",
+   reachable?(english?"yes (opaque response; status/headers unreadable cross-origin)":"نعم (رد معتم؛ الحالة والترويسات لا تُقرأ عبر النطاقات)")
+            :(english?"no / blocked / TLS error — cannot distinguish in the browser":"لا / محجوب / خطأ TLS — لا يمكن التمييز في المتصفح")]
+ ])+`<p class="warn">${english?"Honest limit: the browser cannot read this site's TLS certificate or security headers cross-origin, so they were NOT checked here. Full check in the CLI (your own/authorised sites only):":"حدّ صريح: المتصفح لا يقرأ شهادة TLS أو ترويسات أمان هذا الموقع عبر النطاقات، فلم تُفحص هنا. الفحص الكامل في CLI (لمواقعك أو المصرح لك فقط):"} <span dir="ltr">nexus --site-check ${esc(url.hostname)}</span></p>`;
+}
+
+/* 10) Email headers */
+function headerDomain(value){
+ if(!value)return null;
+ const match=String(value).match(/@([\w.-]+)/);
+ return match?match[1].toLowerCase().replace(/[>.,;]+$/,""):null;
+}
+function parseEmailHeaders(text){
+ const unfolded=String(text||"").replace(/\r?\n[ \t]+/g," ");
+ const headers={};
+ for(const line of unfolded.split(/\r?\n/)){
+  const match=line.match(/^([\w-]+):\s*(.*)$/);
+  if(match)(headers[match[1].toLowerCase()]=headers[match[1].toLowerCase()]||[]).push(match[2].trim());
+ }
+ const first=name=>(headers[name]||[])[0]||null;
+ const fields={from:first("from"),reply_to:first("reply-to"),
+  return_path:first("return-path"),to:first("to"),subject:first("subject"),
+  date:first("date"),message_id:first("message-id")};
+ const domains={from:headerDomain(fields.from),reply_to:headerDomain(fields.reply_to),
+  return_path:headerDomain(fields.return_path),message_id:headerDomain(fields.message_id)};
+ const auth={};
+ for(const value of headers["authentication-results"]||[]){
+  for(const mechanism of["spf","dkim","dmarc"]){
+   const match=value.match(new RegExp(mechanism+"\\s*=\\s*(\\w+)","i"));
+   if(match&&!(mechanism in auth))auth[mechanism]=match[1].toLowerCase();
+  }
+ }
+ if(!auth.spf&&first("received-spf")){
+  const match=first("received-spf").match(/^\s*(\w+)/);
+  if(match)auth.spf=match[1].toLowerCase();
+ }
+ const warnings=[];
+ const add=(level,en,ar)=>warnings.push({level,en,ar});
+ if(domains.from&&domains.reply_to&&domains.reply_to!==domains.from)
+  add("medium",`Reply-To domain (${domains.reply_to}) differs from From domain (${domains.from}) — replies go elsewhere. Common in phishing; also used legitimately by some services.`,`نطاق Reply-To (${domains.reply_to}) يختلف عن نطاق From (${domains.from}) — الردود تذهب لجهة أخرى. شائع في التصيد، وتستخدمه بعض الخدمات شرعيًا أيضًا.`);
+ if(domains.from&&domains.return_path&&domains.return_path!==domains.from)
+  add("low",`Return-Path domain (${domains.return_path}) differs from From domain (${domains.from}) — normal for mailing services, worth noting otherwise.`,`نطاق Return-Path (${domains.return_path}) يختلف عن نطاق From (${domains.from}) — طبيعي مع خدمات الإرسال، ويستحق الانتباه في غيرها.`);
+ if(domains.from&&domains.message_id&&domains.message_id!==domains.from)
+  add("low",`Message-ID domain (${domains.message_id}) differs from From domain (${domains.from}).`,`نطاق Message-ID (${domains.message_id}) يختلف عن نطاق From (${domains.from}).`);
+ for(const mechanism of["spf","dkim","dmarc"]){
+  const result=auth[mechanism];
+  if(["fail","softfail","permerror"].includes(result))
+   add("high",`${mechanism.toUpperCase()} result is '${result}' — sending server not authorised / signature invalid.`,`نتيجة ${mechanism.toUpperCase()} هي '${result}' — الخادم المرسل غير مصرّح أو التوقيع غير صالح.`);
+  else if(!result)
+   add("info",`No ${mechanism.toUpperCase()} result in Authentication-Results.`,`لا توجد نتيجة ${mechanism.toUpperCase()} في Authentication-Results.`);
+ }
+ if(!fields.from)
+  add("medium","No From header found — paste the full headers.","لا توجد ترويسة From — الصق الترويسات كاملة.");
+ return{fields,domains,auth,received:(headers["received"]||[]).length,warnings};
+}
+function runEmail(){
+ const out=document.getElementById("emailResult");
+ if(!extraGuard(out))return;
+ const text=document.getElementById("emailInput").value;
+ if(!text.trim()){
+  out.innerHTML=`<p class="warn">${english?"Paste the full headers first.":"الصق الترويسات كاملة أولًا."}</p>`;return;
+ }
+ const result=parseEmailHeaders(text);
+ out.innerHTML=rowsHtml([
+  ["From",result.fields.from],["Reply-To",result.fields.reply_to],
+  ["Return-Path",result.fields.return_path],["Subject",result.fields.subject],
+  ["Date",result.fields.date],["Message-ID",result.fields.message_id],
+  ["SPF",result.auth.spf||null],["DKIM",result.auth.dkim||null],
+  ["DMARC",result.auth.dmarc||null],
+  [english?"Received hops":"قفزات Received",result.received]
+ ])+warnHtml(result.warnings)
+ +`<p><small>${english?"Authentication-Results are trustworthy only when written by your own provider; headers can be forged. Mismatches are warnings, not proof of phishing.":"نتائج المصادقة موثوقة فقط إذا كتبها مزود بريدك؛ الترويسات قابلة للتزوير. عدم التطابق تحذير لا إثبات تصيد."}</small></p>`;
+}
+
+/* Gate wiring */
+const extraAgree=document.getElementById("extraAgree");
+const extraUnlock=document.getElementById("extraUnlock");
+if(extraAgree&&extraUnlock){
+ extraAgree.addEventListener("change",()=>{extraUnlock.disabled=!extraAgree.checked});
+ extraUnlock.addEventListener("click",()=>{
+  if(!extraAgree.checked)return;
+  extraUnlocked=true;
+  document.getElementById("extraGate").hidden=true;
+  document.getElementById("extraTools").hidden=false;
+ });
+}
+[["stripBtn",runStrip],["editBtn",runDetectEdit],["mediaBtn",runMedia],
+ ["docBtn",runDoc],["hashBtn",runHash],["urlBtn",runUrl],["ipBtn",runIp],
+ ["pwBtn",runPassword],["siteBtn",runSite],["emailBtn",runEmail]
+].forEach(([id,handler])=>{
+ const el=document.getElementById(id);
+ if(el)el.addEventListener("click",handler);
+});
+renderExtraLabels();
+/*EXTRA-TOOLS-END*/
 </script>
 </body>
 </html>
