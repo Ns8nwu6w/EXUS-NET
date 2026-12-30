@@ -17,6 +17,8 @@ from nexus.discovery import (
     vlsm_plan,
     wake_on_lan,
 )
+from nexus import __version__
+from nexus.image_info import image_info
 from nexus.signature import get_signature
 
 
@@ -26,13 +28,18 @@ def parse_ports(value: str) -> tuple[int, ...]:
         part = part.strip()
         if not part:
             continue
-        if "-" in part:
-            start, end = (int(item) for item in part.split("-", 1))
-            if start > end:
-                raise argparse.ArgumentTypeError(f"Invalid port range: {part}")
-            ports.update(range(start, end + 1))
-        else:
-            ports.add(int(part))
+        try:
+            if "-" in part:
+                start, end = (int(item) for item in part.split("-", 1))
+                if start > end:
+                    raise argparse.ArgumentTypeError(f"Invalid port range: {part}")
+                ports.update(range(start, end + 1))
+            else:
+                ports.add(int(part))
+        except ValueError:
+            raise argparse.ArgumentTypeError(
+                f"Invalid port value: {part!r} (example: 22,80,443 or 8000-8010)"
+            ) from None
     if not ports or any(not 1 <= port <= 65535 for port in ports):
         raise argparse.ArgumentTypeError("Ports must be between 1 and 65535.")
     return tuple(sorted(ports))
@@ -74,9 +81,20 @@ def main(argv=None) -> int:
     parser.add_argument("--broadcast", default="255.255.255.255",
                         help="Broadcast address for --wol (default 255.255.255.255)")
     parser.add_argument("--mac", metavar="MAC", help="Look up MAC vendor from built-in OUI table")
+    parser.add_argument("--image-info", metavar="PATH",
+                        help="Read a local photo's EXIF/GPS metadata as JSON "
+                             "(read on this machine only, nothing is uploaded)")
+    parser.add_argument("--version", action="version",
+                        version=f"NEXUS-NET {__version__}")
     parser.add_argument("--signature", action="store_true", help="Display the project signature digest")
     args = parser.parse_args(argv)
 
+    if args.image_info:
+        try:
+            _print(image_info(args.image_info))
+        except ValueError as error:
+            parser.error(str(error))
+        return 0
     if args.signature:
         print(get_signature())
         return 0

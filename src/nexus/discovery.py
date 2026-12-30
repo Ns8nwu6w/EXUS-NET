@@ -313,7 +313,10 @@ def ipv6_info(value: str) -> dict:
     if network.version != 6:
         raise ValueError("Not an IPv6 network.")
     address = network.network_address
-    if not (address.is_private or address.is_link_local):
+    # is_private also covers documentation/reserved ranges; accept only
+    # unique-local (fc00::/7) and link-local (fe80::/10), like the web UI.
+    is_ula = address in ipaddress.ip_network("fc00::/7")
+    if not (is_ula or address.is_link_local):
         raise ValueError("Only private (ULA) or link-local IPv6 networks are supported.")
     total = network.num_addresses
     return {

@@ -221,3 +221,88 @@ def test_cli_new_features(capsys):
     assert json.loads(capsys.readouterr().out)["vendor"] == "Raspberry Pi"
     assert main(["--merge", "192.168.1.0/25,192.168.1.128/25"]) == 0
     assert json.loads(capsys.readouterr().out)["supernet"] == "192.168.1.0/24"
+
+
+def test_version_is_2_1_0():
+    import nexus
+
+    assert nexus.__version__ == "2.1.0"
+
+
+def test_ipv6_documentation_range_rejected():
+    from nexus.discovery import ipv6_info
+
+    with pytest.raises(ValueError):
+        ipv6_info("2001:db8::/64")  # documentation range, not ULA
+
+
+def test_parse_ports_invalid_value():
+    import argparse
+
+    from nexus.cli import parse_ports
+
+    with pytest.raises(argparse.ArgumentTypeError):
+        parse_ports("22,abc")
+
+
+def _make_test_photo(path):
+    PIL = pytest.importorskip("PIL")
+    from PIL import Image
+    from PIL.TiffImagePlugin import IFDRational as R
+
+    img = Image.new("RGB", (640, 480), (30, 90, 140))
+    ex = img.getexif()
+    ex[271] = "TestCam"
+    ex[272] = "Model X100"
+    ex[305] = "TestSoft 1.0"
+    ex[0x8769] = {
+        36867: "2026:12:30 08:59:58",
+        33434: R(1, 125),
+        33437: R(28, 10),
+        34855: 200,
+        37386: R(35, 1),
+        42036: "Test Lens 35mm",
+    }
+    ex[0x8825] = {
+        1: "N", 2: (R(24, 1), R(42, 1), R(4896, 100)),
+        3: "E", 4: (R(46, 1), R(40, 1), R(3108, 100)),
+        5: 0, 6: R(612, 1), 29: "2026:12:30",
+    }
+    img.save(path, exif=ex.tobytes())
+    return path
+
+
+def test_image_info_exif_and_gps(tmp_path):
+    from nexus.image_info import image_info
+
+    photo = _make_test_photo(tmp_path / "photo.jpg")
+    info = image_info(str(photo))
+    assert info["format"] == "JPEG"
+    assert (info["width"], info["height"]) == (640, 480)
+    assert info["summary"]["make"] == "TestCam"
+    assert info["summary"]["model"] == "Model X100"
+    assert info["summary"]["lens_model"] == "Test Lens 35mm"
+    assert info["summary"]["iso"] == 200
+    assert info["summary"]["f_number"] == 2.8
+    assert info["gps"]["latitude"] == pytest.approx(24.7136, abs=1e-6)
+    assert info["gps"]["longitude"] == pytest.approx(46.6753, abs=1e-6)
+    assert info["gps"]["altitude_m"] == 612.0
+
+
+def test_cli_image_info(tmp_path, capsys):
+    import json
+
+    from nexus.cli import main
+
+    photo = _make_test_photo(tmp_path / "photo.jpg")
+    assert main(["--image-info", str(photo)]) == 0
+    info = json.loads(capsys.readouterr().out)
+    assert info["summary"]["model"] == "Model X100"
+    assert info["gps"]["latitude"] == pytest.approx(24.7136, abs=1e-6)
+
+
+def test_image_info_missing_file():
+    from nexus.image_info import image_info
+
+    with pytest.raises(ValueError):
+        image_info("/nonexistent/photo.jpg")

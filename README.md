@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.0.0.
+بفحصها. الإصدار 2.1.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.0.0.
+private networks. Version 2.1.0.
 
 ## Live web version / نسخة الويب
 
@@ -12,7 +12,10 @@ https://ns8nwu6w.github.io/EXUS-NET/
 
 نسخة الويب (عربية/إنجليزية) تحسب وتخطط فورًا: حاسبة IPv4، تقسيم CIDR مع
 نسخ القائمة، مخطط VLSM مع تصدير CSV/JSON، دمج الشبكات (Supernet)، حاسبة
-IPv6 الخاصة (ULA/link-local)، ومرجع مخاطر المنافذ الشائعة. اكتشاف الأجهزة
+IPv6 الخاصة (ULA/link-local)، ومرجع مخاطر المنافذ الشائعة، وأداة معلومات
+الصورة (EXIF/GPS): اختر صورة أو اسحبها لاكتشاف موقع GPS إن وجد والكاميرا
+والعدسة وتاريخ التصوير والأبعاد وإعدادات التصوير وكل البيانات الوصفية مع
+تصدير JSON — المعالجة في متصفحك فقط ولا تُرفع الصورة إلى أي خادم. اكتشاف الأجهزة
 فعليًا يحتاج نسخة Python المحلية، لأن المتصفح لا يستطيع الوصول إلى شبكتك
 الخاصة.
 
@@ -33,6 +36,13 @@ IPv6 الخاصة (ULA/link-local)، ومرجع مخاطر المنافذ الش
 - MAC vendor lookup from a built-in OUI table (+ local/multicast flags)
 - Full defensive report mode (subnet + hosts + banners + risks) as JSON
 - Optional reverse hostname lookup
+- Image info tool (EXIF/GPS) on web + CLI: GPS location with a privacy
+  warning, camera/lens, date & time, dimensions/size/format, shooting
+  settings (ISO/aperture/shutter/focal length), full metadata table,
+  JSON export. Web parsing is 100% local in your browser (vendored
+  [exifr](https://github.com/MikeKovarik/exifr) 7.1.3, MIT, in
+  `vendor/exifr/` — no CDN, no upload); the CLI reads the file locally
+  with a built-in stdlib EXIF parser (Pillow optional for other formats)
 - Arabic/English web calculator and planners
 - SHA-256 project signature verification
 - Python CLI plus native C and C++ utilities
@@ -40,7 +50,9 @@ IPv6 الخاصة (ULA/link-local)، ومرجع مخاطر المنافذ الش
 Feature ideas were inspired by well-known network tools — Nmap (service/banner
 detection), Angry IP Scanner (export, vendor lookup), Fing (device naming),
 Advanced IP Scanner (Wake-on-LAN), and GitHub VLSM/IPv6 subnet planners.
-All code in this project is original.
+All code in this project is original, except the vendored exifr library
+(`vendor/exifr/`, MIT — see `vendor/exifr/LICENSE`) used by the web
+image-info tool.
 
 ## Requirements
 
@@ -82,6 +94,12 @@ nexus --wol b8:27:eb:12:34:56 --broadcast 192.168.1.255
 nexus --mac b8:27:eb:12:34:56
 ```
 
+Image metadata (EXIF/GPS), read locally only:
+
+```bash
+nexus --image-info photo.jpg
+```
+
 Project signature:
 
 ```bash
@@ -103,3 +121,11 @@ accepts only private IPv4 subnets with at most 256 addresses, and private
 python -m pip install -e ".[test]"
 pytest
 ```
+
+## Changelog
+
+- 2.1.0 — Image info tool (EXIF/GPS) in web (vendored exifr, local-only)
+  and CLI (`--image-info`); `--version` flag; fixed `__version__`
+  (was still 1.0.0); IPv6 calculator now accepts only ULA/link-local
+  (documentation ranges rejected); invalid `--ports` values now give a
+  clean error instead of a traceback.
