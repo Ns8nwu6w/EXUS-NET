@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.7.0.
+بفحصها. الإصدار 2.8.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.7.0.
+private networks. Version 2.8.0.
 
 ## Live web version / نسخة الويب
 
@@ -149,7 +149,7 @@ Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكا�
   (sherlock-project/sherlock, ~124.7k stars, MIT) and Maigret
   (soxoj/maigret, ~42.4k stars, MIT); no code or site data was copied
   from either project
-- Ten new tools (web + CLI where stated, 2.7.0), hidden behind explicit
+- Eleven new tools (web + CLI where stated; post-quantum added in 2.8.0), hidden behind explicit
   consent to bilingual legal terms, local-first with disclosed external
   actions only, inspired by well-known open-source projects with no code
   copied from any of them: (1) leaked-secret scan of pasted text/files
@@ -180,7 +180,16 @@ Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكا�
   audio to WAV (Web Audio) and video to WebM (MediaRecorder,
   real-time) with no upload, plus optional ffmpeg.wasm for
   MP3/MP4/GIF etc. only after separate consent to download the heavy
-  engine (tens of MB) from jsDelivr, with plain failure reporting
+  engine (tens of MB) from jsDelivr, with plain failure reporting;
+  (11) post-quantum encryption (web, 2.8.0) — hybrid ML-KEM-768 +
+  X25519 keys, files/video/PDF/text and passphrase mode, locally in
+  the browser with typage (age-encryption 0.4.0, BSD-3, by the age
+  author) vendored in `vendor/typage/` and lazy-loaded from this
+  repository, interoperable with the official age tool; the private
+  key is never stored in the browser by default, and losing the key
+  or password loses the file. AES-256 with a strong password is
+  already practically quantum-resistant; post-quantum key exchange
+  matters when sharing to a public key
 - Easier structure (2.4.0): sticky section navigation, tool search
   filter, clear Arabic (Fusha) headings with technical names explained,
   large touch-friendly buttons and a single-column mobile layout;
@@ -195,8 +204,10 @@ Advanced IP Scanner (Wake-on-LAN), and GitHub VLSM/IPv6 subnet planners.
 All code in this project is original, except the vendored libraries:
 exifr (`vendor/exifr/`, MIT), Leaflet 1.9.4 (`vendor/leaflet/`,
 BSD-2-Clause), SunCalc (`vendor/suncalc/`, BSD-2-Clause),
-qrcode-generator 1.4.4 (`vendor/qrcode-generator/`, MIT) and jsQR
-1.4.0 (`vendor/jsqr/`, Apache-2.0), each with its license file.
+qrcode-generator 1.4.4 (`vendor/qrcode-generator/`, MIT), jsQR
+1.4.0 (`vendor/jsqr/`, Apache-2.0) and typage / age-encryption
+0.4.0 (`vendor/typage/`, BSD-3, with its noble/scure dependency
+licenses), each with its license file.
 Tesseract.js and ffmpeg.wasm are not vendored (heavy WASM); the web
 OCR and media tools lazy-load them from jsDelivr only after explicit
 consent, as disclosed in the UI.
@@ -292,7 +303,7 @@ nexus --username-search USERNAME              # 99 sites, found/not/unknown
 nexus --username-search USERNAME --search-workers 4 --search-timeout 8
 ```
 
-New tools 2.7.0 (terms below; local unless a send is stated):
+New tools 2.8.0 (terms below; local unless a send is stated):
 
 ```bash
 nexus --secret-scan ./my-project        # leaked secrets, masked, local
@@ -513,6 +524,12 @@ pytest
 
 ## Changelog
 
+- 2.8.0 — Post-quantum encryption page (`#/tool/post-quantum-encryption`,
+  37 tools total): hybrid ML-KEM-768 + X25519 key generation, local
+  file/video/PDF/text encryption and decryption plus passphrase mode
+  via vendored typage (age-encryption 0.4.0, BSD-3), interoperable
+  with official age, behind the same consent gate; private keys are
+  not stored in the browser by default
 - 2.7.0 — Ten new tools (36 total), each on its own page behind
   explicit consent to bilingual legal terms, local-first with
   disclosed external sends/loads only: leaked-secret scan (masked,

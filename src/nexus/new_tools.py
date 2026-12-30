@@ -1,4 +1,4 @@
-"""Ten new defensive tools for NEXUS-NET 2.7.0 (CLI side).
+"""Ten new defensive tools for NEXUS-NET 2.8.0 (CLI side).
 
 Inspired by well-known open-source projects (Gitleaks, CyberChef, Holehe,
 Subfinder, hat.sh, zxcvbn, ArchiveBox/waymore, ffmpeg.wasm); no code is
@@ -38,7 +38,7 @@ LEGAL_WARNING = (
     "أي إساءة استخدام."
 )
 
-USER_AGENT = "NEXUS-NET/2.7.0 (+defensive check; own data only)"
+USER_AGENT = "NEXUS-NET/2.8.0 (+defensive check; own data only)"
 
 
 def _result(payload: dict) -> dict:

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101827">
 <meta name="description" content="NEXUS-NET: حاسبة وأداة تشخيص للشبكات الخاصة المصرح بفحصها.">
 <title>NEXUS-NET</title>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.7.0">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.8.0">
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:24px;background:#101827;color:#edf4ff;font-family:system-ui,Arial,sans-serif}
@@ -226,7 +226,7 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
 </section>
 
 <section class="card" id="sec-extra">
-<h3 data-xt="title">أدوات الخصوصية والأمان (10 أدوات)</h3>
+<h3 data-xt="title">أدوات الخصوصية والأمان (11 أداة)</h3>
 <p data-xt="desc">حذف بيانات الصورة، وكشف مؤشرات التعديل، معلومات الفيديو والصوت والمستندات، بصمة SHA-256، فحص الروابط، معلومات عنوان الإنترنت التقريبية، فحص كلمة مرور مسرّبة، وحدود فحص شهادة الموقع في المتصفح، وتحليل ترويسات البريد الإلكتروني. المعالجة محلية في متصفحك ولا تُرفع ملفاتك إلى أي خادم؛ الاستثناءات المعلنة صراحة عند كل أداة (IP وكلمة المرور) لا تحدث إلا بضغطك الزر.</p>
 <div class="warn" id="extraGate">
 <strong data-xt="termsTitle">شروط الاستخدام والمسؤولية القانونية — اقرأها قبل الموافقة:</strong>
@@ -445,7 +445,7 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
 
 <section class="card" id="sec-newtools">
 <h3 data-nt="title">أدوات جديدة: الأسرار وفك الترميز والبريد والنطاقات والتشفير وQR والأرشيف والوسائط (10 أدوات)</h3>
-<p data-nt="desc">فحص أسرار مسربة، وفك ترميز، وأين بريدك مسجل، ونطاقات فرعية سلبية، وبصمة متصفح، وتشفير ملفات، ومولد كلمات مرور، وإنشاء QR وقراءته بأمان، وتاريخ موقع في أرشيف Wayback، وتحويل صوت وفيديو محليًا. المعالجة محلية قدر الإمكان، وكل إرسال أو تحميل خارجي مُفصح عنه عند أداته ولا يحدث إلا بضغطك وموافقتك.</p>
+<p data-nt="desc">فحص أسرار مسربة، وفك ترميز، وأين بريدك مسجل، ونطاقات فرعية سلبية، وبصمة متصفح، وتشفير ملفات، ومولد كلمات مرور، وإنشاء QR وقراءته بأمان، وتاريخ موقع في أرشيف Wayback، وتحويل صوت وفيديو محليًا، وتشفير ما بعد الكم. المعالجة محلية قدر الإمكان، وكل إرسال أو تحميل خارجي مُفصح عنه عند أداته ولا يحدث إلا بضغطك وموافقتك.</p>
 <div class="warn" id="newGate">
 <strong data-nt="termsTitle">شروط الاستخدام والمسؤولية القانونية — اقرأها قبل الموافقة:</strong>
 <ul class="terms" id="newTerms"></ul>
@@ -590,6 +590,34 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
 <div id="ntMediaResult" aria-live="polite"></div>
 </div>
 
+
+<div class="tool" id="nt-pq">
+<h4 data-nt="s11">11) تشفير ما بعد الكم (age)</h4>
+<p class="warn" data-nt="s11d">تشفير ملفات وفيديو وPDF ونصوص محليًا في متصفحك بمكتبة typage الرسمية من مؤلف age، مضمّنة محليًا في هذا المستودع. المفتاح المولّد هجين ML-KEM-768 + X25519 المقاوم للحواسيب الكمية مستقبلًا في تبادل المفاتيح، والملفات متوافقة مع أداة age الرسمية. شرح صادق: تشفير AES-256 بكلمة مرور قوية قوي أصلًا ضد الكم عمليًا، وفائدة ما بعد الكم عند مشاركة ملف بمفتاح عام لشخص آخر. تحذير واضح: ضياع المفتاح الخاص أو كلمة المرور يعني ضياع الملف نهائيًا ولا يوجد استرداد. المفتاح الخاص لا يُحفظ في المتصفح افتراضيًا؛ انسخه أو نزّله واحفظه في مكان آمن ولا تشاركه أبدًا. الفيديو الكبير ثقيل على ذاكرة الجوال وقد يفشل. لا يُرفع أي ملف أو مفتاح إلى أي خادم.</p>
+<div class="actions"><button id="ntPqGenBtn" data-nt="s11gen">توليد مفتاح هجين جديد</button></div>
+<label data-nt="s11pub" for="ntPqPublic">المفتاح العام (يُشارك للتشفير إليك)</label>
+<textarea id="ntPqPublic" dir="ltr" spellcheck="false" rows="3" readonly></textarea>
+<label data-nt="s11priv" for="ntPqPrivate">المفتاح الخاص (سرّي، احفظه بنفسك ولا تشاركه)</label>
+<textarea id="ntPqPrivate" dir="ltr" spellcheck="false" rows="3" readonly></textarea>
+<div class="actions"><button class="secondary" id="ntPqDownloadKeyBtn" data-nt="s11dlkey">تنزيل المفتاح الخاص ملفًا</button></div>
+<label data-nt="s11rec" for="ntPqRecipient">المفتاح العام للمستلم (للتشفير بمفتاح)</label>
+<textarea id="ntPqRecipient" dir="ltr" spellcheck="false" rows="3" placeholder="age1pq1..."></textarea>
+<label data-nt="s11id" for="ntPqIdentity">مفتاحك الخاص (لفك التشفير بمفتاح)</label>
+<textarea id="ntPqIdentity" dir="ltr" spellcheck="false" rows="3" placeholder="AGE-SECRET-KEY-PQ-1..."></textarea>
+<label data-nt="s11pw" for="ntPqPassword">أو كلمة مرور (للتشفير أو الفك بها بدل المفتاح)</label>
+<input type="password" id="ntPqPassword" dir="ltr" autocomplete="off">
+<label data-nt="s11text" for="ntPqText">نص للتشفير، أو نص مشفر بصيغة age المدرعة للفك</label>
+<textarea id="ntPqText" dir="auto" spellcheck="false" rows="4"></textarea>
+<label data-nt="s11file" for="ntPqFile">أو اختر ملفًا: فيديو أو PDF أو غيره للتشفير، أو ملف .age للفك</label>
+<input type="file" id="ntPqFile">
+<div class="actions">
+<button id="ntPqEncBtn" data-nt="s11enc">تشفير محليًا</button>
+<button class="secondary" id="ntPqDecBtn" data-nt="s11dec">فك التشفير محليًا</button>
+</div>
+<div id="ntPqResult" aria-live="polite"></div>
+<p data-nt="s11credit">المكتبة: typage ‏(age-encryption 0.4.0، BSD-3) من مؤلف age، مضمّنة محليًا؛ نصوص التراخيص في vendor/typage/LICENSE.</p>
+</div>
+
 </div>
 </section>
 
@@ -602,14 +630,14 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 2.7.0 · Signature: SHA-256</p>
+<p>Version 2.8.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<script src="vendor/exifr/full.umd.js?v=2.7.0"></script>
-<script src="vendor/leaflet/leaflet.js?v=2.7.0"></script>
-<script src="vendor/suncalc/suncalc.js?v=2.7.0"></script>
+<script src="vendor/exifr/full.umd.js?v=2.8.0"></script>
+<script src="vendor/leaflet/leaflet.js?v=2.8.0"></script>
+<script src="vendor/suncalc/suncalc.js?v=2.8.0"></script>
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -2663,7 +2691,7 @@ renderUserLabels();
 /*USER-TOOLS-END*/
 
 /*NEW-TOOLS-START*/
-/* ---- Ten new tools (2.7.0), gated by explicit consent.  Local-first;
+/* ---- Ten new tools (2.8.0), gated by explicit consent.  Local-first;
    disclosed external sends/loads only on explicit action: GitHub+Gravatar
    (email check), crt.sh+Cert Spotter (subdomains), web.archive.org
    (Wayback), jsDelivr ffmpeg.wasm core (media, separate consent).
@@ -2715,18 +2743,33 @@ const NT_EN={
  s10target:"ffmpeg.wasm format (optional, separate consent)",
  s10consent:"I agree to download the heavy ffmpeg.wasm engine (several tens of megabytes) from jsDelivr now, and I understand my file itself is not uploaded and conversion is then local.",
  s10local:"Light local conversion (WAV or WebM)",
- s10ffmpeg:"Download ffmpeg.wasm and convert"
+ s10ffmpeg:"Download ffmpeg.wasm and convert",
+ s11:"11) Post-quantum encryption (age)",
+ s11d:"Encrypt files, video, PDF and text locally in your browser with typage, the official TypeScript age implementation by the age author, bundled locally in this repository. Generated keys are hybrid ML-KEM-768 + X25519, resisting future quantum computers in key exchange, and files are compatible with the official age tool. Honest explanation: AES-256 with a strong password is already practically quantum-resistant; post-quantum helps when sharing a file to someone else's public key. Clear warning: losing the private key or password means losing the file forever, with no recovery. The private key is not stored in the browser by default; copy or download it and keep it somewhere safe, and never share it. Large video is heavy on phone memory and may fail. No file or key is uploaded anywhere.",
+ s11gen:"Generate a new hybrid key",
+ s11pub:"Public key (share it so others can encrypt to you)",
+ s11priv:"Private key (secret; save it yourself and never share it)",
+ s11dlkey:"Download the private key as a file",
+ s11rec:"Recipient public key (to encrypt with a key)",
+ s11id:"Your private key (to decrypt with a key)",
+ s11pw:"Or a password (to encrypt or decrypt with it instead of a key)",
+ s11text:"Text to encrypt, or armored age text to decrypt",
+ s11file:"Or choose a file: video, PDF or other to encrypt, or a .age file to decrypt",
+ s11enc:"Encrypt locally",s11dec:"Decrypt locally",
+ s11credit:"Library: typage (age-encryption 0.4.0, BSD-3) by the age author, bundled locally; license texts in vendor/typage/LICENSE."
 };
 const NT_TERMS={
  ar:["الاستخدام فقط على نصوص وملفات وبريد ونطاقات وروابط ووسائط تملكها، أو لديك إذن صريح من صاحبها. البريد المفحوص بريدك أنت، والنطاق نطاقك أو بحث مشروع مصرح به.",
  "المسؤولية القانونية كاملة عليك وحدك عن كيفية استخدام النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.",
  "ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص، بما في ذلك فحص بريد غيرك أو نطاقاته دون إذن.",
  "المعالجة محلية في متصفحك قدر الإمكان ولا تُرفع ملفاتك. الاستثناءات المعلنة عند كل أداة وبضغطك وموافقتك فقط: فحص البريد يرسله إلى GitHub وبصمته إلى Gravatar، والنطاقات الفرعية ترسل النطاق إلى crt.sh وCert Spotter، والأرشيف يرسل النطاق أو الرابط إلى web.archive.org، وتحويل ffmpeg.wasm ينزّل المحرك الثقيل من jsDelivr بموافقة منفصلة دون رفع ملفك، والكاميرا لقراءة QR بإذنك الصريح فقط.",
+ "تشفير ما بعد الكم لملفاتك ونصوصك أو بإذن صاحبها فقط، ومفتاحك الخاص مسؤوليتك وحدك: لا يُحفظ في المتصفح، وضياعه أو ضياع كلمة المرور يعني ضياع الملف نهائيًا.",
  "النتائج إرشادية دفاعية بحدود مكتوبة عند كل أداة: أنماط الأسرار قد تفوت وتنذر كذبًا، وفك JWT دون تحقق من التوقيع، و«غير موجود» في البريد أو الأرشيف ليس إثبات غياب، والنطاقات الفرعية تاريخ سلبي، وتقدير قوة كلمة المرور تقريبي، وضياع كلمة مرور التشفير يعني ضياع الملف."],
  en:["Use only on text, files, email, domains, links and media you own, or with the owner's explicit permission. The checked email is your own; the domain is yours or authorised research.",
  "You alone bear full legal responsibility for how you use the results; the tool's author is not responsible for misuse.",
  "Tracking people or violating anyone's privacy is prohibited, including checking someone else's email or domains without permission.",
  "Processing is local in your browser wherever possible and your files are not uploaded. Disclosed exceptions, on your tap and consent only: the email check sends it to GitHub and its hash to Gravatar; subdomains send the domain to crt.sh and Cert Spotter; the archive sends the domain/URL to web.archive.org; ffmpeg.wasm conversion downloads the heavy engine from jsDelivr with separate consent without uploading your file; the camera reads QR only with your explicit permission.",
+ "Post-quantum encryption is for your own files and text, or with the owner's permission only, and your private key is your responsibility alone: it is not stored in the browser, and losing it or the password loses the file forever.",
  "Results are defensive guidance with limits stated at each tool: secret patterns can miss and false-positive, JWT decoding does not verify the signature, 'not found' for email or archive is not proof of absence, subdomains are passive history, password-strength estimates are rough, and losing an encryption password loses the file."]
 };
 const NT_AR={};
@@ -3229,11 +3272,11 @@ function ntLoadQrLibs(){
  if(!ntQrLibsPromise){
   ntQrLibsPromise=(async()=>{
    if(typeof qrcode==="undefined"){
-    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=2.7.0");
-    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=2.7.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=2.8.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=2.8.0");
    }
    if(typeof jsQR==="undefined")
-    await ntLoadScript("vendor/jsqr/jsQR.js?v=2.7.0");
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=2.8.0");
   })();
  }
  return ntQrLibsPromise;
@@ -3528,6 +3571,109 @@ async function runNtMediaFfmpeg(){
  }
 }
 
+
+/* 11) Post-quantum encryption (typage, bundled locally, lazy-loaded) */
+let ntPqPromise=null;
+function ntLoadPq(){
+ if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=2.8.0").then(()=>window.age);
+ return ntPqPromise;
+}
+async function runNtPqGen(){
+ const out=document.getElementById("ntPqResult");
+ if(!newGuard(out))return;
+ try{
+  const ageLib=await ntLoadPq();
+  const identity=await ageLib.generateIdentity();
+  const recipient=await ageLib.identityToRecipient(identity);
+  document.getElementById("ntPqPublic").value=recipient;
+  document.getElementById("ntPqPrivate").value=identity;
+  document.getElementById("ntPqRecipient").value=recipient;
+  document.getElementById("ntPqIdentity").value=identity;
+  out.innerHTML=`<p class="warn">${english?"Hybrid ML-KEM-768 + X25519 key generated locally. Save the private key now somewhere safe and never share it; it is not stored in this browser, and losing it loses every file encrypted to this public key.":"وُلّد مفتاح هجين ML-KEM-768 + X25519 محليًا. احفظ المفتاح الخاص الآن في مكان آمن ولا تشاركه أبدًا؛ فهو لا يُحفظ في هذا المتصفح، وضياعه يعني ضياع كل ملف شُفّر إلى هذا المفتاح العام."}</p>`;
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Key generation failed in this browser; nothing was sent anywhere.":"تعذر توليد المفتاح في هذا المتصفح؛ ولم يُرسل شيء إلى أي جهة."}</p>`;
+ }
+}
+function ntPqDownloadKey(){
+ const out=document.getElementById("ntPqResult");
+ if(!newGuard(out))return;
+ const identity=document.getElementById("ntPqPrivate").value.trim();
+ const recipient=document.getElementById("ntPqPublic").value.trim();
+ if(!identity){
+  out.innerHTML=`<p class="warn">${english?"Generate a key first.":"ولّد مفتاحًا أولًا."}</p>`;return;
+ }
+ const text="# age post-quantum identity — keep secret, never share\n# public key: "+recipient+"\n"+identity+"\n";
+ ntDownload(new Blob([text],{type:"text/plain"}),"age-pq-identity.txt");
+ out.innerHTML=`<p class="warn">${english?"Private key downloaded. Keep that file secret and backed up; anyone who gets it can decrypt your files, and losing it loses them.":"نُزّل المفتاح الخاص. احفظ ذلك الملف سرّيًا ومنسوخًا احتياطيًا؛ فمن يحصل عليه يستطيع فك ملفاتك، وضياعه يعني ضياعها."}</p>`;
+}
+async function runNtPqEncrypt(){
+ const out=document.getElementById("ntPqResult");
+ if(!newGuard(out))return;
+ const recipient=document.getElementById("ntPqRecipient").value.trim();
+ const password=document.getElementById("ntPqPassword").value;
+ const text=document.getElementById("ntPqText").value;
+ const file=(document.getElementById("ntPqFile").files||[])[0];
+ if(!password&&!recipient){
+  out.innerHTML=`<p class="warn">${english?"Enter a recipient public key, or a password.":"أدخل مفتاحًا عامًا للمستلم، أو كلمة مرور."}</p>`;return;
+ }
+ if(!file&&!text){
+  out.innerHTML=`<p class="warn">${english?"Choose a file or enter text first.":"اختر ملفًا أو أدخل نصًا أولًا."}</p>`;return;
+ }
+ try{
+  const ageLib=await ntLoadPq();
+  const enc=new ageLib.Encrypter();
+  if(password)enc.setPassphrase(password);else enc.addRecipient(recipient);
+  if(file){
+   if(file.size>100*1024*1024)out.innerHTML=`<p class="warn">${english?"Large file: encrypting locally may be heavy on phone memory…":"ملف كبير: التشفير محليًا قد يثقل على ذاكرة الجوال…"}</p>`;
+   const ciphertext=await enc.encrypt(new Uint8Array(await file.arrayBuffer()));
+   ntDownload(new Blob([ciphertext],{type:"application/octet-stream"}),file.name+".age");
+   out.innerHTML=`<p class="ok">${english?"Encrypted locally and downloaded as "+esc(file.name)+".age — compatible with the official age tool. Nothing was uploaded.":"شُفّر محليًا ونُزّل باسم "+esc(file.name)+".age، متوافقًا مع أداة age الرسمية. لم يُرفع شيء."}</p>`;
+  }else{
+   const ciphertext=await enc.encrypt(text);
+   const armored=ageLib.armor.encode(ciphertext);
+   document.getElementById("ntPqText").value=armored;
+   out.innerHTML=`<p class="ok">${english?"Text encrypted locally; the armored result replaced the text above. Nothing was uploaded.":"شُفّر النص محليًا، وحلّت النتيجة المدرعة محل النص أعلاه. لم يُرفع شيء."}</p>`;
+  }
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Encryption failed: check the recipient public key (age1pq1…) or file size. Nothing was uploaded.":"تعذر التشفير: تحقق من المفتاح العام للمستلم (age1pq1…) أو حجم الملف. لم يُرفع شيء."}</p>`;
+ }
+}
+async function runNtPqDecrypt(){
+ const out=document.getElementById("ntPqResult");
+ if(!newGuard(out))return;
+ const identity=document.getElementById("ntPqIdentity").value.trim();
+ const password=document.getElementById("ntPqPassword").value;
+ const text=document.getElementById("ntPqText").value.trim();
+ const file=(document.getElementById("ntPqFile").files||[])[0];
+ if(!password&&!identity){
+  out.innerHTML=`<p class="warn">${english?"Enter your private key, or the password.":"أدخل مفتاحك الخاص، أو كلمة المرور."}</p>`;return;
+ }
+ if(!file&&!text){
+  out.innerHTML=`<p class="warn">${english?"Choose a .age file or paste armored text first.":"اختر ملف .age أو الصق نصًا مدرعًا أولًا."}</p>`;return;
+ }
+ try{
+  const ageLib=await ntLoadPq();
+  const dec=new ageLib.Decrypter();
+  if(password)dec.addPassphrase(password);else dec.addIdentity(identity);
+  if(file){
+   let bytes=new Uint8Array(await file.arrayBuffer());
+   const head=new TextDecoder().decode(bytes.slice(0,64));
+   if(head.includes("BEGIN AGE ENCRYPTED FILE"))bytes=ageLib.armor.decode(new TextDecoder().decode(bytes));
+   const plain=await dec.decrypt(bytes);
+   const name=file.name.replace(/\.age$/i,"")||"decrypted.bin";
+   ntDownload(new Blob([plain],{type:"application/octet-stream"}),name);
+   out.innerHTML=`<p class="ok">${english?"Decrypted locally and downloaded as "+esc(name)+". Nothing was uploaded.":"فُك التشفير محليًا ونُزّل باسم "+esc(name)+". لم يُرفع شيء."}</p>`;
+  }else{
+   const bytes=text.includes("BEGIN AGE ENCRYPTED FILE")?ageLib.armor.decode(text):new TextEncoder().encode(text);
+   const plain=await dec.decrypt(bytes,"text");
+   document.getElementById("ntPqText").value=plain;
+   out.innerHTML=`<p class="ok">${english?"Text decrypted locally above. Nothing was uploaded.":"فُك تشفير النص محليًا أعلاه. لم يُرفع شيء."}</p>`;
+  }
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Decryption failed: wrong private key or password, or the file is not a valid age file. Nothing was uploaded.":"تعذر فك التشفير: المفتاح الخاص أو كلمة المرور خطأ، أو الملف ليس ملف age صالحًا. لم يُرفع شيء."}</p>`;
+ }
+}
+
 /* Gate + wiring */
 const newAgree=document.getElementById("newAgree");
 const newUnlock=document.getElementById("newUnlock");
@@ -3551,7 +3697,9 @@ if(ntMediaConsent)ntMediaConsent.addEventListener("change",()=>{
  ["ntPwEvalBtn",runNtEvalPassword],["ntQrMakeBtn",runNtQrMake],
  ["ntQrReadBtn",runNtQrRead],["ntQrCameraBtn",runNtQrCamera],
  ["ntQrStopBtn",ntStopCamera],["ntWaybackBtn",runNtWayback],
- ["ntMediaLocalBtn",runNtMediaLocal],["ntMediaFfmpegBtn",runNtMediaFfmpeg]
+ ["ntMediaLocalBtn",runNtMediaLocal],["ntMediaFfmpegBtn",runNtMediaFfmpeg],
+ ["ntPqGenBtn",runNtPqGen],["ntPqDownloadKeyBtn",ntPqDownloadKey],
+ ["ntPqEncBtn",runNtPqEncrypt],["ntPqDecBtn",runNtPqDecrypt]
 ].forEach(([id,handler])=>{
  const el=document.getElementById(id);
  if(el)el.addEventListener("click",handler);
@@ -3566,7 +3714,7 @@ renderNewLabels();
 </script>
 <script>
 
-/* ===== 2.7.0 app shell: sidebar + bottom nav + one hash page per tool.
+/* ===== 2.8.0 app shell: sidebar + bottom nav + one hash page per tool.
    Reorganizes the existing DOM only; every tool, gate, consent checkbox,
    hidden-location rule and local-processing handler stays exactly as built. */
 (function(){
@@ -3593,7 +3741,7 @@ const CATS=[
  {id:"extra",ar:"الخصوصية والأمان",en:"Privacy & security",icon:"extra",gate:"extraGate",box:"extraTools",unlock:"extraUnlock",introSel:'[data-xt="title"],[data-xt="desc"]',arD:"عشر أدوات للملفات والروابط وكلمات المرور والبريد، بعد الموافقة على الشروط.",enD:"Ten tools for files, links, passwords, and email, after agreeing to the terms."},
  {id:"advanced",ar:"الصورة والموقع المتقدمة",en:"Advanced photo & location",icon:"advanced",gate:"advGate",box:"advTools",unlock:"advUnlock",introSel:'[data-at="title"],[data-at="desc"]',arD:"ثماني أدوات متقدمة للخريطة والشمس والنص والأصالة، بعد الموافقة على الشروط.",enD:"Eight advanced tools for maps, sun, text, and authenticity, after agreeing to the terms."},
  {id:"username",ar:"بحث اسم المستخدم",en:"Username search",icon:"username",gate:"userGate",box:"usernameTools",unlock:"userUnlock",introSel:'[data-ut="title"],[data-ut="desc"]',arD:"بحث اسمك أنت في 99 موقعًا معروفًا، بعد الموافقة على الشروط.",enD:"Search your own username across 99 well-known sites, after agreeing to the terms."},
- {id:"newtools",ar:"أدوات جديدة",en:"New tools",icon:"newtools",gate:"newGate",box:"newTools",unlock:"newUnlock",introSel:'[data-nt="title"],[data-nt="desc"]',arD:"عشر أدوات جديدة: أسرار وفك ترميز وبريد ونطاقات وتشفير وQR وأرشيف ووسائط، بعد الموافقة على الشروط.",enD:"Ten new tools: secrets, decoding, email, subdomains, encryption, QR, archive and media, after agreeing to the terms."},
+ {id:"newtools",ar:"أدوات جديدة",en:"New tools",icon:"newtools",gate:"newGate",box:"newTools",unlock:"newUnlock",introSel:'[data-nt="title"],[data-nt="desc"]',arD:"إحدى عشرة أداة جديدة: أسرار وفك ترميز وبريد ونطاقات وتشفير وQR وأرشيف ووسائط وتشفير ما بعد الكم، بعد الموافقة على الشروط.",enD:"Eleven new tools: secrets, decoding, email, subdomains, encryption, QR, archive, media and post-quantum encryption, after agreeing to the terms."},
  {id:"risk",ar:"مخاطر المنافذ",en:"Port risks",icon:"risk",arD:"مرجع دفاعي سريع لمخاطر المنافذ الشائعة وتوصياتها.",enD:"A quick defensive reference for common port risks and advice."}
 ];
 /* slug, category, element finder, Arabic card text, English card text, search keywords */
@@ -3632,6 +3780,7 @@ const TOOLS=[
  ["password-generator","newtools","newtools:6","مولد كلمات مرور وعبارات آمن محليًا وتقدير قوة تقريبي.","Secure local password and passphrase generator with a rough strength estimate.","مولد كلمة مرور عبارة قوة password generator zxcvbn"],
  ["qr-tools","newtools","newtools:7","إنشاء QR محليًا وقراءته من صورة أو كاميرا بإذن، دون فتح تلقائي أبدًا.","Create QR locally and read it from an image or camera with permission, never auto-opening.","qr رمز قراءة كاميرا code scan"],
  ["wayback-history","newtools","newtools:8","لقطات وروابط تاريخية لنطاق أو رابط من أرشيف Wayback العام.","Historical snapshots and links for a domain or URL from the public Wayback archive.","أرشيف تاريخ موقع wayback archive history"],
+ ["post-quantum-encryption","newtools","newtools:10","تشفير ما بعد الكم بمفتاح هجين ML-KEM-768 + X25519 لملفات وفيديو وPDF ونصوص، محليًا ومتوافق مع age.","Post-quantum encryption with a hybrid ML-KEM-768 + X25519 key for files, video, PDF and text, locally and age-compatible.","تشفير كمي ما بعد الكم age typage ml-kem kyber post quantum pq"],
  ["media-convert","newtools","newtools:9","تحويل صوت وفيديو محليًا، وffmpeg.wasm بموافقة منفصلة وإفصاح.","Convert audio and video locally; ffmpeg.wasm only with separate disclosed consent.","تحويل صوت فيديو ffmpeg convert mp3 mp4 wav webm"],
  ["port-risks","risk","#sec-risk","مخاطر المنافذ الشائعة وتوصية دفاعية لكل منفذ.","Common port risks with defensive advice for each port.","منافذ مخاطر ports risk"]
 ];

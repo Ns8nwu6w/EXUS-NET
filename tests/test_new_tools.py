@@ -1,4 +1,4 @@
-"""Tests for the ten 2.7.0 tools (CLI side).  No network: HTTP helpers
+"""Tests for the ten 2.8.0 tools (CLI side).  No network: HTTP helpers
 are monkeypatched.  All secrets below are synthetic fixtures."""
 
 import base64
