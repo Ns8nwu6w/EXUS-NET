@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexus-net"
-version = "2.3.0"
+version = "2.4.0"
 description = "Network discovery and diagnostics toolkit"
 requires-python = ">=3.10"
 dependencies = []
@@ -12,6 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 test = ["pytest>=8.0"]
 image = ["Pillow>=10.0"]
+geoclip = ["geoclip"]  # optional, heavy: pulls PyTorch + model weights
 
 [project.scripts]
 nexus = "nexus.cli:main"

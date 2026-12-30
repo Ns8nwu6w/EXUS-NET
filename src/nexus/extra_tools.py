@@ -1,4 +1,4 @@
-"""Extra defensive privacy/security tools for NEXUS-NET (2.3.0).
+"""Extra defensive privacy/security tools for NEXUS-NET (2.4.0).
 
 Everything here is defensive and local-first: files are read on this
 machine only and are never uploaded. The only network calls are the
@@ -996,7 +996,7 @@ def _fetch_head(url: str, timeout: float = 8.0) -> tuple[int, str | None]:
     conn = conn_cls(parsed.hostname, parsed.port, timeout=timeout)
     try:
         conn.request("HEAD", path, headers={
-            "User-Agent": "NEXUS-NET/2.3.0 (+defensive link check)",
+            "User-Agent": "NEXUS-NET/2.4.0 (+defensive link check)",
             "Accept": "*/*", "Connection": "close"})
         response = conn.getresponse()
         response.read(1024)
@@ -1049,7 +1049,7 @@ def ip_info(ip: str | None = None, _opener=None) -> dict:
     url = f"https://ipwho.is/{target}" if target else "https://ipwho.is/"
     opener = _opener or urllib.request.urlopen
     request = urllib.request.Request(
-        url, headers={"User-Agent": "NEXUS-NET/2.3.0"})
+        url, headers={"User-Agent": "NEXUS-NET/2.4.0"})
     with opener(request, timeout=10) as response:
         payload = json.loads(response.read().decode("utf-8", "replace"))
     if not payload.get("success", True):
@@ -1099,7 +1099,7 @@ def pwned_password(password: str, _opener=None) -> dict:
     opener = _opener or urllib.request.urlopen
     request = urllib.request.Request(
         f"https://api.pwnedpasswords.com/range/{prefix}",
-        headers={"User-Agent": "NEXUS-NET/2.3.0", "Add-Padding": "true"})
+        headers={"User-Agent": "NEXUS-NET/2.4.0", "Add-Padding": "true"})
     with opener(request, timeout=10) as response:
         body = response.read().decode("utf-8", "replace")
     count = 0
@@ -1234,7 +1234,7 @@ def site_check(host: str, timeout: float = 8.0) -> dict:
         context=ssl._create_unverified_context())
     try:
         conn.request("GET", parsed.path or "/", headers={
-            "User-Agent": "NEXUS-NET/2.3.0 (+defensive site check)",
+            "User-Agent": "NEXUS-NET/2.4.0 (+defensive site check)",
             "Accept": "*/*", "Connection": "close"})
         response = conn.getresponse()
         status = response.status

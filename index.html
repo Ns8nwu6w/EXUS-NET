@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#101827">
 <meta name="description" content="NEXUS-NET: حاسبة وأداة تشخيص للشبكات الخاصة المصرح بفحصها.">
 <title>NEXUS-NET</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.4.0">
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:24px;background:#101827;color:#edf4ff;font-family:system-ui,Arial,sans-serif}
@@ -37,7 +38,25 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 .tool label{display:block;margin-top:10px;color:#c4d2e3}
 .agree{display:flex;gap:10px;align-items:flex-start;line-height:1.8;cursor:pointer;margin:12px 0;color:#ffd9a0}
 .terms{margin:8px 0;padding-inline-start:22px;line-height:1.9}
-@media(max-width:560px){body{padding:16px}.row{grid-template-columns:1fr;gap:3px}}
+.nav{position:sticky;top:0;z-index:500;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;background:#101827}
+.nav a{background:#24344d;color:#edf4ff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 16px;min-height:48px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus{background:#2f7d6b}
+.card{scroll-margin-top:84px}
+select{width:100%;margin:12px 0;background:#101827;color:white;border:1px solid #52647b;border-radius:12px;padding:13px 16px;font:inherit;min-height:52px}
+input[type=file]{min-height:52px}
+.btnlink{background:#24344d;color:#edf4ff;text-decoration:none;font-weight:700;border-radius:12px;padding:13px 16px;min-height:52px;display:inline-flex;align-items:center}
+.photo-map{height:380px;border-radius:14px;margin-top:14px;background:#16233a;border:1px solid #2b3d57;z-index:0}
+.map-pin{background:#55d6be;color:#101827;border:2px solid #101827;border-radius:50%;font-weight:800;display:flex;align-items:center;justify-content:center}
+.map-pin span{line-height:26px;text-align:center;width:100%}
+.leaflet-container{font:inherit}
+@media(max-width:560px){body{padding:16px}.row{grid-template-columns:1fr;gap:3px}
+ .nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px}
+ .nav a{flex:none}
+ button,.btnlink{width:100%;justify-content:center;text-align:center}
+ header button{width:auto;flex:none}
+ h1{white-space:nowrap;font-size:30px}
+ .actions{flex-direction:column}
+ .photo-map{height:320px}}
 </style>
 </head>
 <body>
@@ -46,8 +65,22 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 <h1>NEXUS-NET</h1>
 <button class="secondary" onclick="toggleLanguage()" id="lang">English</button>
 </header>
+<nav class="nav" aria-label="أقسام التطبيق">
+<a href="#sec-network" data-nav="network">الشبكة</a>
+<a href="#sec-image" data-nav="image">الصورة وموقعها</a>
+<a href="#sec-extra" data-nav="extra">الخصوصية والأمان</a>
+<a href="#sec-advanced" data-nav="advanced">الصورة والموقع المتقدمة</a>
+<a href="#sec-risk" data-nav="risk">مخاطر المنافذ</a>
+<a href="#sec-about" data-nav="about">عن المشروع</a>
+</nav>
+<section class="card" id="sec-search">
+<h3 id="searchTitle">البحث عن أداة</h3>
+<p id="searchDesc">اكتب كلمة مثل: خريطة، نص، موقع، رابط، كلمة مرور، لتصفية الأدوات في قسمي الخصوصية والأمان والصورة والموقع المتقدمة. الأدوات المقفلة بالشروط تبقى مقفلة حتى توافق عليها.</p>
+<input id="toolSearch" type="search" autocomplete="off" placeholder="ابحث عن أداة…">
+<p><small id="toolSearchStatus" aria-live="polite"></small></p>
+</section>
 
-<section class="card">
+<section class="card" id="sec-network">
 <h2 id="title">اكتشاف وتشخيص الشبكات</h2>
 <p id="desc">حاسبة شبكات خاصة فورية. الفحص الفعلي للأجهزة يعمل من نسخة Python المحلية، لأن المتصفح لا يستطيع الوصول إلى شبكتك الخاصة.</p>
 <label id="label" for="subnet">عنوان الشبكة</label>
@@ -72,7 +105,7 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 </section>
 
 <section class="card">
-<h3 id="vlsmTitle">مخطط VLSM وتخطيط العناوين</h3>
+<h3 id="vlsmTitle">تخطيط عناوين الشبكات الفرعية (VLSM)</h3>
 <p id="vlsmDesc">أدخل عدد الأجهزة المطلوب لكل شبكة فرعية داخل الشبكة أعلاه، وسيوزّعها المخطط بأحجام مناسبة دون تداخل، مع تصدير CSV أو JSON.</p>
 <label id="vlsmLabel" for="vlsmHosts">أعداد الأجهزة (مفصولة بفواصل)</label>
 <input id="vlsmHosts" placeholder="50,20,10,2" dir="ltr" autocomplete="off">
@@ -85,7 +118,7 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 </section>
 
 <section class="card">
-<h3 id="mergeTitle">دمج الشبكات (Supernet)</h3>
+<h3 id="mergeTitle">دمج الشبكات في شبكة جامعة</h3>
 <p id="mergeDesc">أدخل شبكتين خاصتين أو أكثر مفصولة بفواصل لحساب أصغر شبكة جامعة لها.</p>
 <label id="mergeLabel" for="mergeInput">الشبكات</label>
 <input id="mergeInput" placeholder="192.168.1.0/25, 192.168.1.128/25" dir="ltr" autocomplete="off">
@@ -94,20 +127,20 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 </section>
 
 <section class="card">
-<h3 id="ipv6Title">حاسبة IPv6 الخاصة</h3>
-<p id="ipv6Desc">احسب تفاصيل شبكة IPv6 خاصة (ULA مثل fd00::/64) أو محلية الربط (fe80::/64).</p>
+<h3 id="ipv6Title">حاسبة عناوين IPv6 الخاصة</h3>
+<p id="ipv6Desc">احسب تفاصيل شبكة IPv6 خاصة (ULA مثل fd00::/64) أو المحلية للربط (fe80::/64).</p>
 <label id="ipv6Label" for="ipv6Input">شبكة IPv6</label>
 <input id="ipv6Input" placeholder="fd00::/64" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false">
 <div class="actions"><button onclick="calcIpv6()" id="ipv6Btn">حساب IPv6</button></div>
 <div id="ipv6Result" aria-live="polite"></div>
 </section>
 
-<section class="card">
-<h3 id="imgTitle">معلومات الصورة (EXIF وGPS)</h3>
-<p id="imgDesc">اختر صورة أو اسحبها هنا لاكتشاف ما تخفيه: موقع GPS إن وجد، الكاميرا والعدسة، تاريخ ووقت التصوير، الأبعاد والحجم والصيغة، إعدادات التصوير، وكل البيانات الوصفية.</p>
-<p class="ok" id="imgPrivacy">المعالجة في متصفحك فقط: الصورة لا تُرفع إلى أي خادم ولا تغادر جهازك. موقع GPS إن وجد يبقى مخفيًا ولا يظهر إلا بعد موافقتك على الشروط والضغط على زر الإظهار.</p>
+<section class="card" id="sec-image">
+<h3 id="imgTitle">معلومات الصورة وموقعها</h3>
+<p id="imgDesc">اختر صورة أو اسحبها هنا لمعرفة ما تحمله من بيانات: موقع التصوير (GPS) إن وجد، الكاميرا والعدسة، تاريخ ووقت التصوير، الأبعاد والحجم والصيغة، إعدادات التصوير، وجميع البيانات الوصفية.</p>
+<p class="ok" id="imgPrivacy">المعالجة في متصفحك فقط: الصورة لا تُرفع إلى أي خادم ولا تغادر جهازك. موقع التصوير (GPS) إن وجد يبقى مخفيًا ولا يظهر إلا بعد موافقتك على الشروط والضغط على زر الإظهار.</p>
 <div class="drop" id="imgDrop" tabindex="0" role="button">
-<p id="imgDropText">اسحب الصورة هنا أو اضغط للاختيار</p>
+<p id="imgDropText">اسحب الصورة إلى هنا أو اضغط للاختيار</p>
 <input type="file" id="imgFile" accept="image/*" hidden>
 </div>
 <div class="actions"><button class="secondary" onclick="exportImageJson()" id="imgExport" hidden>تصدير JSON</button></div>
@@ -115,12 +148,12 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 <p><small id="imgCredit">مكتبة القراءة: <a href="https://github.com/MikeKovarik/exifr">exifr</a> 7.1.3 (MIT) مضمّنة محليًا في هذا المستودع — <a href="vendor/exifr/LICENSE">نص الترخيص</a>.</small></p>
 </section>
 
-<section class="card">
-<h3 data-xt="title">أدوات الخصوصية والأمان الإضافية (10 أدوات)</h3>
-<p data-xt="desc">حذف بيانات الصورة، كشف مؤشرات التعديل، معلومات الفيديو والصوت والمستندات، بصمة SHA-256، فحص الروابط، معلومات IP تقريبية، فحص كلمة مرور مسربة، حدود فحص شهادة الموقع في المتصفح، وتحليل ترويسات الإيميل. المعالجة محلية في متصفحك ولا تُرفع ملفاتك إلى أي خادم؛ الاستثناءات المعلنة صراحة عند كل أداة (IP وكلمة المرور) لا تحدث إلا بضغطك الزر.</p>
+<section class="card" id="sec-extra">
+<h3 data-xt="title">أدوات الخصوصية والأمان (10 أدوات)</h3>
+<p data-xt="desc">حذف بيانات الصورة، وكشف مؤشرات التعديل، معلومات الفيديو والصوت والمستندات، بصمة SHA-256، فحص الروابط، معلومات عنوان الإنترنت التقريبية، فحص كلمة مرور مسرّبة، وحدود فحص شهادة الموقع في المتصفح، وتحليل ترويسات البريد الإلكتروني. المعالجة محلية في متصفحك ولا تُرفع ملفاتك إلى أي خادم؛ الاستثناءات المعلنة صراحة عند كل أداة (IP وكلمة المرور) لا تحدث إلا بضغطك الزر.</p>
 <div class="warn" id="extraGate">
 <strong data-xt="termsTitle">شروط الاستخدام والمسؤولية القانونية — اقرأها قبل الموافقة:</strong>
-<ul class="terms" id="extraTerms"></ul>
+<ul class="terms" id="extraTerms"><li>الاستخدام فقط على ملفات وصور وفيديوهات ومستندات وكلمات مرور وروابط ورسائل ومواقع تملكها، أو لديك إذن صريح بفحصها. كلمة المرور المفحوصة كلمتك أنت، وترويسات البريد الإلكتروني من رسائل وصلتك أنت.</li><li>المسؤولية القانونية كاملة عليك وحدك عن كيفية استخدام النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.</li><li>ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص، بما في ذلك إساءة استخدام معلومات عنوان الإنترنت أو موقع ملف.</li><li>الملفات تُعالج محليًا في متصفحك ولا تُرفع إلى أي خادم. الاستثناءات المعلنة عند كل أداة وبضغطك فقط: استعلام عنوان الإنترنت يرسله إلى ipwho.is، وفحص كلمة المرور يرسل أول 5 خانات من بصمة SHA-1 إلى Have I Been Pwned، والتحقق الأساسي من موقع يرسل طلبًا لذلك الموقع.</li><li>النتائج إرشادية دفاعية: مؤشرات التعديل ليست إثباتًا، وموقع عنوان الإنترنت تقريبي، وغياب كلمة المرور من التسريبات لا يضمن أمانها، ورابط نظيف لا يضمن سلامة وجهته.</li></ul>
 <label class="agree"><input type="checkbox" id="extraAgree"><span data-xt="agree">أوافق على هذه الشروط وأتحمل المسؤولية القانونية كاملة.</span></label>
 <div class="actions"><button id="extraUnlock" disabled data-xt="unlock">تفعيل الأدوات</button></div>
 </div>
@@ -128,7 +161,7 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 <div id="extraTools" hidden>
 
 <div class="tool">
-<h4 data-xt="t1">1) حذف بيانات EXIF وموقع الصورة</h4>
+<h4 data-xt="t1">1) حذف بيانات الصورة وموقعها</h4>
 <p data-xt="t1d">ينتج نسخة نظيفة من JPEG (حذف APP1/APP13/COM) أو PNG (حذف eXIf والنصوص) دون إعادة ترميز البكسلات، مع تحقق بإعادة فحص النسخة النظيفة قبل التنزيل. الأصل لا يُمس.</p>
 <input type="file" id="stripFile" accept="image/jpeg,image/png">
 <div class="actions"><button id="stripBtn" data-xt="stripBtn">تنظيف الصورة</button></div>
@@ -137,14 +170,14 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 
 <div class="tool">
 <h4 data-xt="t2">2) كشف مؤشرات تعديل الصورة</h4>
-<p data-xt="t2d">هيورستك فقط: برنامج التحرير، فروق التواريخ، المصغرة، XMP/Photoshop. مؤشرات لا إثبات — غيابها لا يثبت أن الصورة أصلية، ووجودها لا يثبت تعديل البكسلات.</p>
+<p data-xt="t2d">مؤشرات تقريبية فقط: برنامج التحرير، فروق التواريخ، المصغرة، XMP/Photoshop. مؤشرات لا إثبات — غيابها لا يثبت أن الصورة أصلية، ووجودها لا يثبت تعديل البكسلات.</p>
 <input type="file" id="editFile" accept="image/*">
 <div class="actions"><button id="editBtn" data-xt="editBtn">فحص المؤشرات</button></div>
 <div id="editResult" aria-live="polite"></div>
 </div>
 
 <div class="tool">
-<h4 data-xt="t3">3) معلومات فيديو/صوت (MP4 وMP3)</h4>
+<h4 data-xt="t3">3) معلومات الفيديو والصوت</h4>
 <p data-xt="t3d">تواريخ ومدة وأبعاد MP4/MOV وموقع ©xyz إن وجد (يبقى مخفيًا حتى تضغط إظهاره)، ووسوم ID3 لملفات MP3. محليًا فقط.</p>
 <input type="file" id="mediaFile" accept="video/mp4,video/quicktime,audio/mpeg,.mp4,.mov,.m4v,.m4a,.mp3">
 <div class="actions"><button id="mediaBtn" data-xt="mediaBtn">قراءة المعلومات</button></div>
@@ -152,16 +185,16 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 </div>
 
 <div class="tool">
-<h4 data-xt="t4">4) معلومات مستند (PDF وDOCX)</h4>
-<p data-xt="t4d">المؤلف والبرنامج والتواريخ من PDF (Info/XMP) أو DOCX ‏(core.xml/app.xml). محليًا فقط. بيانات في تيارات مضغوطة أو PDF مشفر قد لا تُقرأ، فـ«غير موجود» لا يعني الغياب المؤكد.</p>
+<h4 data-xt="t4">4) معلومات المستندات</h4>
+<p data-xt="t4d">المؤلف والبرنامج والتواريخ من PDF (Info/XMP) أو DOCX ‏(core.xml/app.xml). محليًا فقط. بيانات في تدفقات مضغوطة أو PDF مشفر قد لا تُقرأ، فـ«غير موجود» لا يعني الغياب المؤكد.</p>
 <input type="file" id="docFile" accept="application/pdf,.pdf,.docx">
 <div class="actions"><button id="docBtn" data-xt="docBtn">قراءة المعلومات</button></div>
 <div id="docResult" aria-live="polite"></div>
 </div>
 
 <div class="tool">
-<h4 data-xt="t5">5) بصمة SHA-256 ومقارنة ملفين</h4>
-<p data-xt="t5d">بصمة ملف عبر WebCrypto محليًا، وملف ثانٍ اختياري للمقارنة (تطابق البصمة يعني تطابق المحتوى بايتًا ببايت).</p>
+<h4 data-xt="t5">5) بصمة الملف الرقمية ومقارنة ملفين</h4>
+<p data-xt="t5d">بصمة ملف عبر WebCrypto محليًا، وملف ثانٍ اختياري للمقارنة (تطابق البصمة يعني تطابق المحتوى تمامًا).</p>
 <label data-xt="fileA" for="hashFileA">الملف الأول</label>
 <input type="file" id="hashFileA">
 <label data-xt="fileB" for="hashFileB">الملف الثاني (اختياري للمقارنة)</label>
@@ -171,23 +204,23 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 </div>
 
 <div class="tool">
-<h4 data-xt="t6">6) فحص رابط دون فتحه</h4>
-<p data-xt="t6d">معاملات تتبع، مختصرات معروفة، Punycode، مضيف IP، خدعة @، ورابط نظيف. لا يُفتح الرابط تلقائيًا. حدّ صريح: المتصفح لا يستطيع كشف وجهة المختصر (قيود النطاقات)؛ كشف سلسلة التحويلات في CLI: ‏nexus --url-check &lt;url&gt; --follow-redirects</p>
+<h4 data-xt="t6">6) فحص الرابط دون فتحه</h4>
+<p data-xt="t6d">معاملات تتبع، مختصرات معروفة، وترميز Punycode لأسماء النطاقات، ومضيف بعنوان IP، خدعة علامة @ لإخفاء الوجهة الحقيقية، ورابط نظيف. لا يُفتح الرابط تلقائيًا. حدّ صريح: المتصفح لا يستطيع كشف وجهة المختصر (قيود النطاقات)؛ كشف سلسلة التحويلات في CLI: ‏nexus --url-check &lt;url&gt; --follow-redirects</p>
 <input id="urlInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" data-xt-ph="urlPh" placeholder="https://example.com/?utm_source=...">
 <div class="actions"><button id="urlBtn" data-xt="urlBtn">فحص الرابط</button></div>
 <div id="urlResult" aria-live="polite"></div>
 </div>
 
 <div class="tool">
-<h4 data-xt="t7">7) معلومات IP تقريبية</h4>
-<p class="warn" data-xt="t7d">إفصاح: عند ضغط الزر فقط يُرسل الـIP المستعلم عنه إلى خدمة ipwho.is (وعنوانك العام ظاهر لها كما في أي طلب). النتيجة تقريبية على مستوى المدينة في أفضل حال وغالبًا خاطئة مع VPN أو الجوال. ممنوع تتبع الأشخاص. اترك الخانة فارغة لعنوانك العام.</p>
+<h4 data-xt="t7">7) معلومات عنوان الإنترنت التقريبية</h4>
+<p class="warn" data-xt="t7d">إفصاح: عند ضغط الزر فقط يُرسل عنوان IP المستعلَم عنه إلى خدمة ipwho.is (وعنوانك العام ظاهر لها كما في أي طلب). النتيجة تقريبية على مستوى المدينة في أفضل حال وغالبًا خاطئة مع VPN أو الجوال. ممنوع تتبع الأشخاص. اترك الخانة فارغة لعنوانك العام.</p>
 <input id="ipInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="203.0.113.7">
 <div class="actions"><button id="ipBtn" data-xt="ipBtn">استعلام (يرسل إلى ipwho.is)</button></div>
 <div id="ipResult" aria-live="polite"></div>
 </div>
 
 <div class="tool">
-<h4 data-xt="t8">8) فحص كلمة مرور مسربة (Have I Been Pwned)</h4>
+<h4 data-xt="t8">8) فحص كلمة مرور مسرّبة (Have I Been Pwned)</h4>
 <p data-xt="t8d">لكلمات مرورك أنت فقط. لا تُخزن ولا تُرسل كلمة المرور: تُرسل أول 5 خانات فقط من بصمة SHA-1 (k-anonymity) وتتم المقارنة في متصفحك. «غير موجودة» لا يعني أمانًا مضمونًا.</p>
 <input type="password" id="pwInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false">
 <div class="actions"><button id="pwBtn" data-xt="pwBtn">فحص كلمتي</button></div>
@@ -195,7 +228,7 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 </div>
 
 <div class="tool">
-<h4 data-xt="t9">9) شهادة وأمان موقع</h4>
+<h4 data-xt="t9">9) شهادة الموقع وأمانه</h4>
 <p class="warn" data-xt="t9d">حدّ المتصفح بصدق: المتصفح لا يتيح قراءة شهادة TLS أو ترويسات الأمان لمواقع أخرى (قيود النطاقات)، فلا ندّعي فحصها هنا. ما يمكن هنا: التحقق من https ومحاولة وصول معلنة. الفحص الكامل (الشهادة والانتهاء والترويسات) في CLI: ‏nexus --site-check example.com — لمواقعك أو المصرح لك بفحصها فقط.</p>
 <input id="siteInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com">
 <div class="actions"><button id="siteBtn" data-xt="siteBtn">تحقق أساسي (يرسل طلبًا للموقع)</button></div>
@@ -203,7 +236,7 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 </div>
 
 <div class="tool">
-<h4 data-xt="t10">10) تحليل ترويسات إيميل ملصقة</h4>
+<h4 data-xt="t10">10) تحليل ترويسات بريد إلكتروني ملصقة</h4>
 <p data-xt="t10d">لرسائل وصلتك أنت فقط. From وReply-To وReturn-Path ونتائج SPF/DKIM/DMARC وتحذيرات عدم التطابق. نتائج المصادقة موثوقة فقط إذا كتبها مزود بريدك؛ الترويسات قابلة للتزوير، وعدم التطابق تحذير لا إثبات تصيد.</p>
 <textarea id="emailInput" dir="ltr" spellcheck="false" data-xt-ph="emailPh" placeholder="From: ...&#10;Reply-To: ...&#10;Authentication-Results: ..."></textarea>
 <div class="actions"><button id="emailBtn" data-xt="emailBtn">تحليل الترويسات</button></div>
@@ -213,21 +246,120 @@ textarea{width:100%;margin:12px 0;background:#101827;color:white;border:1px soli
 </div>
 </section>
 
-<section class="card">
+
+<section class="card" id="sec-advanced">
+<h3 data-at="title">أدوات الصورة والموقع المتقدمة (8 أدوات)</h3>
+<p data-at="desc">خريطة لصور متعددة مع خط زمني ومسار، والتحقق من الشمس والظل، واستخراج النص من الصورة، وكشف توقيع أصالة المحتوى، وقراءة البيانات العميقة، وتخمين الموقع من المحتوى، ومؤشرات الصور المولّدة بالذكاء الاصطناعي، وروابط البحث العكسي. المعالجة محلية في متصفحك، وكل إرسال أو تنزيل خارجي مُفصح عنه عند أداته ولا يحدث إلا بضغطك وموافقتك.</p>
+<div class="warn" id="advGate">
+<strong data-at="termsTitle">شروط الاستخدام والمسؤولية القانونية — اقرأها قبل الموافقة:</strong>
+<ul class="terms" id="advTerms"><li>الاستخدام فقط على صور وملفات تملكها، أو لديك إذن صريح بفحصها.</li><li>المسؤولية القانونية كاملة عليك وحدك عن كيفية استخدام النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.</li><li>ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص، بما في ذلك إساءة استخدام مواقع الصور أو تخمينات الموقع.</li><li>الملفات تُعالج محليًا في متصفحك ولا تُرفع إلى أي جهة. الاستثناءات المعلنة عند كل أداة وبفعلك الصريح فقط: تحميل بلاطات الخريطة يرسل منطقة الخريطة وعنوانك إلى OpenStreetMap، واستخراج النص ينزّل المحرك وبيانات اللغة من jsDelivr دون إرسال الصورة، والبحث العكسي رفعٌ تقوم به بنفسك في موقع الخدمة.</li><li>النتائج إرشادية: كشف C2PA وجودٌ لا تحقق تشفيري، ومؤشرات التوليد احتمال لا إثبات، وتخمين GeoCLIP ليس دليلًا، وفحص الشمس يفترض صحة ساعة الكاميرا وموقعها.</li></ul>
+<label class="agree"><input type="checkbox" id="advAgree"><span data-at="agree">أوافق على هذه الشروط وأتحمل المسؤولية القانونية كاملة.</span></label>
+<div class="actions"><button id="advUnlock" disabled data-at="unlock">تفعيل الأدوات المتقدمة</button></div>
+</div>
+
+<div id="advTools" hidden>
+
+<div class="tool" id="adv-map">
+<h4 data-at="a1">1) خريطة صور متعددة وخط زمني ومسار</h4>
+<p data-at="a1d">اختر صورًا عدة تملكها أو لديك إذن بفحصها، فتُقرأ مواقعها وأوقاتها محليًا وتُرسم نقاطًا ومسارًا مرتبًا بالوقت مع المسافات. الخريطة نفسها مضمّنة محليًا، لكن صور الخريطة (البلاطات) لا تُحمَّل إلا بزر منفصل بعد إفصاح، لأن تحميلها يرسل منطقة الخريطة وعنوانك إلى خوادم OpenStreetMap.</p>
+<input type="file" id="mapFiles" accept="image/*" multiple>
+<div class="actions"><button id="mapBtn" data-at="mapBtn">رسم الخريطة والمسار</button>
+<button class="secondary" id="tilesBtn" data-at="tilesBtn" disabled>تحميل صور الخريطة من OpenStreetMap (إرسال معلن)</button></div>
+<div id="mapResult" aria-live="polite"></div>
+<div id="photoMap" class="photo-map" hidden></div>
+<p><small data-at="mapCredit">مكتبة الخريطة: Leaflet 1.9.4 مضمّنة محليًا في هذا المستودع. بيانات الخريطة عند تحميلها: © مساهمو OpenStreetMap.</small></p>
+</div>
+
+<div class="tool" id="adv-sun">
+<h4 data-at="a2">2) التحقق من الشمس والظل</h4>
+<p data-at="a2d">يحسب موضع الشمس واتجاه الظل وطوله النسبي من موقع الصورة ووقتها، أو من إحداثيات ووقت تدخلهما يدويًا، مع شروق الشمس وغروبها وسطوع الصورة التقريبي. حساب فلكي محلي بمكتبة SunCalc المضمّنة؛ ساعة الكاميرا قد تكون خاطئة، فالنتيجة تحقق من التوافق لا إثبات.</p>
+<input type="file" id="sunFile" accept="image/*">
+<label data-at="sunLat" for="sunLat">خط العرض يدويًا (اختياري إن لم يوجد موقع في الصورة)</label>
+<input id="sunLat" dir="ltr" inputmode="decimal" placeholder="24.7136">
+<label data-at="sunLon" for="sunLon">خط الطول يدويًا (اختياري)</label>
+<input id="sunLon" dir="ltr" inputmode="decimal" placeholder="46.6753">
+<label data-at="sunWhen" for="sunWhen">التاريخ والوقت يدويًا (اختياري، بتوقيت جهازك)</label>
+<input id="sunWhen" type="datetime-local" dir="ltr">
+<div class="actions"><button id="sunBtn" data-at="sunBtn">فحص الشمس والظل</button></div>
+<div id="sunResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="adv-ocr">
+<h4 data-at="a3">3) استخراج النص من الصورة (عربي وإنجليزي)</h4>
+<p class="warn" data-at="a3d">تحذير وإفصاح: محرك استخراج النص Tesseract.js ثقيل، فلا يُضمَّن كاملًا في الصفحة. عند موافقتك الصريحة أدناه وضغط الزر فقط، يُحمَّل المحرك وبيانات اللغة (عدة ميغابايتات) من شبكة jsDelivr، وقد يستغرق وقتًا ويستهلك ذاكرة، ثم يعمل محليًا في متصفحك ولا تُرسل صورتك إلى أي جهة. الاستخراج يخطئ، خاصة في الخط اليدوي وضعف التباين والتشكيل العربي.</p>
+<input type="file" id="ocrFile" accept="image/*">
+<label data-at="ocrLang" for="ocrLang">لغة النص</label>
+<select id="ocrLang">
+<option value="ara+eng">العربية والإنجليزية معًا</option>
+<option value="ara">العربية فقط</option>
+<option value="eng">الإنجليزية فقط</option>
+</select>
+<label class="agree"><input type="checkbox" id="ocrConsent"><span data-at="ocrConsent">أوافق على تحميل محرك استخراج النص وبيانات اللغة من jsDelivr الآن، وأفهم أن الصورة نفسها لا تُرسل.</span></label>
+<div class="actions"><button id="ocrBtn" data-at="ocrBtn" disabled>تحميل المحرك واستخراج النص</button></div>
+<div id="ocrResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="adv-c2pa">
+<h4 data-at="a4">4) كشف توقيع أصالة المحتوى (C2PA)</h4>
+<p data-at="a4d">يفحص الملف محليًا عن وجود بيان أصالة C2PA وبنيته وعناوين أجزائه. حدّ صريح: لا تحقق تشفيريًا هنا من التوقيع أو الشهادات أو البصمات، فوجود البيان ليس إثبات أصالة وغيابه ليس إثبات تلاعب، والتحقق الكامل يكون بمدقق C2PA متخصص.</p>
+<input type="file" id="c2paFile" accept="image/*,video/*,.heic,.avif,.mp4,.mov">
+<div class="actions"><button id="c2paBtn" data-at="c2paBtn">فحص وجود التوقيع</button></div>
+<div id="c2paResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="adv-deep">
+<h4 data-at="a5">5) قراءة البيانات العميقة للصورة</h4>
+<p data-at="a5d">يقرأ محليًا بيانات XMP الوصفية وبيانات IPTC الصحفية وملف الألوان ووجود ملاحظات المصنّع وحجمها، مع إخفاء إحداثيات الموقع. حدّ صريح: فكّ ملاحظات المصنّع الخاصة وبعض صيغ HEIC يحتاج برنامج ExifTool على جهازك، وأمره في نسخة سطر الأوامر: nexus --deep-metadata photo.jpg</p>
+<input type="file" id="deepFile" accept="image/*">
+<div class="actions"><button id="deepBtn" data-at="deepBtn">قراءة البيانات العميقة</button></div>
+<div id="deepResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="adv-geoclip">
+<h4 data-at="a6">6) تخمين الموقع من محتوى الصورة (GeoCLIP)</h4>
+<p class="warn" data-at="a6d">شروط صارمة: نتيجة GeoCLIP تخمين إحصائي من محتوى الصورة وليست دليلًا على مكان التقاطها، وكثيرًا ما تخطئ بمئات الكيلومترات، فلا تستخدمها لتتبع أحد أو اتهامه. النموذج ثقيل (PyTorch وأوزان بعدة غيغابايتات) فلا يعمل في المتصفح ولا يُنزَّل عنك؛ مكانه نسخة سطر الأوامر إن ثبّته بنفسك: pip install geoclip ثم nexus --geoclip photo.jpg</p>
+<div class="actions"><button class="secondary" id="geoclipBtn" data-at="geoclipBtn">عرض طريقة التثبيت والشروط</button></div>
+<div id="geoclipResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="adv-ai">
+<h4 data-at="a7">7) مؤشرات الصورة المولّدة بالذكاء الاصطناعي</h4>
+<p data-at="a7d">يفحص محليًا علامات المولّدات المعروفة في البيانات الوصفية وكتلة إعدادات Stable Diffusion ووجود C2PA وغياب بيانات الكاميرا وأبعاد الصورة. مؤشرات احتمال فقط لا إثبات أبدًا، ولا يُجرى كشف على مستوى البكسلات، والصورة المولّدة بعد حذف بياناتها قد لا تظهر فيها أي علامة.</p>
+<input type="file" id="aiFile" accept="image/*">
+<div class="actions"><button id="aiBtn" data-at="aiBtn">فحص المؤشرات</button></div>
+<div id="aiResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="adv-reverse">
+<h4 data-at="a8">8) البحث العكسي عن الصورة</h4>
+<p class="warn" data-at="a8d">تحذير: البحث العكسي يعني رفع الصورة بنفسك إلى Google أو Yandex، فتغادر جهازك وتعالجها تلك الشركة وقد تحتفظ بها وفق سياستها. هذه الأداة لا ترفع شيئًا تلقائيًا؛ الأزرار تفتح الخدمة فقط وأنت تقرر الرفع هناك، ولا ترفع إلا صورة تملكها أو يجوز لك مشاركتها.</p>
+<div class="actions">
+<a class="btnlink" href="https://lens.google.com/upload" target="_blank" rel="noopener noreferrer" data-at="lensBtn">فتح Google Lens (الرفع بيدك هناك)</a>
+<a class="btnlink" href="https://yandex.com/images/search?rpt=imageview" target="_blank" rel="noopener noreferrer" data-at="yandexBtn">فتح بحث Yandex بالصور (الرفع بيدك هناك)</a>
+<a class="btnlink" href="https://tineye.com/" target="_blank" rel="noopener noreferrer" data-at="tineyeBtn">فتح TinEye (الرفع بيدك هناك)</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="card" id="sec-risk">
 <h3 id="riskTitle">مخاطر المنافذ الشائعة</h3>
 <p id="riskDesc">مرجع دفاعي سريع: إذا وجدت أحد هذه المنافذ مفتوحًا في شبكتك فاتبع التوصية. الفحص الفعلي من نسخة Python: ‏nexus --profile full --risk --report</p>
 <div id="riskTable" class="rows"></div>
 </section>
 
-<section class="card">
+<section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 2.3.0 · Signature: SHA-256</p>
+<p>Version 2.4.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<script src="vendor/exifr/full.umd.js?v=2.3.0"></script>
+<script src="vendor/exifr/full.umd.js?v=2.4.0"></script>
+<script src="vendor/leaflet/leaflet.js?v=2.4.0"></script>
+<script src="vendor/suncalc/suncalc.js?v=2.4.0"></script>
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -269,30 +401,37 @@ function toggleLanguage(){
  document.getElementById("copyBtn").textContent=english?"Copy subnet list":"نسخ قائمة الشبكات";
  document.getElementById("splitResult").innerHTML="";
  document.getElementById("copyBtn").hidden=true;
- document.getElementById("vlsmTitle").textContent=english?"VLSM planner & address plan":"مخطط VLSM وتخطيط العناوين";
+ document.getElementById("vlsmTitle").textContent=english?"VLSM planner & address plan":"تخطيط عناوين الشبكات الفرعية (VLSM)";
  document.getElementById("vlsmDesc").textContent=english?"Enter the host count for each subnet inside the network above; the planner allocates right-sized, non-overlapping blocks, with CSV/JSON export.":"أدخل عدد الأجهزة المطلوب لكل شبكة فرعية داخل الشبكة أعلاه، وسيوزّعها المخطط بأحجام مناسبة دون تداخل، مع تصدير CSV أو JSON.";
  document.getElementById("vlsmLabel").textContent=english?"Host counts (comma-separated)":"أعداد الأجهزة (مفصولة بفواصل)";
  document.getElementById("vlsmBtn").textContent=english?"Build plan":"إنشاء المخطط";
  document.getElementById("vlsmCsv").textContent=english?"Export CSV":"تصدير CSV";
  document.getElementById("vlsmJson").textContent=english?"Export JSON":"تصدير JSON";
- document.getElementById("mergeTitle").textContent=english?"Merge networks (supernet)":"دمج الشبكات (Supernet)";
+ document.getElementById("mergeTitle").textContent=english?"Merge networks (supernet)":"دمج الشبكات في شبكة جامعة";
  document.getElementById("mergeDesc").textContent=english?"Enter two or more private networks, comma-separated, to compute the smallest covering supernet.":"أدخل شبكتين خاصتين أو أكثر مفصولة بفواصل لحساب أصغر شبكة جامعة لها.";
  document.getElementById("mergeLabel").textContent=english?"Networks":"الشبكات";
  document.getElementById("mergeBtn").textContent=english?"Merge":"دمج";
- document.getElementById("ipv6Title").textContent=english?"Private IPv6 calculator":"حاسبة IPv6 الخاصة";
- document.getElementById("ipv6Desc").textContent=english?"Calculate a private (ULA, e.g. fd00::/64) or link-local (fe80::/64) IPv6 network.":"احسب تفاصيل شبكة IPv6 خاصة (ULA مثل fd00::/64) أو محلية الربط (fe80::/64).";
+ document.getElementById("ipv6Title").textContent=english?"Private IPv6 calculator":"حاسبة عناوين IPv6 الخاصة";
+ document.getElementById("ipv6Desc").textContent=english?"Calculate a private (ULA, e.g. fd00::/64) or link-local (fe80::/64) IPv6 network.":"احسب تفاصيل شبكة IPv6 خاصة (ULA مثل fd00::/64) أو المحلية للربط (fe80::/64).";
  document.getElementById("ipv6Label").textContent=english?"IPv6 network":"شبكة IPv6";
  document.getElementById("ipv6Btn").textContent=english?"Calculate IPv6":"حساب IPv6";
  document.getElementById("riskTitle").textContent=english?"Common port risks":"مخاطر المنافذ الشائعة";
  document.getElementById("riskDesc").textContent=english?"Quick defensive reference: if you find one of these ports open on your network, follow the advice. Real scanning runs in Python: nexus --profile full --risk --report":"مرجع دفاعي سريع: إذا وجدت أحد هذه المنافذ مفتوحًا في شبكتك فاتبع التوصية. الفحص الفعلي من نسخة Python: ‏nexus --profile full --risk --report";
- document.getElementById("imgTitle").textContent=english?"Image info (EXIF & GPS)":"معلومات الصورة (EXIF وGPS)";
- document.getElementById("imgDesc").textContent=english?"Pick or drop a photo to discover what it hides: GPS location if present, camera and lens, date and time taken, dimensions, size and format, shooting settings, and all metadata.":"اختر صورة أو اسحبها هنا لاكتشاف ما تخفيه: موقع GPS إن وجد، الكاميرا والعدسة، تاريخ ووقت التصوير، الأبعاد والحجم والصيغة، إعدادات التصوير، وكل البيانات الوصفية.";
- document.getElementById("imgPrivacy").textContent=english?"Processed in your browser only: the photo is never uploaded to any server and never leaves your device. Any GPS location stays hidden until you agree to the terms and tap the show button.":"المعالجة في متصفحك فقط: الصورة لا تُرفع إلى أي خادم ولا تغادر جهازك. موقع GPS إن وجد يبقى مخفيًا ولا يظهر إلا بعد موافقتك على الشروط والضغط على زر الإظهار.";
- document.getElementById("imgDropText").textContent=english?"Drop the image here or tap to choose":"اسحب الصورة هنا أو اضغط للاختيار";
+ document.getElementById("imgTitle").textContent=english?"Image info (EXIF & GPS)":"معلومات الصورة وموقعها";
+ document.getElementById("imgDesc").textContent=english?"Pick or drop a photo to discover what it hides: GPS location if present, camera and lens, date and time taken, dimensions, size and format, shooting settings, and all metadata.":"اختر صورة أو اسحبها هنا لمعرفة ما تحمله من بيانات: موقع التصوير (GPS) إن وجد، الكاميرا والعدسة، تاريخ ووقت التصوير، الأبعاد والحجم والصيغة، إعدادات التصوير، وجميع البيانات الوصفية.";
+ document.getElementById("imgPrivacy").textContent=english?"Processed in your browser only: the photo is never uploaded to any server and never leaves your device. Any GPS location stays hidden until you agree to the terms and tap the show button.":"المعالجة في متصفحك فقط: الصورة لا تُرفع إلى أي خادم ولا تغادر جهازك. موقع التصوير (GPS) إن وجد يبقى مخفيًا ولا يظهر إلا بعد موافقتك على الشروط والضغط على زر الإظهار.";
+ document.getElementById("imgDropText").textContent=english?"Drop the image here or tap to choose":"اسحب الصورة إلى هنا أو اضغط للاختيار";
  document.getElementById("imgExport").textContent=english?"Export JSON":"تصدير JSON";
  document.getElementById("imgResult").innerHTML="";imageReport=null;imageState=null;
  document.getElementById("imgExport").hidden=true;
  if(typeof renderExtraLabels==="function")renderExtraLabels();
+ if(typeof renderAdvLabels==="function")renderAdvLabels();
+ const NAV=english?{network:"Network",image:"Photo & location",extra:"Privacy & security",advanced:"Advanced photo & location",risk:"Port risks",about:"About"}
+  :{network:"الشبكة",image:"الصورة وموقعها",extra:"الخصوصية والأمان",advanced:"الصورة والموقع المتقدمة",risk:"مخاطر المنافذ",about:"عن المشروع"};
+ document.querySelectorAll("[data-nav]").forEach(el=>{el.textContent=NAV[el.dataset.nav]||el.textContent});
+ document.getElementById("searchTitle").textContent=english?"Find a tool":"البحث عن أداة";
+ document.getElementById("searchDesc").textContent=english?"Type a word such as: map, text, location, link, password, to filter the tools in the privacy/security and advanced photo sections. Consent-gated tools stay locked until you agree to their terms.":"اكتب كلمة مثل: خريطة، نص، موقع، رابط، كلمة مرور، لتصفية الأدوات في قسمي الخصوصية والأمان والصورة والموقع المتقدمة. الأدوات المقفلة بالشروط تبقى مقفلة حتى توافق عليها.";
+ document.getElementById("toolSearch").placeholder=english?"Search for a tool…":"ابحث عن أداة…";
  renderRiskTable();
  clearField();
 }
@@ -668,7 +807,7 @@ function imageLabels(){
   reverseLoading:"جارٍ البحث عن اسم المكان…",
   reverseFail:"فشل البحث عن اسم المكان (خطأ في الشبكة أو الخدمة). الإحداثيات أعلاه صحيحة، وحاول مرة أخرى لاحقًا.",
   reverseNone:"لم يتم العثور على اسم مكان لهذه الإحداثيات.",
-  all:"كل البيانات الوصفية",none:"لا توجد بيانات EXIF في هذه الصورة (ربما حُذفت، مثلًا بواسطة تطبيق مراسلة)."
+  all:"جميع البيانات الوصفية",none:"لا توجد بيانات وصفية (EXIF) في هذه الصورة، وربما حُذفت بواسطة تطبيق مراسلة مثلًا."
  };
 }
 function renderImageResult(){
@@ -770,16 +909,16 @@ function exportImageJson(){
 }
 
 /*EXTRA-TOOLS-START*/
-/* ---- Extra privacy/security tools (2.3.0), gated by explicit consent.
+/* ---- Extra privacy/security tools (2.4.0), gated by explicit consent.
    Local processing only; disclosed network calls happen on button tap. ---- */
 let extraUnlocked=false;
 const XT={
  ar:{
-  title:"أدوات الخصوصية والأمان الإضافية (10 أدوات)",
-  desc:"حذف بيانات الصورة، كشف مؤشرات التعديل، معلومات الفيديو والصوت والمستندات، بصمة SHA-256، فحص الروابط، معلومات IP تقريبية، فحص كلمة مرور مسربة، حدود فحص شهادة الموقع في المتصفح، وتحليل ترويسات الإيميل. المعالجة محلية في متصفحك ولا تُرفع ملفاتك إلى أي خادم؛ الاستثناءات المعلنة صراحة عند كل أداة (IP وكلمة المرور) لا تحدث إلا بضغطك الزر.",
+  title:"أدوات الخصوصية والأمان (10 أدوات)",
+  desc:"حذف بيانات الصورة، وكشف مؤشرات التعديل، معلومات الفيديو والصوت والمستندات، بصمة SHA-256، فحص الروابط، معلومات عنوان الإنترنت التقريبية، فحص كلمة مرور مسرّبة، وحدود فحص شهادة الموقع في المتصفح، وتحليل ترويسات البريد الإلكتروني. المعالجة محلية في متصفحك ولا تُرفع ملفاتك إلى أي خادم؛ الاستثناءات المعلنة صراحة عند كل أداة (IP وكلمة المرور) لا تحدث إلا بضغطك الزر.",
   termsTitle:"شروط الاستخدام والمسؤولية القانونية — اقرأها قبل الموافقة:",
   terms:[
-   "الاستخدام فقط على ملفات وصور وفيديوهات ومستندات وكلمات مرور وروابط ورسائل ومواقع تملكها، أو لديك إذن صريح بفحصها. كلمة المرور المفحوصة كلمتك أنت، وترويسات الإيميل من رسائل وصلتك أنت.",
+   "الاستخدام فقط على ملفات وصور وفيديوهات ومستندات وكلمات مرور وروابط ورسائل ومواقع تملكها، أو لديك إذن صريح بفحصها. كلمة المرور المفحوصة كلمتك أنت، وترويسات البريد الإلكتروني من رسائل وصلتك أنت.",
    "المسؤولية القانونية كاملة عليك وحدك عن كيفية استخدام النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.",
    "ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص، بما في ذلك إساءة استخدام معلومات IP أو موقع ملف.",
    "الملفات تُعالج محليًا في متصفحك ولا تُرفع إلى أي خادم. الاستثناءات المعلنة عند كل أداة وبضغطك فقط: استعلام IP يرسل الـIP إلى ipwho.is، وفحص كلمة المرور يرسل أول 5 خانات من بصمة SHA-1 إلى Have I Been Pwned، والتحقق الأساسي من موقع يرسل طلبًا لذلك الموقع.",
@@ -787,34 +926,34 @@ const XT={
   ],
   agree:"أوافق على هذه الشروط وأتحمل المسؤولية القانونية كاملة.",
   unlock:"تفعيل الأدوات",
-  t1:"1) حذف بيانات EXIF وموقع الصورة",
+  t1:"1) حذف بيانات الصورة وموقعها",
   t1d:"ينتج نسخة نظيفة من JPEG (حذف APP1/APP13/COM) أو PNG (حذف eXIf والنصوص) دون إعادة ترميز البكسلات، مع تحقق بإعادة فحص النسخة النظيفة قبل التنزيل. الأصل لا يُمس.",
   stripBtn:"تنظيف الصورة",
   t2:"2) كشف مؤشرات تعديل الصورة",
-  t2d:"هيورستك فقط: برنامج التحرير، فروق التواريخ، المصغرة، XMP/Photoshop. مؤشرات لا إثبات — غيابها لا يثبت أن الصورة أصلية، ووجودها لا يثبت تعديل البكسلات.",
+  t2d:"مؤشرات تقريبية فقط: برنامج التحرير، فروق التواريخ، المصغرة، XMP/Photoshop. مؤشرات لا إثبات — غيابها لا يثبت أن الصورة أصلية، ووجودها لا يثبت تعديل البكسلات.",
   editBtn:"فحص المؤشرات",
-  t3:"3) معلومات فيديو/صوت (MP4 وMP3)",
+  t3:"3) معلومات الفيديو والصوت",
   t3d:"تواريخ ومدة وأبعاد MP4/MOV وموقع ©xyz إن وجد (يبقى مخفيًا حتى تضغط إظهاره)، ووسوم ID3 لملفات MP3. محليًا فقط.",
   mediaBtn:"قراءة المعلومات",
-  t4:"4) معلومات مستند (PDF وDOCX)",
-  t4d:"المؤلف والبرنامج والتواريخ من PDF (Info/XMP) أو DOCX (core.xml/app.xml). محليًا فقط. بيانات في تيارات مضغوطة أو PDF مشفر قد لا تُقرأ، ف«غير موجود» لا يعني الغياب المؤكد.",
+  t4:"4) معلومات المستندات",
+  t4d:"المؤلف والبرنامج والتواريخ من PDF (Info/XMP) أو DOCX (core.xml/app.xml). محليًا فقط. بيانات في تدفقات مضغوطة أو PDF مشفر قد لا تُقرأ، ف«غير موجود» لا يعني الغياب المؤكد.",
   docBtn:"قراءة المعلومات",
-  t5:"5) بصمة SHA-256 ومقارنة ملفين",
-  t5d:"بصمة ملف عبر WebCrypto محليًا، وملف ثانٍ اختياري للمقارنة (تطابق البصمة يعني تطابق المحتوى بايتًا ببايت).",
+  t5:"5) بصمة الملف الرقمية ومقارنة ملفين",
+  t5d:"بصمة ملف عبر WebCrypto محليًا، وملف ثانٍ اختياري للمقارنة (تطابق البصمة يعني تطابق المحتوى تمامًا).",
   fileA:"الملف الأول",fileB:"الملف الثاني (اختياري للمقارنة)",hashBtn:"حساب البصمة",
-  t6:"6) فحص رابط دون فتحه",
-  t6d:"معاملات تتبع، مختصرات معروفة، Punycode، مضيف IP، خدعة @، ورابط نظيف. لا يُفتح الرابط تلقائيًا. حدّ صريح: المتصفح لا يستطيع كشف وجهة المختصر (قيود النطاقات)؛ كشف سلسلة التحويلات في CLI: nexus --url-check <url> --follow-redirects",
+  t6:"6) فحص الرابط دون فتحه",
+  t6d:"معاملات تتبع، مختصرات معروفة، وترميز Punycode لأسماء النطاقات، ومضيف بعنوان IP، خدعة علامة @ لإخفاء الوجهة الحقيقية، ورابط نظيف. لا يُفتح الرابط تلقائيًا. حدّ صريح: المتصفح لا يستطيع كشف وجهة المختصر (قيود النطاقات)؛ كشف سلسلة التحويلات في CLI: nexus --url-check <url> --follow-redirects",
   urlBtn:"فحص الرابط",urlPh:"https://example.com/?utm_source=...",
-  t7:"7) معلومات IP تقريبية",
-  t7d:"إفصاح: عند ضغط الزر فقط يُرسل الـIP المستعلم عنه إلى خدمة ipwho.is (وعنوانك العام ظاهر لها كما في أي طلب). النتيجة تقريبية على مستوى المدينة في أفضل حال وغالبًا خاطئة مع VPN أو الجوال. ممنوع تتبع الأشخاص. اترك الخانة فارغة لعنوانك العام.",
+  t7:"7) معلومات عنوان الإنترنت التقريبية",
+  t7d:"إفصاح: عند ضغط الزر فقط يُرسل عنوان IP المستعلَم عنه إلى خدمة ipwho.is (وعنوانك العام ظاهر لها كما في أي طلب). النتيجة تقريبية على مستوى المدينة في أفضل حال وغالبًا خاطئة مع VPN أو الجوال. ممنوع تتبع الأشخاص. اترك الخانة فارغة لعنوانك العام.",
   ipBtn:"استعلام (يرسل إلى ipwho.is)",
-  t8:"8) فحص كلمة مرور مسربة (Have I Been Pwned)",
+  t8:"8) فحص كلمة مرور مسرّبة (Have I Been Pwned)",
   t8d:"لكلمات مرورك أنت فقط. لا تُخزن ولا تُرسل كلمة المرور: تُرسل أول 5 خانات فقط من بصمة SHA-1 (k-anonymity) وتتم المقارنة في متصفحك. «غير موجودة» لا يعني أمانًا مضمونًا.",
   pwBtn:"فحص كلمتي",
-  t9:"9) شهادة وأمان موقع",
+  t9:"9) شهادة الموقع وأمانه",
   t9d:"حدّ المتصفح بصدق: المتصفح لا يتيح قراءة شهادة TLS أو ترويسات الأمان لمواقع أخرى (قيود النطاقات)، فلا ندّعي فحصها هنا. ما يمكن هنا: التحقق من https ومحاولة وصول معلنة. الفحص الكامل (الشهادة والانتهاء والترويسات) في CLI: nexus --site-check example.com — لمواقعك أو المصرح لك بفحصها فقط.",
   siteBtn:"تحقق أساسي (يرسل طلبًا للموقع)",
-  t10:"10) تحليل ترويسات إيميل ملصقة",
+  t10:"10) تحليل ترويسات بريد إلكتروني ملصقة",
   t10d:"لرسائل وصلتك أنت فقط. From وReply-To وReturn-Path ونتائج SPF/DKIM/DMARC وتحذيرات عدم التطابق. نتائج المصادقة موثوقة فقط إذا كتبها مزود بريدك؛ الترويسات قابلة للتزوير، وعدم التطابق تحذير لا إثبات تصيد.",
   emailBtn:"تحليل الترويسات",emailPh:"From: ...\nReply-To: ...\nAuthentication-Results: ..."
  },
@@ -1006,7 +1145,7 @@ async function runDetectEdit(){
    if(marker===0x01||(marker>=0xD0&&marker<=0xD7)){pos+=2;continue}
    const length=(bytes[pos+2]<<8)|bytes[pos+3];
    const segment=new TextDecoder("latin1").decode(bytes.slice(pos+4,pos+2+length));
-   if(marker===0xED)add("strong","Photoshop IRB block (APP13) present — saved by Photoshop or compatible editor.","يوجد بلوك Photoshop IRB (APP13) — حُفظ بفوتوشوب أو محرر متوافق.");
+   if(marker===0xED)add("strong","Photoshop IRB block (APP13) present — saved by Photoshop or compatible editor.","توجد كتلة Photoshop IRB (APP13) — حُفظ ببرنامج Photoshop أو محرر متوافق.");
    else if(marker===0xE1&&segment.slice(0,64).includes("ns.adobe.com/xap"))
     add("medium","XMP packet present — metadata written by an editor/cataloguer (common after editing, also after innocent tagging).","توجد حزمة XMP — كُتبت البيانات بمحرر أو مفهرس (شائع بعد التحرير، وأيضًا بعد وسم بريء).");
    else if(marker===0xFE)add("info","JPEG comment segment (COM) present.","يوجد تعليق JPEG (COM).");
@@ -1038,7 +1177,7 @@ async function runDetectEdit(){
    ?(english?"Some hints — inconclusive.":"بعض المؤشرات — غير حاسم.")
    :(english?"No edit hints found.":"لا مؤشرات تعديل.");
  out.innerHTML=`<p class="${strong||medium>=2?"warn":"ok"}">${esc(verdict)}</p>`+warnHtml(findings)
-  +`<p><small>${english?"Heuristics only — NOT proof. No pixel forensics (ELA etc.) is performed. Absence of hints does not prove the image is original.":"هيورستك فقط — ليست إثباتًا. لا تحليل جنائي للبكسلات. غياب المؤشرات لا يثبت أن الصورة أصلية."}</small></p>`;
+  +`<p><small>${english?"Heuristics only — NOT proof. No pixel forensics (ELA etc.) is performed. Absence of hints does not prove the image is original.":"مؤشرات تقريبية فقط — ليست إثباتًا. لا تحليل جنائي للبكسلات. غياب المؤشرات لا يثبت أن الصورة أصلية."}</small></p>`;
 }
 
 /* 3) Media info */
@@ -1331,7 +1470,7 @@ async function runDoc(){
     [english?"Encrypted":"مشفر",info.encrypted?(english?"yes":"نعم"):(english?"no":"لا")],
     ...Object.entries(info.fields).map(([k,v])=>["Info · "+k,v]),
     ...Object.entries(info.xmp).map(([k,v])=>["XMP · "+k,v])
-   ])+`<p><small>${english?"Metadata in compressed object streams or encrypted PDFs may be unreadable; 'not found' is not proof of absence.":"بيانات التيارات المضغوطة أو PDF المشفر قد لا تُقرأ؛ «غير موجود» ليس إثبات غياب."}</small></p>`;
+   ])+`<p><small>${english?"Metadata in compressed object streams or encrypted PDFs may be unreadable; 'not found' is not proof of absence.":"بيانات التدفقات المضغوطة أو PDF المشفر قد لا تُقرأ؛ «غير موجود» ليس إثبات غياب."}</small></p>`;
    return;
   }
   if(bytes[0]===0x50&&bytes[1]===0x4B){
@@ -1364,7 +1503,7 @@ async function runHash(){
   const hashB=await shaHex("SHA-256",await fileB.arrayBuffer());
   rows.push([fileB.name+" · SHA-256",hashB],[english?"Size":"الحجم",humanSize(fileB.size)]);
   verdict=hashA===hashB
-   ?`<p class="ok">${english?"Identical: same SHA-256, byte-for-byte same content.":"متطابقان: نفس SHA-256، محتوى متطابق بايتًا ببايت."}</p>`
+   ?`<p class="ok">${english?"Identical: same SHA-256, byte-for-byte same content.":"متطابقان: نفس SHA-256، محتوى متطابق تمامًا."}</p>`
    :`<p class="warn">${english?"Different files: SHA-256 does not match.":"ملفان مختلفان: بصمة SHA-256 لا تتطابق."}</p>`;
  }
  out.innerHTML=rowsHtml(rows)+verdict;
@@ -1436,7 +1575,7 @@ function checkUrlData(raw){
  if(assumed)add("info","No scheme given; https:// was assumed for analysis.","لم يُعطَ مخطط؛ افترضنا https:// للتحليل.");
  if(url.protocol==="http:")add("medium","Plain http (not https): traffic is unencrypted.","http عادي (ليس https): الحركة غير مشفرة.");
  if(url.username||url.password)
-  add("high",`@ trick: text before @ (${decodeURIComponent(url.username)}) is NOT the site — the real host is ${host}. Classic phishing disguise.`,`خدعة @: النص قبل @ (${decodeURIComponent(url.username)}) ليس الموقع — المضيف الحقيقي ${host}. تمويه تصيّد كلاسيكي.`);
+  add("high",`@ trick: text before @ (${decodeURIComponent(url.username)}) is NOT the site — the real host is ${host}. Classic phishing disguise.`,`خدعة علامة @ لإخفاء الوجهة الحقيقية: النص قبل @ (${decodeURIComponent(url.username)}) ليس الموقع — المضيف الحقيقي ${host}. تمويه تصيّد كلاسيكي.`);
  const ipv4=/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
  const isIp=ipv4||host.includes(":");
  if(isIp){
@@ -1665,6 +1804,480 @@ if(extraAgree&&extraUnlock){
 });
 renderExtraLabels();
 /*EXTRA-TOOLS-END*/
+
+/*ADV-TOOLS-START*/
+/* ---- Advanced image/location tools (2.4.0), gated by explicit consent.
+   Local processing; disclosed external loads only on explicit action:
+   OSM map tiles, Tesseract.js OCR engine+language data from jsDelivr,
+   and reverse-search sites the user opens and uploads to themselves. ---- */
+let advUnlocked=false;
+const AT_EN={
+ title:"Advanced image & location tools (8 tools)",
+ desc:"Multi-photo map with timeline and path, sun/shadow check, text extraction (OCR), content-credentials (C2PA) detection, deep metadata reading, location guessing from content, AI-generated image indicators, and reverse-search links. Processed locally in your browser; every external send or download is disclosed at its tool and happens only on your tap and consent.",
+ termsTitle:"Terms of use & legal liability — read before you agree:",
+ agree:"I agree to these terms and accept full legal responsibility.",
+ unlock:"Enable the advanced tools",
+ a1:"1) Multi-photo map, timeline & path",
+ a1d:"Choose several photos you own or may inspect; their locations and times are read locally and drawn as numbered points and a time-ordered path with distances. The map library is bundled locally, but map tiles load only via a separate disclosed button, because loading them sends the map area and your address to OpenStreetMap servers.",
+ mapBtn:"Draw map & path",
+ tilesBtn:"Load map tiles from OpenStreetMap (disclosed send)",
+ mapCredit:"Map library: Leaflet 1.9.4 bundled locally in this repository. Map data when loaded: © OpenStreetMap contributors.",
+ a2:"2) Sun & shadow check",
+ a2d:"Computes sun position, shadow direction and relative shadow length from the photo's location and time, or from coordinates and time you enter, with sunrise/sunset and approximate image brightness. Local astronomy with bundled SunCalc; camera clocks can be wrong, so this checks consistency, it does not prove anything.",
+ sunLat:"Latitude manually (optional if the photo has no location)",
+ sunLon:"Longitude manually (optional)",
+ sunWhen:"Date & time manually (optional, your device timezone)",
+ sunBtn:"Check sun & shadow",
+ a3:"3) Extract text from image (Arabic & English OCR)",
+ a3d:"Warning & disclosure: the Tesseract.js OCR engine is heavy, so it is not bundled in full. Only after your explicit consent below and tapping the button are the engine and language data (several megabytes) downloaded from the jsDelivr CDN; it may be slow and use memory, then runs locally in your browser and your image is never sent anywhere. OCR makes mistakes, especially on handwriting, low contrast and Arabic diacritics.",
+ ocrLang:"Text language",
+ ocrConsent:"I agree to download the OCR engine and language data from jsDelivr now, and I understand the image itself is not sent.",
+ ocrBtn:"Download engine & extract text",
+ a4:"4) Content-credentials signature detection (C2PA)",
+ a4d:"Scans the file locally for a C2PA manifest, its structure and part labels. Honest limit: no cryptographic verification of signature, certificates or hashes here, so presence is not proof of authenticity and absence is not proof of manipulation; full verification needs a dedicated C2PA validator.",
+ c2paBtn:"Check for signature",
+ a5:"5) Deep image metadata",
+ a5d:"Reads locally XMP descriptive data, IPTC press data, the colour profile, and maker-note presence/size, with location coordinates hidden. Honest limit: decoding proprietary maker notes and some HEIC internals needs ExifTool on your machine; in the CLI: nexus --deep-metadata photo.jpg",
+ deepBtn:"Read deep metadata",
+ a6:"6) Guess location from image content (GeoCLIP)",
+ a6d:"Strict terms: GeoCLIP output is a statistical guess from image content, not evidence of where a photo was taken, and is often wrong by hundreds of kilometres — never use it to track or accuse anyone. The model is heavy (PyTorch and multi-GB weights), so it does not run in the browser and is never downloaded for you; it lives in the CLI if you install it yourself: pip install geoclip, then nexus --geoclip photo.jpg",
+ geoclipBtn:"Show install steps & terms",
+ a7:"7) AI-generated image indicators",
+ a7d:"Checks locally for known generator markers in metadata, Stable Diffusion parameter blocks, C2PA presence, missing camera data and image dimensions. Probability indicators only, never proof; no pixel-level detection is run, and a generated image with stripped metadata may show no signs at all.",
+ aiBtn:"Check indicators",
+ a8:"8) Reverse image search",
+ a8d:"Warning: reverse search means uploading the photo yourself to Google or Yandex — it leaves your device, is processed by that company and may be retained under its policy. This tool never uploads anything automatically; the buttons only open the service and you decide whether to upload there. Only upload a photo you own or may share.",
+ lensBtn:"Open Google Lens (you upload there)",
+ yandexBtn:"Open Yandex image search (you upload there)",
+ tineyeBtn:"Open TinEye (you upload there)"
+};
+const AT_TERMS={
+ ar:[
+  "الاستخدام فقط على صور وملفات تملكها، أو لديك إذن صريح بفحصها.",
+  "المسؤولية القانونية كاملة عليك وحدك عن كيفية استخدام النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.",
+  "ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص، بما في ذلك إساءة استخدام مواقع الصور أو تخمينات الموقع.",
+  "الملفات تُعالج محليًا في متصفحك ولا تُرفع إلى أي جهة. الاستثناءات المعلنة عند كل أداة وبفعلك الصريح فقط: تحميل بلاطات الخريطة يرسل منطقة الخريطة وعنوانك إلى OpenStreetMap، واستخراج النص ينزّل المحرك وبيانات اللغة من jsDelivr دون إرسال الصورة، والبحث العكسي رفعٌ تقوم به بنفسك في موقع الخدمة.",
+  "النتائج إرشادية: كشف C2PA وجودٌ لا تحقق تشفيري، ومؤشرات التوليد احتمال لا إثبات، وتخمين GeoCLIP ليس دليلًا، وفحص الشمس يفترض صحة ساعة الكاميرا وموقعها."
+ ],
+ en:[
+  "Use only on photos and files you own, or have explicit permission to inspect.",
+  "You alone bear full legal responsibility for how you use the results; the tool's author is not responsible for misuse.",
+  "Tracking people or violating anyone's privacy is prohibited, including misuse of photo locations or location guesses.",
+  "Files are processed locally in your browser and never uploaded. Disclosed exceptions, only by your explicit action: loading map tiles sends the map area and your address to OpenStreetMap; OCR downloads the engine and language data from jsDelivr without sending the image; reverse search is an upload you perform yourself on the service's site.",
+  "Results are guidance: C2PA detection is presence, not cryptographic verification; AI indicators are probability, not proof; a GeoCLIP guess is not evidence; the sun check assumes the camera clock and location are correct."
+ ]
+};
+function renderAdvLabels(){
+ document.querySelectorAll("[data-at]").forEach(el=>{
+  if(!el.dataset.atAr)el.dataset.atAr=el.textContent;
+  el.textContent=english?(AT_EN[el.dataset.at]||el.dataset.atAr):el.dataset.atAr;
+ });
+ const terms=document.getElementById("advTerms");
+ if(terms)terms.innerHTML=AT_TERMS[english?"en":"ar"].map(t=>`<li>${esc(t)}</li>`).join("");
+}
+function advGuard(out){
+ if(advUnlocked)return true;
+ if(out)out.innerHTML=`<p class="warn">${english?"Agree to the terms above first.":"وافق على الشروط أعلاه أولًا."}</p>`;
+ return false;
+}
+function haversineM(lat1,lon1,lat2,lon2){
+ const r=Math.PI/180,dLat=(lat2-lat1)*r,dLon=(lon2-lon1)*r;
+ const a=Math.sin(dLat/2)**2+Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dLon/2)**2;
+ return 6371000*2*Math.asin(Math.sqrt(a));
+}
+function fmtDist(m){return m<1000?Math.round(m)+" m":(m/1000).toFixed(2)+" km"}
+
+/* 1) Multi-photo map + timeline + path (Leaflet bundled; tiles on consent) */
+let photoMapObj=null,photoMapTiles=false;
+async function runPhotoMap(){
+ const out=document.getElementById("mapResult");
+ if(!advGuard(out))return;
+ const files=[...(document.getElementById("mapFiles").files||[])];
+ if(!files.length){out.innerHTML=`<p class="warn">${english?"Choose at least one photo first.":"اختر صورة واحدة على الأقل أولًا."}</p>`;return}
+ out.innerHTML=`<p>${english?"Reading photo locations and times locally…":"جارٍ قراءة مواقع الصور وأوقاتها محليًا…"}</p>`;
+ const items=[];
+ for(const file of files){
+  let meta={};
+  try{meta=await exifr.parse(file,true)||{}}catch(e){meta={}}
+  const taken=meta.DateTimeOriginal||meta.CreateDate||meta.ModifyDate||null;
+  items.push({name:file.name,
+   lat:typeof meta.latitude==="number"?meta.latitude:null,
+   lon:typeof meta.longitude==="number"?meta.longitude:null,
+   taken:taken instanceof Date?taken:(taken?new Date(taken):null)});
+ }
+ items.sort((a,b)=>(a.taken?a.taken.getTime():Infinity)-(b.taken?b.taken.getTime():Infinity));
+ const located=items.filter(i=>i.lat!==null&&i.lon!==null);
+ const rows=items.map((i,idx)=>[
+  `${idx+1}. ${i.name}`,
+  `${i.taken?i.taken.toLocaleString(english?"en-GB":"ar-SA"):(english?"no date/time":"لا تاريخ ولا وقت")} · ${i.lat!==null?i.lat.toFixed(6)+", "+i.lon.toFixed(6):(english?"no GPS location":"لا موقع GPS")}`
+ ]);
+ let legsHtml="",total=0;
+ if(located.length>1){
+  const legs=[];
+  for(let k=1;k<located.length;k++){
+   const d=haversineM(located[k-1].lat,located[k-1].lon,located[k].lat,located[k].lon);
+   total+=d;
+   let extra="";
+   if(located[k-1].taken&&located[k].taken){
+    const sec=(located[k].taken-located[k-1].taken)/1000;
+    if(sec>0)extra=` · ${Math.round(sec/60)} ${english?"min":"دقيقة"} · ${(d/sec*3.6).toFixed(1)} km/h`;
+   }
+   legs.push([`${located[k-1].name} ← ${located[k].name}`,fmtDist(d)+extra]);
+  }
+  legsHtml=`<h4>${english?"Path legs":"مراحل المسار"}</h4>`+rowsHtml(legs)
+   +`<p>${english?"Total path":"إجمالي المسار"}: <strong>${fmtDist(total)}</strong></p>`;
+ }
+ out.innerHTML=rowsHtml(rows)+legsHtml
+  +(located.length?`<p><small>${english?"Points and path are drawn below. Map tiles are not loaded yet — nothing has been sent anywhere.":"رُسمت النقاط والمسار أدناه، ولم تُحمَّل بلاطات الخريطة بعد، ولم يُرسل شيء إلى أي جهة."}</small></p>`
+   :`<p class="warn">${english?"None of these photos has GPS location, so no map points can be drawn and none is guessed.":"لا تحمل أي صورة من هذه الصور موقع GPS، فلا يمكن رسم نقاط على الخريطة ولا يُخمَّن أي موقع."}</p>`);
+ const mapEl=document.getElementById("photoMap");
+ const tilesBtn=document.getElementById("tilesBtn");
+ if(!located.length){mapEl.hidden=true;tilesBtn.disabled=true;return}
+ mapEl.hidden=false;tilesBtn.disabled=false;
+ if(typeof L==="undefined"){out.innerHTML+=`<p class="warn">${english?"Map library failed to load locally.":"تعذّر تحميل مكتبة الخريطة محليًا."}</p>`;return}
+ if(photoMapObj){photoMapObj.remove();photoMapObj=null;photoMapTiles=false}
+ photoMapObj=L.map(mapEl);
+ const pts=located.map(i=>[i.lat,i.lon]);
+ located.forEach((i,idx)=>{
+  const icon=L.divIcon({className:"map-pin",html:`<span>${idx+1}</span>`,iconSize:[30,30],iconAnchor:[15,15]});
+  L.marker([i.lat,i.lon],{icon}).addTo(photoMapObj)
+   .bindPopup(`<strong>${esc(i.name)}</strong><br>${i.taken?esc(i.taken.toLocaleString(english?"en-GB":"ar-SA")):""}`);
+ });
+ if(pts.length>1)L.polyline(pts,{color:"#55d6be",weight:4}).addTo(photoMapObj);
+ photoMapObj.fitBounds(L.latLngBounds(pts).pad(0.2));
+ setTimeout(()=>photoMapObj&&photoMapObj.invalidateSize(),50);
+}
+function loadMapTiles(){
+ const out=document.getElementById("mapResult");
+ if(!advGuard(out)||!photoMapObj||photoMapTiles)return;
+ photoMapTiles=true;
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:19,attribution:"© OpenStreetMap contributors"
+ }).addTo(photoMapObj);
+ document.getElementById("tilesBtn").disabled=true;
+ out.innerHTML+=`<p><small>${english?"Map tiles are now loading from OpenStreetMap; the map area and your address are visible to its servers, as disclosed.":"تُحمَّل بلاطات الخريطة الآن من OpenStreetMap، ومنطقة الخريطة وعنوانك ظاهران لخوادمها كما أُفصح."}</small></p>`;
+}
+
+/* 2) Sun & shadow (bundled SunCalc) */
+async function imageBrightness(file){
+ try{
+  const bmp=await createImageBitmap(file);
+  const scale=Math.min(1,160/bmp.width);
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bmp.width*scale));
+  canvas.height=Math.max(1,Math.round(bmp.height*scale));
+  const ctx=canvas.getContext("2d");ctx.drawImage(bmp,0,0,canvas.width,canvas.height);
+  bmp.close();
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  let sum=0,n=0;
+  for(let i=0;i<data.length;i+=16){sum+=0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2];n++}
+  return n?sum/n/255:null;
+ }catch(e){return null}
+}
+async function runSun(){
+ const out=document.getElementById("sunResult");
+ if(!advGuard(out))return;
+ const file=pickFile("sunFile");
+ const latIn=parseFloat(document.getElementById("sunLat").value);
+ const lonIn=parseFloat(document.getElementById("sunLon").value);
+ const whenIn=document.getElementById("sunWhen").value;
+ let lat=Number.isFinite(latIn)?latIn:null;
+ let lon=Number.isFinite(lonIn)?lonIn:null;
+ let when=whenIn?new Date(whenIn):null;
+ let source=english?"manual input":"إدخال يدوي";
+ let brightness=null;
+ if(file){
+  let meta={};
+  try{meta=await exifr.parse(file,true)||{}}catch(e){meta={}}
+  if(lat===null&&typeof meta.latitude==="number"){lat=meta.latitude;source=english?"photo GPS + EXIF time":"موقع الصورة ووقتها"}
+  if(lon===null&&typeof meta.longitude==="number")lon=meta.longitude;
+  if(!when){
+   const taken=meta.DateTimeOriginal||meta.CreateDate||meta.ModifyDate;
+   if(taken)when=taken instanceof Date?taken:new Date(taken);
+  }
+  brightness=await imageBrightness(file);
+ }
+ if(lat===null||lon===null||!when||isNaN(when)){
+  out.innerHTML=`<p class="warn">${english?"A location and a date/time are both needed: choose a photo with GPS and EXIF time, or enter latitude, longitude and date/time manually. Nothing is guessed.":"يلزم الموقع والتاريخ والوقت معًا: اختر صورة تحمل موقع GPS ووقت تصوير، أو أدخل خط العرض وخط الطول والتاريخ والوقت يدويًا، ولا يُخمَّن شيء."}</p>`;
+  return;
+ }
+ if(typeof SunCalc==="undefined"){out.innerHTML=`<p class="warn">${english?"Sun library failed to load locally.":"تعذّر تحميل مكتبة الشمس محليًا."}</p>`;return}
+ const pos=SunCalc.getPosition(when,lat,lon);
+ const times=SunCalc.getTimes(when,lat,lon);
+ const altitude=pos.altitude*180/Math.PI;
+ const azimuth=((pos.azimuth*180/Math.PI)+180)%360;
+ const shadowDir=(azimuth+180)%360;
+ const shadowRatio=altitude>0.5?1/Math.tan(pos.altitude):null;
+ const fmtTime=d=>d&&!isNaN(d)?d.toLocaleTimeString(english?"en-GB":"ar-SA"):"—";
+ const rows=[
+  [english?"Source":"المصدر",source],
+  [english?"Place":"المكان",lat.toFixed(6)+", "+lon.toFixed(6)],
+  [english?"Date & time used":"التاريخ والوقت المستخدمان",when.toLocaleString(english?"en-GB":"ar-SA")],
+  [english?"Sun altitude":"ارتفاع الشمس",altitude.toFixed(1)+"°"],
+  [english?"Sun azimuth (from north)":"اتجاه الشمس (من الشمال)",azimuth.toFixed(1)+"°"],
+  [english?"Shadow direction (from north)":"اتجاه الظل (من الشمال)",shadowDir.toFixed(1)+"°"],
+  [english?"Shadow length per 1 m object":"طول ظل جسم ارتفاعه متر",shadowRatio?shadowRatio.toFixed(2)+" m":(english?"sun too low / below horizon":"الشمس منخفضة جدًا أو تحت الأفق")],
+  [english?"Sunrise":"شروق الشمس",fmtTime(times.sunrise)],
+  [english?"Sunset":"غروب الشمس",fmtTime(times.sunset)],
+  [english?"Approx. image brightness":"سطوع الصورة التقريبي",brightness===null?null:Math.round(brightness*100)+"%"]
+ ];
+ let verdict;
+ if(altitude<=-0.833){
+  verdict=english?"The sun is below the horizon at this time and place. A bright daylight scene would contradict the stated time/place (the camera clock or GPS may simply be wrong)."
+   :"الشمس تحت الأفق في هذا الوقت والمكان، فمشهد نهاري ساطع يناقض الوقت أو المكان المذكورين، وقد تكون ساعة الكاميرا أو الموقع خاطئين ببساطة.";
+ }else{
+  verdict=english?"The sun is above the horizon at this time and place; compare the shadow direction above with shadows in the photo."
+   :"الشمس فوق الأفق في هذا الوقت والمكان، فقارن اتجاه الظل أعلاه بظلال الصورة.";
+ }
+ if(brightness!==null&&altitude<=-0.833&&brightness>0.35)
+  verdict+=english?" The image itself is fairly bright, which strengthens the contradiction (flash or artificial light can also explain it)."
+   :" والصورة نفسها ساطعة نسبيًا، مما يقوّي التناقض، وإن كان الفلاش أو الإضاءة الصناعية قد يفسرانه.";
+ out.innerHTML=rowsHtml(rows)+`<p class="${altitude<=-0.833?"warn":"ok"}">${esc(verdict)}</p>`
+  +`<p><small>${english?"Astronomy only: EXIF time is read as your device timezone unless you entered the time manually. Terrain, buildings and edited metadata are not accounted for.":"حساب فلكي فقط، ويُقرأ وقت الصورة بتوقيت جهازك ما لم تدخله يدويًا، ولا تُحسب التضاريس والمباني ولا تحرير البيانات."}</small></p>`;
+}
+
+/* 3) OCR: lazy-load Tesseract.js from jsDelivr only after explicit consent */
+let ocrWorker=null;
+function loadScriptOnce(src){
+ return new Promise((resolve,reject)=>{
+  if(document.querySelector(`script[src="${src}"]`)){resolve();return}
+  const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error(src));
+  document.head.appendChild(s);
+ });
+}
+async function runOcr(){
+ const out=document.getElementById("ocrResult");
+ if(!advGuard(out))return;
+ const file=pickFile("ocrFile");
+ if(!file){needFile(out);return}
+ if(!document.getElementById("ocrConsent").checked){
+  out.innerHTML=`<p class="warn">${english?"Tick the download consent first — nothing has been downloaded yet.":"فعّل موافقة التحميل أولًا، ولم يُنزَّل شيء بعد."}</p>`;return;
+ }
+ const lang=document.getElementById("ocrLang").value;
+ const btn=document.getElementById("ocrBtn");btn.disabled=true;
+ try{
+  out.innerHTML=`<p>${english?"Downloading OCR engine and language data from jsDelivr (several megabytes)…":"جارٍ تنزيل محرك استخراج النص وبيانات اللغة من jsDelivr (عدة ميغابايتات)…"}</p>`;
+  await loadScriptOnce("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js");
+  if(typeof Tesseract==="undefined")throw new Error("Tesseract");
+  if(ocrWorker){await ocrWorker.terminate();ocrWorker=null}
+  ocrWorker=await Tesseract.createWorker(lang,1,{
+   workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
+   corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1",
+   logger:m=>{
+    if(m&&m.status)out.innerHTML=`<p>${esc(m.status)}${typeof m.progress==="number"?" — "+Math.round(m.progress*100)+"%":""}</p>`;
+   }
+  });
+  out.innerHTML=`<p>${english?"Extracting text locally in your browser…":"جارٍ استخراج النص محليًا في متصفحك…"}</p>`;
+  const {data}=await ocrWorker.recognize(file);
+  const text=(data&&data.text||"").trim();
+  out.innerHTML=(text
+   ?`<div class="rows"><div class="row"><div class="key">${english?"Extracted text":"النص المستخرج"}</div><div class="value" dir="auto" style="white-space:pre-wrap">${esc(text)}</div></div></div>`
+   :`<p class="warn">${english?"No text was recognised. Try a sharper, higher-contrast image and the right language.":"لم يُتعرَّف على أي نص، فجرّب صورة أوضح وأعلى تباينًا واللغة الصحيحة."}</p>`)
+   +`<p><small>${english?"Processed locally after the disclosed download; the image was not sent anywhere. OCR errors are common — verify important text.":"عولجت الصورة محليًا بعد التحميل المعلن ولم تُرسل إلى أي جهة، وأخطاء الاستخراج شائعة فتحقق من النص المهم."}</small></p>`;
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"OCR download or extraction failed (network, memory or unsupported image). Nothing was uploaded. Try again on a better connection, or use the CLI: nexus --ocr photo.jpg":"فشل تنزيل محرك استخراج النص أو الاستخراج نفسه (شبكة أو ذاكرة أو صورة غير مدعومة)، ولم يُرفع شيء. حاول مجددًا باتصال أفضل، أو استخدم سطر الأوامر: nexus --ocr photo.jpg"}</p>`;
+ }finally{btn.disabled=!document.getElementById("ocrConsent").checked}
+}
+
+/* Shared byte scan helpers for C2PA / deep metadata / AI hints */
+async function fileBytes(file){return new Uint8Array(await file.arrayBuffer())}
+function bytesContain(bytes,needle,limit){
+ const n=new TextEncoder().encode(needle);
+ const end=Math.min(bytes.length,limit||bytes.length)-n.length;
+ outer:for(let i=0;i<=end;i++){
+  for(let j=0;j<n.length;j++)if(bytes[i+j]!==n[j])continue outer;
+  return true;
+ }
+ return false;
+}
+function jpegMarkers(bytes){
+ const out=[];
+ if(bytes[0]!==0xFF||bytes[1]!==0xD8)return out;
+ let pos=2;
+ while(pos+4<=bytes.length){
+  if(bytes[pos]!==0xFF)break;
+  const marker=bytes[pos+1];
+  if(marker===0xDA)break;
+  if(marker===0xD8||marker===0x01||(marker>=0xD0&&marker<=0xD7)){pos+=2;continue}
+  const length=(bytes[pos+2]<<8)|bytes[pos+3];
+  if(length<2)break;
+  out.push({marker,payload:bytes.subarray(pos+4,pos+2+length)});
+  pos+=2+length;
+ }
+ return out;
+}
+function pngChunkTypes(bytes){
+ const out=[];
+ if(bytes.length<8||bytes[0]!==0x89||bytes[1]!==0x50)return out;
+ let pos=8;
+ while(pos+8<=bytes.length){
+  const length=((bytes[pos]<<24)|(bytes[pos+1]<<16)|(bytes[pos+2]<<8)|bytes[pos+3])>>>0;
+  const type=String.fromCharCode(bytes[pos+4],bytes[pos+5],bytes[pos+6],bytes[pos+7]);
+  out.push({type,chunk:bytes.subarray(pos+8,pos+8+length)});
+  pos+=12+length;
+ }
+ return out;
+}
+
+/* 4) C2PA presence detection */
+async function runC2pa(){
+ const out=document.getElementById("c2paResult");
+ if(!advGuard(out))return;
+ const file=pickFile("c2paFile");
+ if(!file){needFile(out);return}
+ const bytes=await fileBytes(file);
+ const evidence=[];
+ for(const seg of jpegMarkers(bytes)){
+  if(seg.marker===0xEB)evidence.push(english?"JPEG APP11 segment (JUMBF container)":"مقطع JPEG APP11 (حاوية JUMBF)");
+  if(seg.marker===0xE1&&bytesContain(seg.payload,"c2pa"))evidence.push(english?"APP1/XMP mentions c2pa":"يذكر APP1/XMP اسم c2pa");
+ }
+ for(const c of pngChunkTypes(bytes)){
+  if(c.type==="caBX")evidence.push(english?"PNG caBX chunk (C2PA manifest store)":"كتلة PNG caBX (مخزن بيان C2PA)");
+  if(["tEXt","iTXt","zTXt"].includes(c.type)&&bytesContain(c.chunk,"c2pa"))evidence.push(english?"PNG text chunk mentions c2pa":"تذكر كتلة نصية في PNG اسم c2pa");
+ }
+ if(bytes.length>12&&String.fromCharCode(...bytes.subarray(4,8))==="ftyp"&&bytesContain(bytes,"c2pa",5000000))
+  evidence.push(english?"ISOBMFF box/uuid mentions c2pa":"تذكر حاوية ISOBMFF اسم c2pa");
+ const labels=new Set();
+ const head=new TextDecoder("latin1").decode(bytes.subarray(0,Math.min(bytes.length,10000000)));
+ for(const m of head.matchAll(/c2pa\.[a-zA-Z0-9_.-]{2,60}/g))labels.add(m[0].replace(/\.$/,""));
+ const present=evidence.length>0;
+ out.innerHTML=rowsHtml([
+  [english?"File":"الملف",file.name],
+  [english?"C2PA manifest":"بيان C2PA",present?(english?"present (structure detected)":"موجود (كُشفت بنيته)"):(english?"not found":"غير موجود")],
+  [english?"Evidence":"الأدلة",evidence.length?evidence.join(" · "):null],
+  [english?"Manifest labels":"عناوين أجزاء البيان",labels.size?[...labels].slice(0,20).join(", "):null]
+ ])+`<p class="warn">${english?"Presence/structure only — signature, certificates and hashes were NOT cryptographically verified. Presence is not proof of authenticity; absence is not proof of manipulation. Verify with a full C2PA validator before relying on it.":"وجود وبنية فقط، ولم يُتحقق تشفيريًا من التوقيع أو الشهادات أو البصمات، فالوجود ليس إثبات أصالة والغياب ليس إثبات تلاعب، فتحقق بمدقق C2PA كامل قبل الاعتماد عليه."}</p>`;
+}
+
+/* 5) Deep metadata (XMP / IPTC / ICC / maker note) */
+async function runDeep(){
+ const out=document.getElementById("deepResult");
+ if(!advGuard(out))return;
+ const file=pickFile("deepFile");
+ if(!file){needFile(out);return}
+ out.innerHTML=`<p>${english?"Reading deep metadata locally…":"جارٍ قراءة البيانات العميقة محليًا…"}</p>`;
+ let meta={};
+ try{meta=await exifr.parse(file,{xmp:true,iptc:true,icc:true,exif:true,ifd0:true,gps:false,mergeOutput:false})||{}}catch(e){meta={}}
+ const bytes=await fileBytes(file);
+ const hasXmp=bytesContain(bytes,"http://ns.adobe.com/xap/1.0/",2000000)||bytesContain(bytes,"<x:xmpmeta",2000000);
+ const hasIptc=jpegMarkers(bytes).some(s=>s.marker===0xED);
+ const sections=[];
+ const addSection=(title,obj)=>{
+  if(!obj||typeof obj!=="object")return;
+  const rows=Object.entries(obj)
+   .filter(([k])=>!/gps|latitude|longitude/i.test(k))
+   .map(([k,v])=>[k,fmtVal(v)]);
+  if(rows.length)sections.push(`<h4>${esc(title)} (${rows.length})</h4>`+rowsHtml(rows));
+ };
+ addSection("XMP",meta.xmp);
+ addSection("IPTC",meta.iptc);
+ addSection(english?"Colour profile (ICC)":"ملف الألوان (ICC)",meta.icc);
+ const exifObj=meta.exif||meta.ifd0||{};
+ const makerNote=exifObj.MakerNote;
+ const summary=rowsHtml([
+  [english?"File":"الملف",file.name],
+  ["XMP",hasXmp?(english?"present":"موجود"):(english?"not found":"غير موجود")],
+  ["IPTC",hasIptc?(english?"Photoshop IRB block present":"كتلة Photoshop IRB موجودة"):(english?"not found":"غير موجود")],
+  [english?"Maker note":"ملاحظات المصنّع",makerNote!==undefined?(english?"present (proprietary binary; full decoding needs ExifTool)":"موجودة (ثنائية خاصة، وفكّها الكامل يحتاج ExifTool)"):(english?"not found":"غير موجودة")]
+ ]);
+ out.innerHTML=summary+sections.join("")
+  +(sections.length?"":`<p>${english?"No readable XMP/IPTC/ICC fields were found by the browser parser.":"لم يجد محلل المتصفح حقول XMP أو IPTC أو ICC قابلة للقراءة."}</p>`)
+  +`<p><small>${english?"Location coordinates are hidden here. Proprietary maker-note fields and some HEIC internals need ExifTool (CLI: nexus --deep-metadata photo.jpg).":"إحداثيات الموقع مخفية هنا، وحقول ملاحظات المصنّع الخاصة وبعض داخليات HEIC تحتاج ExifTool (سطر الأوامر: nexus --deep-metadata photo.jpg)."}</small></p>`;
+}
+
+/* 6) GeoCLIP: honest CLI-only placement */
+function runGeoclipInfo(){
+ const out=document.getElementById("geoclipResult");
+ if(!advGuard(out))return;
+ out.innerHTML=`<p class="warn">${english?"GeoCLIP does not run in this browser and nothing is downloaded for you: it needs PyTorch and multi-gigabyte model weights. Its output is a statistical guess, not evidence, and is often wrong by hundreds of kilometres. Never use it to track or accuse anyone.":"لا يعمل GeoCLIP في هذا المتصفح ولا يُنزَّل شيء عنك، لأنه يحتاج PyTorch وأوزان نموذج بعدة غيغابايتات، ونتيجته تخمين إحصائي لا دليل، وكثيرًا ما تخطئ بمئات الكيلومترات، فلا تستخدمها لتتبع أحد أو اتهامه."}</p>`
+ +rowsHtml([
+  [english?"Install (yourself, CLI)":"التثبيت (بنفسك، سطر الأوامر)","pip install geoclip"],
+  [english?"Run":"التشغيل","nexus --geoclip photo.jpg"],
+  [english?"First run":"أول تشغيل",english?"Downloads model weights from Hugging Face (disclosed here; your action)":"ينزّل أوزان النموذج من Hugging Face (مُفصح عنه هنا، وبفعلك)"]
+ ]);
+}
+
+/* 7) AI-generated image indicators */
+const GENERATOR_MARKERS=[
+ ["midjourney","Midjourney"],["dall-e","DALL·E"],["stable diffusion","Stable Diffusion"],
+ ["automatic1111","AUTOMATIC1111"],["comfyui","ComfyUI"],["firefly","Adobe Firefly"],
+ ["imagen","Google Imagen"],["flux","FLUX"],["leonardo","Leonardo AI"],["ideogram","Ideogram"],
+ ["trainedalgorithmicmedia","IPTC trainedAlgorithmicMedia"]
+];
+async function runAiHints(){
+ const out=document.getElementById("aiResult");
+ if(!advGuard(out))return;
+ const file=pickFile("aiFile");
+ if(!file){needFile(out);return}
+ let meta={};
+ try{meta=await exifr.parse(file,true)||{}}catch(e){meta={}}
+ const bytes=await fileBytes(file);
+ const head=new TextDecoder("latin1").decode(bytes.subarray(0,Math.min(bytes.length,2000000))).toLowerCase();
+ const hints=[];
+ const add=(level,en,ar)=>hints.push({level,en,ar});
+ for(const [marker,name] of GENERATOR_MARKERS){
+  if(head.includes(marker)||String(meta.Software||"").toLowerCase().includes(marker))
+   add("strong",`Metadata mentions ${name} — a known AI generator marker.`,`تذكر البيانات الوصفية ${name}، وهي علامة مولّد ذكاء اصطناعي معروف.`);
+ }
+ if(pngChunkTypes(bytes).some(c=>c.type==="tEXt"&&new TextDecoder("latin1").decode(c.chunk.subarray(0,11)).startsWith("parameters")))
+  add("strong","PNG 'parameters' text chunk — the prompt/settings block Stable Diffusion tools embed.","يوجد نص parameters في PNG، وهو كتلة الإعدادات التي تضمّنها أدوات Stable Diffusion.");
+ if(jpegMarkers(bytes).some(s=>s.marker===0xEB)||pngChunkTypes(bytes).some(c=>c.type==="caBX"))
+  add("info","C2PA manifest present — check its assertions with a full validator; generators and cameras both use C2PA.","يوجد بيان C2PA، فتحقق من تأكيداته بمدقق كامل، فالمولّدات والكاميرات تستخدمه معًا.");
+ if(!meta.Make&&!meta.Model)
+  add("weak","No camera Make/Model in EXIF — typical of generated or re-saved images; also true after messaging apps strip EXIF.","لا اسم كاميرا ولا طراز في EXIF، وهو معتاد في الصور المولّدة أو المعاد حفظها، ويحدث أيضًا بعد حذف تطبيقات المراسلة للبيانات.");
+ const dims=await imageDimensions(file);
+ if(dims&&dims.width%64===0&&dims.height%64===0&&Math.max(dims.width,dims.height)<=2048)
+  add("weak",`Dimensions ${dims.width}×${dims.height} are multiples of 64 — common generator output sizes, but also common after resizing.`,`الأبعاد ${dims.width}×${dims.height} من مضاعفات 64، وهي مقاسات معتادة لمخرجات المولّدات وللصور المعاد تحجيمها أيضًا.`);
+ const strong=hints.filter(h=>h.level==="strong").length;
+ const verdict=strong
+  ?(english?"Assessment: metadata strongly suggests AI generation — still not proof.":"التقييم: تشير البيانات الوصفية بقوة إلى توليد بالذكاء الاصطناعي، وليس ذلك إثباتًا مع ذلك.")
+  :(hints.length?(english?"Assessment: some weak indicators — inconclusive.":"التقييم: مؤشرات ضعيفة، والنتيجة غير حاسمة.")
+   :(english?"Assessment: no metadata indicators found — this does not prove the image is a real photo.":"التقييم: لا مؤشرات في البيانات الوصفية، ولا يثبت ذلك أن الصورة حقيقية."));
+ out.innerHTML=(hints.length?warnHtml(hints):"")
+  +`<p class="${strong?"warn":"ok"}">${esc(verdict)}</p>`
+  +`<p><small>${english?"Metadata indicators only — probability, never proof. No pixel-level detector is run.":"مؤشرات من البيانات الوصفية فقط، وهي احتمال لا إثبات أبدًا، ولا يُجرى كشف على مستوى البكسلات."}</small></p>`;
+}
+
+/* Gate + wiring + tool search */
+const advAgree=document.getElementById("advAgree");
+const advUnlock=document.getElementById("advUnlock");
+if(advAgree&&advUnlock){
+ advAgree.addEventListener("change",()=>{advUnlock.disabled=!advAgree.checked});
+ advUnlock.addEventListener("click",()=>{
+  if(!advAgree.checked)return;
+  advUnlocked=true;
+  document.getElementById("advGate").hidden=true;
+  document.getElementById("advTools").hidden=false;
+ });
+}
+const ocrConsent=document.getElementById("ocrConsent");
+if(ocrConsent)ocrConsent.addEventListener("change",()=>{
+ document.getElementById("ocrBtn").disabled=!ocrConsent.checked;
+});
+[["mapBtn",runPhotoMap],["tilesBtn",loadMapTiles],["sunBtn",runSun],
+ ["ocrBtn",runOcr],["c2paBtn",runC2pa],["deepBtn",runDeep],
+ ["geoclipBtn",runGeoclipInfo],["aiBtn",runAiHints]
+].forEach(([id,handler])=>{
+ const el=document.getElementById(id);
+ if(el)el.addEventListener("click",handler);
+});
+function filterTools(query){
+ const q=(query||"").trim().toLowerCase();
+ let shown=0;
+ document.querySelectorAll("#extraTools .tool, #advTools .tool").forEach(tool=>{
+  const match=!q||tool.textContent.toLowerCase().includes(q);
+  tool.hidden=!match;
+  if(match)shown++;
+ });
+ const status=document.getElementById("toolSearchStatus");
+ if(status)status.textContent=q
+  ?(english?`${shown} tool(s) match. Clear the search to show all.`:`${shown} أداة مطابقة، وامسح البحث لإظهار الكل.`)
+  :"";
+}
+const toolSearch=document.getElementById("toolSearch");
+if(toolSearch)toolSearch.addEventListener("input",()=>filterTools(toolSearch.value));
+renderAdvLabels();
+/*ADV-TOOLS-END*/
 </script>
 </body>
 </html>

@@ -223,10 +223,10 @@ def test_cli_new_features(capsys):
     assert json.loads(capsys.readouterr().out)["supernet"] == "192.168.1.0/24"
 
 
-def test_version_is_2_3_0():
+def test_version_is_2_4_0():
     import nexus
 
-    assert nexus.__version__ == "2.3.0"
+    assert nexus.__version__ == "2.4.0"
 
 
 def test_ipv6_documentation_range_rejected():

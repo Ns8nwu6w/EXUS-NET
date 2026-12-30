@@ -1,26 +1,29 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.3.0.
+بفحصها. الإصدار 2.4.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.3.0.
+private networks. Version 2.4.0.
 
 ## Live web version / نسخة الويب
 
 https://ns8nwu6w.github.io/EXUS-NET/
 
-نسخة الويب (عربية/إنجليزية) تحسب وتخطط فورًا: حاسبة IPv4، تقسيم CIDR مع
-نسخ القائمة، مخطط VLSM مع تصدير CSV/JSON، دمج الشبكات (Supernet)، حاسبة
-IPv6 الخاصة (ULA/link-local)، ومرجع مخاطر المنافذ الشائعة، وأداة معلومات
-الصورة (EXIF/GPS): اختر صورة أو اسحبها لاكتشاف الكاميرا والعدسة وتاريخ
+نسخة الويب (عربية فصحى/إنجليزية) منظمة بشريط تنقل ثابت وبطاقات أقسام
+وبحث عن أداة وأزرار كبيرة مناسبة للجوال، وتحسب وتخطط فورًا: حاسبة IPv4،
+تقسيم CIDR مع نسخ القائمة، تخطيط عناوين الشبكات الفرعية (VLSM) مع تصدير
+CSV/JSON، دمج الشبكات في شبكة جامعة، حاسبة عناوين IPv6 الخاصة، ومرجع
+مخاطر المنافذ الشائعة، وأداة معلومات الصورة وموقعها: اختر صورة أو اسحبها
+لمعرفة الكاميرا والعدسة وتاريخ
 التصوير والأبعاد وإعدادات التصوير والبيانات الوصفية مع تصدير JSON —
 المعالجة في متصفحك فقط ولا تُرفع الصورة إلى أي خادم. موقع GPS إن وجد
 يبقى مخفيًا (ولا يدخل في التصدير) ولا يظهر إلا بعد الموافقة على الشروط
 والضغط على «إظهار موقع الصورة»، وعندها تظهر الإحداثيات وروابط خرائط
 Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكان عبر Nominatim. وتضم
-نسخة الويب أيضًا أدوات الخصوصية والأمان العشر الإضافية (انظر المميزات
-والشروط أدناه)، مخفية خلف موافقة صريحة ومعالجة محلية. اكتشاف الأجهزة
+نسخة الويب أيضًا أدوات الخصوصية والأمان العشر وأدوات الصورة والموقع
+المتقدمة الثماني (انظر المميزات والشروط أدناه)، مخفية خلف موافقة صريحة
+ومعالجة محلية. جميع النصوص العربية في الواجهة بالعربية الفصحى. اكتشاف الأجهزة
 فعليًا يحتاج نسخة Python المحلية، لأن المتصفح لا يستطيع الوصول إلى شبكتك
 الخاصة.
 
@@ -77,6 +80,38 @@ Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكا�
   does the full TLS + security-header check; (10) pasted
   email-header analysis (From/Reply-To/Return-Path, SPF/DKIM/DMARC,
   mismatch warnings) for messages delivered to you
+- Advanced image/location tools (web + CLI, 2.4.0), hidden behind
+  explicit consent to bilingual legal terms, local processing, every
+  external send/download disclosed beforehand and only on your action:
+  (1) multi-photo Leaflet map (library bundled locally in
+  `vendor/leaflet/`, BSD-2-Clause; OpenStreetMap tiles load only via a
+  separate disclosed button) with time-ordered timeline, path legs,
+  distances and speeds — CLI `--photo-map`; (2) sun/shadow check with
+  bundled SunCalc (`vendor/suncalc/`) on web and a stdlib NOAA solar
+  calculation in CLI `--sun-check` (altitude, azimuth, shadow
+  direction/length, sunrise/sunset; camera-clock limits stated);
+  (3) Arabic/English OCR — web lazy-loads Tesseract.js 5.1.1 engine +
+  language data (several MB) from jsDelivr only after explicit consent
+  (image itself never sent; heavy/slow/error-prone warning), CLI
+  `--ocr` uses a locally installed Tesseract or prints install steps;
+  (4) C2PA content-credentials presence/structure detection
+  (JPEG APP11/JUMBF, PNG caBX, ISOBMFF) — honestly no cryptographic
+  signature/certificate verification; (5) deep metadata: XMP, IPTC-IIM,
+  ICC profile name, maker-note presence (GPS redacted unless revealed),
+  plus full ExifTool tags in CLI when ExifTool is installed locally
+  (`--deep-metadata`, install steps otherwise); (6) GeoCLIP location
+  guess in CLI only (`--geoclip`) if you install it yourself
+  (`pip install geoclip`, PyTorch + multi-GB weights, never downloaded
+  for you) under strict guess-not-evidence terms; (7) AI-generated
+  image indicators from metadata (generator markers, PNG parameters,
+  C2PA, missing camera tags, dimensions) — probability, never proof;
+  (8) reverse-search links (Google Lens/Yandex/TinEye) behind an
+  upload warning — nothing is uploaded automatically, you upload on
+  the service's site yourself
+- Easier structure (2.4.0): sticky section navigation, tool search
+  filter, clear Arabic (Fusha) headings with technical names explained,
+  large touch-friendly buttons and a single-column mobile layout;
+  consent gates and hidden-location behaviour unchanged
 - Arabic/English web calculator and planners
 - SHA-256 project signature verification
 - Python CLI plus native C and C++ utilities
@@ -84,9 +119,12 @@ Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكا�
 Feature ideas were inspired by well-known network tools — Nmap (service/banner
 detection), Angry IP Scanner (export, vendor lookup), Fing (device naming),
 Advanced IP Scanner (Wake-on-LAN), and GitHub VLSM/IPv6 subnet planners.
-All code in this project is original, except the vendored exifr library
-(`vendor/exifr/`, MIT — see `vendor/exifr/LICENSE`) used by the web
-image-info tool.
+All code in this project is original, except the vendored libraries:
+exifr (`vendor/exifr/`, MIT), Leaflet 1.9.4 (`vendor/leaflet/`,
+BSD-2-Clause) and SunCalc (`vendor/suncalc/`, BSD-2-Clause), each with
+its license file. Tesseract.js is not vendored (heavy WASM + language
+data); the web OCR tool lazy-loads it from jsDelivr only after explicit
+consent, as disclosed in the UI.
 
 ## Requirements
 
@@ -155,6 +193,20 @@ nexus --ip-info                               # your own public IP
 nexus --pwned-check                           # hidden prompt, k-anonymity
 nexus --site-check example.com                # TLS cert + headers
 nexus --email-headers headers.txt             # or '-' for stdin
+```
+
+Advanced image/location tools (terms below; files stay local):
+
+```bash
+nexus --photo-map a.jpg b.jpg c.jpg        # timeline/path, GPS hidden
+nexus --photo-map a.jpg b.jpg --show-location
+nexus --sun-check photo.jpg --show-location --tz-offset 3
+nexus --ocr photo.jpg                      # local Tesseract, ara+eng
+nexus --c2pa photo.jpg                     # presence only, no crypto verify
+nexus --deep-metadata photo.jpg            # XMP/IPTC/maker note + ExifTool if installed
+nexus --geoclip photo.jpg                  # only if you installed geoclip; a guess, not evidence
+nexus --ai-hints photo.jpg                 # probability indicators, never proof
+nexus --reverse-search                     # Lens/Yandex/TinEye links + upload warning
 ```
 
 Project signature:
@@ -233,6 +285,38 @@ nexus --signature
   agreeing to these terms; in the CLI the terms are in each flag's
   help and the legal warning is inside every result.
 
+## شروط أدوات الصورة والموقع المتقدمة / Advanced image/location terms
+
+- الاستخدام فقط على صور وملفات تملكها، أو لديك إذن صريح بفحصها.
+  المسؤولية القانونية كاملة على المستخدم وحده، وصاحب الأداة غير مسؤول
+  عن أي إساءة استخدام. ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص.
+- الملفات تُعالج محليًا ولا تُرفع إلى أي جهة. الاستثناءات المعلنة وبفعل
+  صريح منك فقط: بلاطات خريطة OpenStreetMap ترسل منطقة الخريطة وعنوانك
+  إلى خوادمها؛ استخراج النص في الويب ينزّل محرك Tesseract.js وبيانات
+  اللغة من jsDelivr دون إرسال الصورة؛ البحث العكسي رفع تقوم به بنفسك
+  في موقع Google أو Yandex أو TinEye وقد تحتفظ تلك الجهة بالصورة وفق
+  سياستها؛ وGeoCLIP وExifTool وTesseract في سطر الأوامر برامج تثبّتها
+  بنفسك ولا تنزّلها الأداة عنك.
+- الحدود بصدق: كشف C2PA وجود وبنية فقط دون تحقق تشفيري، ومؤشرات الصور
+  المولّدة احتمال لا إثبات، وتخمين GeoCLIP ليس دليلًا وكثيرًا ما يخطئ
+  بمئات الكيلومترات، وفحص الشمس والظل حساب فلكي يفترض صحة ساعة
+  الكاميرا وموقعها، واستخراج النص يخطئ خاصة في العربية والخط اليدوي.
+
+- Use only on photos/files you own or may inspect; full legal
+  responsibility is yours; tracking people or violating privacy is
+  prohibited. Files are processed locally and never uploaded.
+  Disclosed exceptions, only by your explicit action: OpenStreetMap
+  tiles send the map area and your address to its servers; web OCR
+  downloads the Tesseract.js engine + language data from jsDelivr
+  without sending the image; reverse search is your own upload on
+  Google/Yandex/TinEye under their policies; GeoCLIP/ExifTool/
+  Tesseract in the CLI are programs you install yourself.
+- Honest limits: C2PA detection is presence/structure only (no
+  cryptographic verification), AI indicators are probability not
+  proof, a GeoCLIP guess is not evidence and is often wrong by
+  hundreds of kilometres, the sun/shadow check assumes the camera
+  clock/GPS are correct, and OCR makes mistakes.
+
 ## Safety
 
 Use this toolkit only on networks you own or have explicit permission to
@@ -251,6 +335,20 @@ pytest
 
 ## Changelog
 
+- 2.4.0 — Eight advanced image/location tools (web + CLI) behind
+  explicit consent, local-first with disclosed external actions only:
+  multi-photo Leaflet map (bundled locally; OSM tiles on disclosed
+  consent) with timeline/path, sun/shadow check (bundled SunCalc +
+  CLI NOAA calculation), Arabic/English OCR (web: lazy-loaded
+  Tesseract.js from jsDelivr after explicit consent, image never sent;
+  CLI: local Tesseract), C2PA presence detection (no cryptographic
+  verification, stated honestly), deep XMP/IPTC/ICC/maker-note metadata
+  (+ ExifTool in CLI when installed), GeoCLIP CLI guess placement with
+  strict guess-not-evidence terms (not bundled/downloaded), AI-image
+  metadata indicators (probability, never proof), and reverse-search
+  links behind an upload warning (no automatic upload). Easier
+  structure: sticky navigation, tool search, large mobile-friendly
+  buttons, and all Arabic UI text in Fusha with simple headings.
 - 2.3.0 — Ten extra defensive privacy/security tools (web + CLI),
   hidden behind explicit consent to bilingual legal terms, local
   processing only: image metadata stripper with verification,

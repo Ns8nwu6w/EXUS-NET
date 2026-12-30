@@ -32,6 +32,16 @@ from nexus.extra_tools import (
     site_check,
     strip_image_metadata,
 )
+from nexus.image_advanced import (
+    ai_image_hints,
+    c2pa_detect,
+    deep_metadata,
+    geoclip_guess,
+    ocr_image,
+    photo_timeline,
+    reverse_search_links,
+    sun_check,
+)
 from nexus.image_info import image_info
 from nexus.signature import get_signature
 
@@ -165,6 +175,51 @@ def main(argv=None) -> int:
                              "('-' for stdin): From/Reply-To/Return-Path "
                              "and SPF/DKIM/DMARC, with mismatch warnings. "
                              "Only messages delivered to you." + extra_legal)
+    parser.add_argument("--photo-map", nargs="+", metavar="PATH",
+                        help="Timeline/path for several photos from EXIF "
+                             "GPS+time (coordinates hidden unless "
+                             "--show-location; interactive map is on the "
+                             "web). Local only." + extra_legal)
+    parser.add_argument("--sun-check", metavar="PATH",
+                        help="Sun position/shadow direction at the "
+                             "photo's EXIF time+GPS (hidden unless "
+                             "--show-location). Astronomy check only."
+                             + extra_legal)
+    parser.add_argument("--tz-offset", type=float, metavar="HOURS",
+                        help="With --sun-check: camera timezone offset "
+                             "from UTC, e.g. 3 for Arabia Standard Time")
+    parser.add_argument("--ocr", metavar="PATH",
+                        help="Extract Arabic/English text with a locally "
+                             "installed Tesseract OCR (never uploaded; "
+                             "install instructions if missing)."
+                             + extra_legal)
+    parser.add_argument("--ocr-lang", default="ara+eng", metavar="LANGS",
+                        help="With --ocr: Tesseract languages, e.g. ara+eng")
+    parser.add_argument("--c2pa", metavar="PATH",
+                        help="Detect a C2PA content-credentials manifest "
+                             "in the file (presence only, no cryptographic "
+                             "verification). Local only." + extra_legal)
+    parser.add_argument("--deep-metadata", metavar="PATH",
+                        help="Deep metadata: XMP, IPTC, maker-note "
+                             "presence, ICC profile, plus ExifTool tags "
+                             "if ExifTool is installed locally (GPS hidden "
+                             "unless --show-location)." + extra_legal)
+    parser.add_argument("--geoclip", metavar="PATH",
+                        help="GeoCLIP location GUESS from image content "
+                             "if you installed it yourself (pip install "
+                             "geoclip; several GB). A guess, never "
+                             "evidence; never track or accuse anyone."
+                             + extra_legal)
+    parser.add_argument("--ai-hints", metavar="PATH",
+                        help="AI-generated image indicators from metadata "
+                             "(generator markers, PNG parameters, C2PA, "
+                             "missing camera tags). Probability hints, "
+                             "never proof." + extra_legal)
+    parser.add_argument("--reverse-search", action="store_true",
+                        help="Show Google Lens/Yandex/TinEye links with "
+                             "an upload warning. Nothing is uploaded "
+                             "automatically; you upload there yourself."
+                             + extra_legal)
     parser.add_argument("--version", action="version",
                         version=f"NEXUS-NET {__version__}")
     parser.add_argument("--signature", action="store_true", help="Display the project signature digest")
@@ -173,6 +228,35 @@ def main(argv=None) -> int:
     if args.image_info:
         try:
             _print(image_info(args.image_info, show_location=args.show_location))
+        except ValueError as error:
+            parser.error(str(error))
+        return 0
+    advanced_action = (
+        args.photo_map or args.sun_check or args.ocr or args.c2pa
+        or args.deep_metadata or args.geoclip or args.ai_hints
+        or args.reverse_search)
+    if advanced_action:
+        try:
+            if args.photo_map:
+                _print(photo_timeline(args.photo_map,
+                                      show_location=args.show_location))
+            elif args.sun_check:
+                _print(sun_check(args.sun_check,
+                                 show_location=args.show_location,
+                                 tz_offset_hours=args.tz_offset))
+            elif args.ocr:
+                _print(ocr_image(args.ocr, languages=args.ocr_lang))
+            elif args.c2pa:
+                _print(c2pa_detect(args.c2pa))
+            elif args.deep_metadata:
+                _print(deep_metadata(args.deep_metadata,
+                                     show_location=args.show_location))
+            elif args.geoclip:
+                _print(geoclip_guess(args.geoclip))
+            elif args.ai_hints:
+                _print(ai_image_hints(args.ai_hints))
+            elif args.reverse_search:
+                _print(reverse_search_links())
         except ValueError as error:
             parser.error(str(error))
         return 0
