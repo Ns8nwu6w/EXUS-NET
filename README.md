@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 3.2.0.
+بفحصها. الإصدار 3.3.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 3.2.0.
+private networks. Version 3.3.0.
 
 ## Live web version / نسخة الويب
 
@@ -553,6 +553,25 @@ the declaration flag:
 
 ## Changelog
 
+- 3.3.0 — Trust layer so the site reads like a trusted app/site:
+  honest About page, Contact via the public GitHub repository only
+  (no personal email published), in-app Changelog with release dates,
+  FAQ, and a short user Guide; a footer on every page with the version
+  badge, last-updated date, general Terms, Privacy, FAQ, Guide,
+  Changelog, Status, GitHub source and Licenses links; an in-app
+  update notice ("Update now") driven by `version.json` and the
+  service-worker update lifecycle; a last-checked time with a recheck
+  button on the Status page; friendly Modern Standard Arabic error
+  messages with a retry button (also injected into failure results);
+  confirmation dialogs before clearing local data/history and before
+  revealing a photo/file location; wider accessibility (skip link,
+  landmarks, live announcer, 48px targets, stronger focus ring,
+  contrast); and a unified black-and-white share image
+  (`og-image.svg`) with Open Graph/Twitter cards, canonical URL,
+  search description, JSON-LD, `robots.txt` and `sitemap.xml`
+  (hash routes live inside the single GitHub Pages page, so the
+  sitemap lists the canonical URL honestly). No tool, gate, consent,
+  hidden-location, local-processing behavior, page, or link changed.
 - 3.2.0 — Simplification layer so the 47 tools stop being confusing:
   sidebar categories are collapsible (names only until tapped, the
   current tool's category opens itself) and single-tool categories are

@@ -4,8 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050505">
-<meta name="description" content="NEXUS-NET: حاسبة وأداة تشخيص للشبكات الخاصة المصرح بفحصها.">
-<title>NEXUS-NET</title>
+<meta name="description" content="NEXUS-NET: 47 أداة عربية للشبكات الخاصة والصورة وموقعها والخصوصية والحسابات والتشفير واختبار أنظمتك، محلية في متصفحك قدر الإمكان وبشروط واضحة.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ns8nwu6w.github.io/EXUS-NET/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXUS-NET">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="NEXUS-NET — أدوات الشبكة والصورة والخصوصية والتشفير">
+<meta property="og:description" content="47 أداة محلية في متصفحك قدر الإمكان: شبكات، معلومات صورة وموقع مخفي حتى توافق، خصوصية وحسابات، تشفير ما بعد الكم، واختبار أنظمتك بشروط قوية.">
+<meta property="og:url" content="https://ns8nwu6w.github.io/EXUS-NET/">
+<meta property="og:image" content="https://ns8nwu6w.github.io/EXUS-NET/og-image.svg">
+<meta property="og:image:alt" content="شعار NEXUS-NET الأبيض على خلفية سوداء">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NEXUS-NET — أدوات الشبكة والصورة والخصوصية والتشفير">
+<meta name="twitter:description" content="47 أداة محلية في متصفحك قدر الإمكان، بشروط واضحة وحدود صادقة.">
+<meta name="twitter:image" content="https://ns8nwu6w.github.io/EXUS-NET/og-image.svg">
+<title>NEXUS-NET — أدوات الشبكة والصورة والخصوصية والتشفير</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NEXUS-NET","url":"https://ns8nwu6w.github.io/EXUS-NET/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":["ar","en"],"description":"47 أداة للشبكات الخاصة والصورة والخصوصية والتشفير، محلية في المتصفح قدر الإمكان.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -780,14 +795,14 @@ input[type=checkbox]{accent-color:#fff}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 3.2.0 · Signature: SHA-256</p>
+<p>Version 3.3.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.2.0 -->
-<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.2.0 -->
-<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.2.0 -->
+<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.3.0 -->
+<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.3.0 -->
+<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.3.0 -->
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -3423,11 +3438,11 @@ function ntLoadQrLibs(){
  if(!ntQrLibsPromise){
   ntQrLibsPromise=(async()=>{
    if(typeof qrcode==="undefined"){
-    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.2.0");
-    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.2.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.3.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.3.0");
    }
    if(typeof jsQR==="undefined")
-    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.2.0");
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.3.0");
   })();
  }
  return ntQrLibsPromise;
@@ -3726,7 +3741,7 @@ async function runNtMediaFfmpeg(){
 /* 11) Post-quantum encryption (typage, bundled locally, lazy-loaded) */
 let ntPqPromise=null;
 function ntLoadPq(){
- if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.2.0").then(()=>window.age);
+ if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.3.0").then(()=>window.age);
  return ntPqPromise;
 }
 async function runNtPqGen(){
@@ -4790,13 +4805,13 @@ function loadLib(src,isCss){if(loadedLibs[src])return loadedLibs[src];
   document.head.appendChild(el)});
  return loadedLibs[src]}
 const LIB_FOR={
- "image-info":["vendor/exifr/full.umd.js?v=3.2.0"],
- "strip-exif":["vendor/exifr/full.umd.js?v=3.2.0"],
- "edit-hints":["vendor/exifr/full.umd.js?v=3.2.0"],
- "photo-map":["vendor/leaflet/leaflet.css?v=3.2.0|css","vendor/leaflet/leaflet.js?v=3.2.0","vendor/exifr/full.umd.js?v=3.2.0"],
- "sun-shadow":["vendor/suncalc/suncalc.js?v=3.2.0","vendor/exifr/full.umd.js?v=3.2.0"],
- "deep-metadata":["vendor/exifr/full.umd.js?v=3.2.0"],
- "ai-image-hints":["vendor/exifr/full.umd.js?v=3.2.0"]
+ "image-info":["vendor/exifr/full.umd.js?v=3.3.0"],
+ "strip-exif":["vendor/exifr/full.umd.js?v=3.3.0"],
+ "edit-hints":["vendor/exifr/full.umd.js?v=3.3.0"],
+ "photo-map":["vendor/leaflet/leaflet.css?v=3.3.0|css","vendor/leaflet/leaflet.js?v=3.3.0","vendor/exifr/full.umd.js?v=3.3.0"],
+ "sun-shadow":["vendor/suncalc/suncalc.js?v=3.3.0","vendor/exifr/full.umd.js?v=3.3.0"],
+ "deep-metadata":["vendor/exifr/full.umd.js?v=3.3.0"],
+ "ai-image-hints":["vendor/exifr/full.umd.js?v=3.3.0"]
 };
 function lazyFor(slug){(LIB_FOR[slug]||[]).forEach(s=>{const css=s.endsWith("|css");
  loadLib(css?s.slice(0,-4):s,css).catch(()=>{})})}
@@ -4930,7 +4945,7 @@ addEventListener("hashchange",()=>setTimeout(exRoute,0));
 exRoute();
 /* PWA service worker (idea 13) */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.2.0").catch(()=>{})});
+ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.3.0").catch(()=>{})});
 }
 })();
 </script>
@@ -5230,6 +5245,411 @@ applyLabels();
 expandCurrent();
 $("#lang").addEventListener("click",()=>setTimeout(applyLabels,80));
 addEventListener("hashchange",()=>setTimeout(()=>{applyVisibility();expandCurrent();},0));
+})();
+</script>
+<!-- ===== 3.3.0 trust layer: about/contact/changelog/faq/guide pages,
+     footer with version + terms/privacy + GitHub source/licenses, update
+     notice, status last-checked, friendly errors with retry, confirmation
+     before sensitive actions, accessibility. Additive only: no tool,
+     gate, consent, hidden-location or local-processing logic changes.
+     Contact is via the public GitHub repository only; no personal email
+     or private data is published. ===== -->
+<style>
+.trust-footer{margin-top:44px;border-top:1px solid #262626;padding:22px 4px 8px;color:#bdbdbd}
+.trust-footer .tf-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px}
+.trust-footer .tf-brand img{width:34px;height:34px;border-radius:9px}
+.trust-badge{display:inline-block;border:1px solid #4a4a4a;border-radius:999px;padding:2px 12px;color:#fff;font-size:13px;font-weight:700}
+.tf-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tf-links a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1px solid #3a3a3a;border-radius:12px;background:#101010;color:#fff;text-decoration:none;font-weight:700}
+.tf-links a:hover,.tf-links a:focus-visible{background:#1c1c1c;border-color:#fff}
+.trust-page h3{margin:22px 0 6px;font-size:18px}
+.trust-page details{border:1px solid #262626;border-radius:14px;background:#0d0d0d;margin-top:10px}
+.trust-page summary{cursor:pointer;padding:16px;font-weight:700;color:#fff;min-height:52px;line-height:1.7}
+.trust-page details p{padding:0 16px 16px;margin:0}
+.trust-page ol,.trust-page ul{line-height:2;padding-inline-start:24px;color:#d8d8d8}
+.trust-page .cl-item{border-inline-start:3px solid #fff;padding:2px 14px;margin:14px 0}
+.trust-page .cl-item b{color:#fff}
+#exUpdate{position:fixed;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2200;background:#fff;color:#000;border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.7);display:none;align-items:center;gap:12px;flex-wrap:wrap}
+#exUpdate.show{display:flex}
+#exUpdate p{color:#000;margin:0;flex:1 1 220px;font-weight:700;line-height:1.7}
+#exUpdate button{background:#000;color:#fff;border:1px solid #000;min-height:52px;padding:12px 20px}
+#exUpdate button.secondary{background:#fff;color:#000;border:1px solid #000}
+@media(min-width:901px){#exUpdate{inset-inline:auto 20px;bottom:20px;max-width:520px}}
+#exConfirm{border:1px solid #4a4a4a;border-radius:18px;background:#0d0d0d;color:#fff;padding:24px;max-width:min(440px,92vw)}
+#exConfirm::backdrop{background:rgba(0,0,0,.75)}
+#exConfirm h3{margin:0 0 8px}
+#exConfirm .ex-actions button{min-height:52px}
+.skip-link{position:fixed;top:-80px;inset-inline-start:12px;z-index:3000;background:#fff;color:#000;padding:14px 20px;border-radius:12px;font-weight:800;transition:top .15s}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+button,a,input,select,textarea,summary{min-height:48px}
+.ex-star{width:48px;height:48px;min-height:48px}
+input::placeholder,textarea::placeholder{color:#a8a8a8}
+.ex-retry{margin-top:10px;min-height:48px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.status-checked{border:1px solid #3a3a3a;border-radius:14px;padding:14px 16px;background:#080808;margin-top:14px}
+@media(prefers-reduced-motion:reduce){#exUpdate,.skip-link{transition:none}}
+</style>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const VERSION="3.3.0",UPDATED="2026-12-30";
+const REPO="https://github.com/Ns8nwu6w/EXUS-NET";
+const ar=()=>!english;
+const T={
+ ar:{about:"من نحن",contact:"تواصل معنا",changelog:"سجل التغييرات",faq:"الأسئلة الشائعة",guide:"دليل الاستخدام",
+  terms:"الشروط العامة",privacy:"الخصوصية",status:"حالة الأدوات",settings:"الإعدادات",source:"المصدر على GitHub",
+  licenses:"التراخيص",version:"الإصدار",lastUpdate:"آخر تحديث",home:"الرئيسة",
+  tagline:"أدوات الشبكة والصورة والخصوصية والتشفير، محلية في متصفحك قدر الإمكان، بشروط واضحة وحدود صادقة.",
+  update:"يتوفر إصدار أحدث من الموقع. حدّث الآن للحصول عليه.",updateNow:"حدّث الآن",later:"لاحقًا",
+  confirmTitle:"تأكيد قبل المتابعة",confirmYes:"نعم، تابع",confirmNo:"إلغاء",
+  clearHist:"سيُمسح سجلك المحلي كاملًا من هذا الجهاز، ولا يمكن التراجع. هل تتابع؟",
+  clearAll:"ستُمسح كل بيانات الموقع المحلية من هذا الجهاز: المفضلة والأخيرة والإعدادات والسجل، ولا يمكن التراجع. هل تتابع؟",
+  showLoc:"سيظهر موقع الصورة أو الملف على شاشتك الآن. تأكد أن لا أحد ينظر إلى شاشتك. هل تتابع؟",
+  retry:"إعادة المحاولة",errorTitle:"حدث خطأ غير متوقع",
+  errorBody:"تعذر إكمال العملية. لم يُرسل شيء من جهازك بسبب هذا الخطأ. أعد المحاولة، وإن تكرر فحدّث الصفحة.",
+  lastChecked:"آخر فحص لحالة الأدوات",recheck:"فحص الآن",checking:"جارٍ الفحص…",
+  checkedOk:"الموقع يستجيب، وقائمة الحالة أدناه محدّثة مع هذا الإصدار.",
+  checkedFail:"تعذر الوصول إلى خادم الموقع الآن؛ قد تكون دون إنترنت. الأدوات المحلية تعمل كما هي.",
+  skip:"تخطَّ إلى المحتوى",footerNav:"روابط الموقع",trustGroup:"الموقع والثقة"},
+ en:{about:"About us",contact:"Contact us",changelog:"Changelog",faq:"FAQ",guide:"User guide",
+  terms:"General terms",privacy:"Privacy",status:"Tool status",settings:"Settings",source:"Source on GitHub",
+  licenses:"Licenses",version:"Version",lastUpdate:"Last updated",home:"Home",
+  tagline:"Network, photo, privacy and encryption tools, local in your browser wherever possible, with clear terms and honest limits.",
+  update:"A newer version of the site is available. Update now to get it.",updateNow:"Update now",later:"Later",
+  confirmTitle:"Confirm before continuing",confirmYes:"Yes, continue",confirmNo:"Cancel",
+  clearHist:"Your local history will be erased from this device and cannot be undone. Continue?",
+  clearAll:"All local site data on this device will be erased: favorites, recent, settings and history. This cannot be undone. Continue?",
+  showLoc:"The photo or file location will now appear on your screen. Make sure nobody is looking at it. Continue?",
+  retry:"Retry",errorTitle:"Something went wrong",
+  errorBody:"The action could not be completed. Nothing was sent from your device because of this error. Try again, and reload the page if it repeats.",
+  lastChecked:"Tool status last checked",recheck:"Check now",checking:"Checking…",
+  checkedOk:"The site is responding, and the status list below is current with this release.",
+  checkedFail:"The site server could not be reached; you may be offline. Local tools still work as they are.",
+  skip:"Skip to content",footerNav:"Site links",trustGroup:"Site & trust"}
+};
+const L=()=>ar()?T.ar:T.en;
+
+/* accessibility: skip link, landmarks, live announcer */
+const skip=document.createElement("a");skip.className="skip-link";skip.href="#mainContent";
+skip.textContent=L().skip;document.body.insertBefore(skip,document.body.firstChild);
+const mainEl=document.querySelector("main");mainEl.id="mainContent";mainEl.setAttribute("tabindex","-1");
+skip.addEventListener("click",e=>{e.preventDefault();mainEl.focus();mainEl.scrollIntoView()});
+const announcer=document.createElement("div");announcer.className="sr-only";
+announcer.setAttribute("aria-live","polite");document.body.appendChild(announcer);
+const sidebar=$(".sidebar");if(sidebar)sidebar.setAttribute("role","navigation");
+const bottom=$(".bottom-nav");if(bottom)bottom.setAttribute("aria-label",L().footerNav);
+function labelIconButtons(){
+ [["exSearchBtn","بحث سريع"],["exSettingsBtn","الإعدادات"],["exInstallBtn","تثبيت كتطبيق"]].forEach(([id,txt])=>{
+  const b=document.getElementById(id);if(b&&!b.getAttribute("aria-label"))b.setAttribute("aria-label",ar()?txt:b.textContent.trim())});
+}
+labelIconButtons();
+
+/* trust pages */
+const pages={};
+function makePage(key){
+ const d=document.createElement("div");d.className="page trust-page";d.dataset.page=key;d.hidden=true;
+ mainEl.appendChild(d);pages[key]=d;return d;
+}
+["contact","changelog","faq","guide"].forEach(makePage);
+function shell(title,body){
+ return '<div class="page-bar"><nav class="crumb" aria-label="breadcrumb"><a href="#/">'+L().home+
+  '</a><span aria-hidden="true">/</span><span aria-current="page">'+title+'</span></nav></div>'+
+  '<div class="tool-page-card"><h2>'+title+"</h2>"+body+"</div>";
+}
+const CHANGELOG=[
+ ["3.3.0","2026-12-30","طبقة الثقة: من نحن وتواصل عبر GitHub وسجل تغييرات وأسئلة شائعة ودليل استخدام وتذييل بالإصدار والشروط والخصوصية والمصدر والتراخيص، وتنبيه تحديث، ووقت آخر فحص في صفحة الحالة، ورسائل خطأ واضحة مع إعادة محاولة، وتأكيد قبل الأفعال الحساسة، وإمكانية وصول أوسع، وصورة مشاركة ووصف بحث.",
+  "Trust layer: about, contact via GitHub, changelog, FAQ, user guide, footer with version/terms/privacy/source/licenses, update notice, status last-checked time, friendly errors with retry, confirmation before sensitive actions, wider accessibility, share image and search description."],
+ ["3.2.0","2026-12-30","التبسيط: أقسام منطوية مدمجة وأسماء قصيرة وأيقونة لكل أداة وأزرار «ماذا تريد أن تفعل؟» ووضع بسيط بأهم 12 أداة ومتقدم بالكل.",
+  "Simplification: collapsible merged categories, short names, one icon per tool, “What do you want to do?” shortcuts, Simple (12 tools) / Advanced mode."],
+ ["3.1.0","2026-12-30","عشر أدوات اختبار أنظمتك شبه الهجومية الدفاعية بشروط قوية وإقرار ملكية، و47 أداة إجمالًا.",
+  "Ten defensive self-testing tools under strong terms and an ownership declaration; 47 tools in total."],
+ ["3.0.0","2026-12-30","الهيكل: مفضلة وأخيرة وبحث ذكي وإعدادات وشروط وخصوصية وحالة وتثبيت كتطبيق يعمل دون إنترنت للأدوات المحلية.",
+  "Structure: favorites, recent, smart search, settings, terms, privacy, status, and installable offline-capable PWA for local tools."],
+ ["2.9.0","2026-12-30","المظهر الأسود الهادئ: خلفية وبطاقات سوداء وشعارات وأيقونات وأسماء بيضاء.",
+  "Calm black theme: black background and cards, white logos, icons and names."],
+ ["2.8.0","2026-12-30","تشفير ما بعد الكم بمفتاح هجين ML-KEM-768 + X25519 متوافق مع age، محليًا في المتصفح.",
+  "Post-quantum encryption with a hybrid ML-KEM-768 + X25519 key, age-compatible, locally in the browser."],
+ ["2.7.0","2026-12-30","عشر أدوات جديدة: أسرار وفك ترميز وبريد ونطاقات وبصمة متصفح وتشفير ملفات وكلمات مرور وQR وأرشيف ووسائط.",
+  "Ten new tools: secrets, decoder, email registration, subdomains, browser fingerprint, file encryption, passwords, QR, archive, media."],
+ ["2.6.0","2026-12-30","إعادة هيكلة كتطبيق: قائمة جانبية وسفلية وصفحة خاصة لكل أداة برابط مباشر.",
+  "App restructure: sidebar and bottom navigation, one shareable page per tool."],
+ ["2.5.0","2026-12-30","بحث اسم المستخدم في 99 موقعًا بشروط وموافقة صريحة.",
+  "Username search across 99 sites under explicit terms and consent."],
+ ["2.4.0","2026-12-30","ثماني أدوات صورة وموقع متقدمة: خريطة وشمس ونص وأصالة وبيانات عميقة وغيرها.",
+  "Eight advanced photo/location tools: map, sun, OCR, authenticity, deep metadata and more."],
+ ["2.3.0","2026-12-30","عشر أدوات خصوصية وأمان خلف موافقة صريحة ومعالجة محلية.",
+  "Ten privacy/security tools behind explicit consent, processed locally."],
+ ["2.2.0","2026-12-30","موقع الصورة مخفي افتراضيًا ولا يظهر إلا بعد الشروط والموافقة والضغط.",
+  "Photo location hidden by default, revealed only after terms, consent and an explicit tap."],
+ ["2.1.0","2026-12-30","أداة معلومات الصورة وبياناتها الوصفية محليًا.",
+  "Local photo information and metadata tool."]
+];
+function renderPages(){
+ const a=ar();
+ pages.contact.innerHTML=shell(L().contact,a?
+  "<p>للأسئلة واقتراحات الأدوات والإبلاغ عن خطأ، تواصل عبر مستودع المشروع العام على GitHub. لا ننشر بريدًا شخصيًا هنا حفاظًا على الخصوصية، ولا تضع في بلاغك أي بيانات خاصة أو مفاتيح أو كلمات مرور أو مواقع صور.</p>"+
+  '<div class="tf-links"><a href="'+REPO+'/issues" target="_blank" rel="noopener noreferrer">فتح بلاغ أو اقتراح على GitHub</a>'+
+  '<a href="'+REPO+'" target="_blank" rel="noopener noreferrer">مستودع المشروع</a></div>'+
+  "<p>إن وجدت ثغرة أمنية، صفها باختصار دون نشر أسرار أو بيانات تخص أي شخص، وسنراجعها ونصلحها.</p>":
+  "<p>For questions, tool suggestions and bug reports, reach us through the public GitHub repository. No personal email is published here, for privacy. Never put private data, keys, passwords or photo locations in a report.</p>"+
+  '<div class="tf-links"><a href="'+REPO+'/issues" target="_blank" rel="noopener noreferrer">Open an issue or suggestion on GitHub</a>'+
+  '<a href="'+REPO+'" target="_blank" rel="noopener noreferrer">Project repository</a></div>'+
+  "<p>If you found a security issue, describe it briefly without publishing secrets or anyone's data, and it will be reviewed and fixed.</p>");
+ pages.changelog.innerHTML=shell(L().changelog,
+  "<p>"+(a?"كل إصدار وتاريخه وما تغيّر فيه، باختصار وصدق.":"Every release, its date, and what changed, briefly and honestly.")+"</p>"+
+  CHANGELOG.map(c=>'<div class="cl-item"><b>'+L().version+" "+c[0]+"</b> · <time datetime=\""+c[1]+'">'+c[1]+"</time><p>"+(a?c[2]:c[3])+"</p></div>").join(""));
+ const faq=a?[
+  ["هل تُرفع ملفاتي أو صوري إلى خادم؟","لا. المعالجة محلية في متصفحك قدر الإمكان: الصور والملفات والفيديو والمستندات وكلمات المرور والمفاتيح لا تُرفع. الاستثناءات المعلنة عند كل أداة وبضغطك فقط مذكورة في صفحة الخصوصية."],
+  ["ما الذي يُرسل إلى مواقع أخرى؟","فقط ما تكتبه وتضغط لإرساله، مثل اسم مستخدم أو بريد أو نطاق أو إحداثيات، إلى الخدمات المعلنة عند الأداة نفسها. فحص كلمة المرور المسربة يرسل أول 5 خانات من بصمتها فقط، لا الكلمة."],
+  ["لماذا بعض الأدوات مقفلة بالشروط؟","لأنها قد تكشف موقع صورة أو معلومات حسابات، فلا تعمل إلا بعد قراءة الشروط والمسؤولية القانونية والموافقة الصريحة. الأدوات الحساسة لاختبار الأنظمة تتطلب أيضًا إقرار أن الهدف ملكك أو لديك إذن مكتوب."],
+  ["كيف أثبّت الموقع كتطبيق؟","على آيفون: افتح الموقع في Safari، ثم زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». على أندرويد وكروم قد يظهر زر التثبيت في الموقع أو في قائمة المتصفح."],
+  ["هل يعمل دون إنترنت؟","الأدوات المحلية تعمل دون إنترنت بعد أول تحميل. الأدوات التي تحتاج خدمة خارجية، مثل بحث اسم المستخدم، تبقى تحتاج إنترنت، وصفحة الحالة تبيّن ذلك لكل أداة."],
+  ["ضاع مفتاح التشفير أو كلمة المرور، ماذا أفعل؟","لا يمكن استرداد الملف المشفر؛ لا توجد نسخة عندنا ولا باب خلفي. احفظ المفتاح الخاص وكلمة المرور في مكان آمن قبل التشفير."],
+  ["هل النتائج إثبات قاطع؟","لا. مؤشرات تعديل الصورة وتوليدها وتخمين الموقع ومواقع عناوين الإنترنت تقريبية وإرشادية، وكل أداة تذكر حدودها بصدق."],
+  ["أين المصدر والتراخيص؟","المصدر كامل في مستودع GitHub العام، وروابطه في أسفل كل صفحة، مع تراخيص المكتبات المضمّنة محليًا."]
+ ]:[
+  ["Are my files or photos uploaded to a server?","No. Processing is local in your browser wherever possible: photos, files, video, documents, passwords and keys are not uploaded. Disclosed exceptions, only on your tap, are listed on the Privacy page."],
+  ["What is sent to other sites?","Only what you type and tap to send, such as a username, email, domain or coordinates, to the services each tool names. The breached-password check sends only the first 5 characters of its hash, never the password."],
+  ["Why are some tools locked behind terms?","Because they can reveal a photo location or account information, so they run only after you read the terms and legal responsibility and explicitly agree. Self-testing tools also require declaring the target is yours or you have written permission."],
+  ["How do I install the site as an app?","On iPhone: open the site in Safari, tap Share, then “Add to Home Screen”. On Android and Chrome an install button may appear on the site or in the browser menu."],
+  ["Does it work offline?","Local tools work offline after first load. Tools that need an external service, such as username search, still need internet; the Status page says so per tool."],
+  ["I lost my encryption key or password. What now?","The encrypted file cannot be recovered; there is no copy with us and no back door. Keep the private key and password somewhere safe before encrypting."],
+  ["Are results conclusive proof?","No. Photo-editing and AI-generation indicators, location guesses and IP locations are approximate guidance, and every tool states its limits honestly."],
+  ["Where are the source and licenses?","The full source is in the public GitHub repository, linked in the footer of every page, with the licenses of the locally bundled libraries."]
+ ];
+ pages.faq.innerHTML=shell(L().faq,faq.map(f=>"<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>").join(""));
+ pages.guide.innerHTML=shell(L().guide,a?
+  "<h3>ابدأ من هدفك</h3><p>في الرئيسة اضغط زرًا من «ماذا تريد أن تفعل؟» مثل أفحص صورة أو أشفر ملفًا أو أفحص موقعي، أو ابحث بكلمة مثل صورة أو تشفير أو منافذ، أو اختر قسمًا من القائمة.</p>"+
+  "<h3>الوضع البسيط والمتقدم</h3><p>البسيط يعرض أهم 12 أداة حتى لا تتلخبط، والمتقدم يعرض الكل. البحث يبحث في كل الأدوات دائمًا، والمفضلة والأخيرة فوق في الرئيسة.</p>"+
+  "<h3>الأدوات المقفلة</h3><ol><li>اقرأ الشروط والمسؤولية القانونية.</li><li>وافق صراحة إن كان الاستخدام على ما تملكه أو لديك إذن بفحصه.</li><li>شغّل الأداة، وانتبه لما يُرسل وبضغطك فقط كما هو معلن عندها.</li></ol>"+
+  "<h3>صورة وموقعها</h3><p>اختر الصورة في «معلومات الصورة»، وستظهر الكاميرا والتاريخ والبيانات، ويبقى الموقع مخفيًا حتى توافق على شروطه وتضغط إظهاره وتؤكد. لتنظيف صورة قبل مشاركتها استخدم «تنظيف الصورة».</p>"+
+  "<h3>تشفير ملف</h3><p>استخدم «تشفير ما بعد الكم» أو «تشفير ملف»، واحفظ المفتاح الخاص أو كلمة المرور في مكان آمن؛ ضياعهما يعني ضياع الملف.</p>"+
+  "<h3>فحص موقعك</h3><p>من قسم «اختبار أنظمتك» وبعد إقرار الملكية، شغّل «تقرير اختبار موقعي» لتحصل على درجات خطورة وإصلاحات.</p>"+
+  "<h3>تثبيت كتطبيق</h3><p>على آيفون من Safari: مشاركة ثم «إضافة إلى الشاشة الرئيسية». الأدوات المحلية تعمل بعدها دون إنترنت بعد أول فتح.</p>":
+  "<h3>Start from your goal</h3><p>On the home page tap a “What do you want to do?” button such as Check a photo, Encrypt a file or Check my site, or search a word like photo, encryption or ports, or pick a category from the menu.</p>"+
+  "<h3>Simple and Advanced</h3><p>Simple shows the 12 most useful tools so nothing is confusing; Advanced shows all. Search always searches every tool, and favorites and recent tools stay on top.</p>"+
+  "<h3>Locked tools</h3><ol><li>Read the terms and legal responsibility.</li><li>Agree explicitly if the use is on what you own or have permission to check.</li><li>Run the tool, noting what is sent only on your tap, as disclosed on it.</li></ol>"+
+  "<h3>A photo and its location</h3><p>Pick the photo in “Photo info” to see camera, date and metadata; the location stays hidden until you agree to its terms, tap reveal, and confirm. To clean a photo before sharing, use “Clean photo”.</p>"+
+  "<h3>Encrypting a file</h3><p>Use “Post-quantum encryption” or “Encrypt a file”, and keep the private key or password somewhere safe; losing them loses the file.</p>"+
+  "<h3>Checking your site</h3><p>From “Test your own systems”, after the ownership declaration, run “My site test report” for severities and fixes.</p>"+
+  "<h3>Install as an app</h3><p>On iPhone from Safari: Share, then “Add to Home Screen”. Local tools then work offline after first open.</p>");
+ /* enrich the existing About page (honest, no personal data) */
+ const aboutCard=document.getElementById("sec-about");
+ if(aboutCard&&!aboutCard.querySelector(".trust-about")){
+  const d=document.createElement("div");d.className="trust-about";aboutCard.appendChild(d);
+ }
+ const slot=aboutCard&&aboutCard.querySelector(".trust-about");
+ if(slot)slot.innerHTML=a?
+  "<p><strong>ما هذا الموقع؟</strong> مجموعة أدوات عربية فصحى وإنجليزية للشبكات الخاصة والصورة وموقعها والخصوصية والحسابات والتشفير واختبار أنظمتك أنت، في 47 أداة لكل واحدة صفحتها ورابطها.</p>"+
+  "<p><strong>مبادئه:</strong> المعالجة محلية في متصفحك قدر الإمكان، ولا رفع لملفاتك، وما يُرسل يُعلن عند أداته ويحدث بضغطك وموافقتك فقط، والأدوات الحساسة خلف شروط ومسؤولية قانونية وإقرار ملكية عند الحاجة، والحدود تُقال بصدق دون مبالغة.</p>"+
+  "<p><strong>ما ليس عليه:</strong> لا متتبعات ولا إعلانات ولا تحليلات، ولا أدوات استغلال أو تخمين كلمات مرور على حسابات أو إغراق مواقع أو تجاوز حماية، ولا نشر لبيانات شخصية.</p>"+
+  '<div class="tf-links"><a href="#/contact">'+L().contact+'</a><a href="#/faq">'+L().faq+'</a><a href="#/guide">'+L().guide+'</a><a href="'+REPO+'" target="_blank" rel="noopener noreferrer">'+L().source+"</a></div>":
+  "<p><strong>What is this site?</strong> A Modern Standard Arabic and English toolkit for private networks, photos and their location, privacy, accounts, encryption, and testing your own systems: 47 tools, each on its own page with its own link.</p>"+
+  "<p><strong>Its principles:</strong> processing is local in your browser wherever possible, your files are not uploaded, anything sent is disclosed on its tool and happens only on your tap and consent, sensitive tools sit behind terms, legal responsibility and an ownership declaration where needed, and limits are stated honestly without exaggeration.</p>"+
+  "<p><strong>What it is not:</strong> no trackers, ads or analytics; no exploitation, credential guessing, site flooding or protection bypass; and no personal data published.</p>"+
+  '<div class="tf-links"><a href="#/contact">'+L().contact+'</a><a href="#/faq">'+L().faq+'</a><a href="#/guide">'+L().guide+'</a><a href="'+REPO+'" target="_blank" rel="noopener noreferrer">'+L().source+"</a></div>";
+}
+
+/* footer: version badge, last update, terms/privacy, GitHub source/licenses */
+const footer=document.createElement("footer");footer.className="trust-footer";
+const content=document.querySelector(".content")||document.body;
+content.appendChild(footer);
+function renderFooter(){
+ footer.setAttribute("aria-label",L().footerNav);
+ footer.innerHTML=
+  '<div class="tf-brand"><img src="icon.svg" alt="" width="34" height="34"><span>NEXUS-NET</span>'+
+  '<span class="trust-badge">'+L().version+" "+VERSION+"</span></div>"+
+  "<p>"+L().tagline+"</p>"+
+  "<p>"+L().lastUpdate+': <time datetime="'+UPDATED+'">'+UPDATED+"</time></p>"+
+  '<nav class="tf-links" aria-label="'+L().footerNav+'">'+
+  '<a href="#/about">'+L().about+'</a><a href="#/contact">'+L().contact+'</a>'+
+  '<a href="#/terms">'+L().terms+'</a><a href="#/privacy">'+L().privacy+'</a>'+
+  '<a href="#/faq">'+L().faq+'</a><a href="#/guide">'+L().guide+'</a>'+
+  '<a href="#/changelog">'+L().changelog+'</a><a href="#/status">'+L().status+'</a>'+
+  '<a href="'+REPO+'" target="_blank" rel="noopener noreferrer">'+L().source+'</a>'+
+  '<a href="'+REPO+'/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">'+L().licenses+"</a></nav>"+
+  "<p><small>"+(ar()?"المكتبات المضمّنة محليًا بتراخيصها داخل المستودع في مجلد vendor، ولا تُحمّل من شبكات خارجية إلا ما أُعلن عند أداته وبموافقتك."
+                     :"Bundled libraries keep their licenses inside the repository under vendor/, and nothing loads from external networks except what a tool discloses with your consent.")+"</small></p>";
+}
+
+/* sidebar trust group */
+if(sidebar&&!sidebar.querySelector("[data-trust-group]")){
+ const g=document.createElement("div");g.className="side-group";g.dataset.trustGroup="1";
+ g.innerHTML='<h2><span data-trust-title></span></h2>';
+ [["about","#/about"],["contact","#/contact"],["faq","#/faq"],["guide","#/guide"],
+  ["changelog","#/changelog"],["terms","#/terms"],["privacy","#/privacy"],["status","#/status"]
+ ].forEach(([key,href])=>{
+  const a=document.createElement("a");a.className="side-link";a.href=href;a.dataset.route=key;
+  a.innerHTML='<span aria-hidden="true">•</span><span data-trust-link="'+key+'"></span>';g.appendChild(a);
+ });
+ sidebar.appendChild(g);
+}
+function renderSidebarTrust(){
+ const t=sidebar&&sidebar.querySelector("[data-trust-title]");if(t)t.textContent=L().trustGroup;
+ $$("[data-trust-link]").forEach(el=>el.textContent=L()[el.dataset.trustLink]);
+}
+
+/* routing for trust pages */
+function trustRoute(){
+ const hash=location.hash.replace(/^#\/?/,"");
+ if(pages[hash]){
+  $$(".page").forEach(p=>p.hidden=p!==pages[hash]);
+  $$(".sidebar [data-route]").forEach(a=>{
+   if(a.dataset.route===hash)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.title=L()[hash]+" · NEXUS-NET";
+  announcer.textContent=L()[hash];
+  window.scrollTo(0,0);
+ }else if(hash){
+  announcer.textContent=document.title;
+ }
+ ensureStatusChecked();
+}
+addEventListener("hashchange",()=>setTimeout(trustRoute,0));
+
+/* status page: last-checked time + recheck */
+function ensureStatusChecked(){
+ const sp=document.querySelector('[data-page="status"]');if(!sp)return;
+ const card=sp.querySelector(".tool-page-card");if(!card)return;
+ let box=card.querySelector(".status-checked");
+ if(!box){
+  box=document.createElement("div");box.className="status-checked";
+  const h=card.querySelector("h2");if(h)h.after(box);else card.prepend(box);
+ }
+ if(box.dataset.lang===(ar()?"ar":"en")&&box.dataset.done)return;
+ box.dataset.lang=ar()?"ar":"en";box.dataset.done="1";
+ const saved=(()=>{try{return localStorage.getItem("exus-status-checked")}catch(e){return null}})();
+ box.innerHTML="<p><strong>"+L().lastChecked+":</strong> <span data-checked-time>"+
+  (saved?new Date(saved).toLocaleString(ar()?"ar":"en"):UPDATED)+"</span></p>"+
+  '<p data-checked-msg aria-live="polite"></p>'+
+  '<div class="ex-actions"><button type="button" class="secondary" data-recheck>'+L().recheck+"</button></div>";
+ box.querySelector("[data-recheck]").addEventListener("click",async()=>{
+  const msg=box.querySelector("[data-checked-msg]");msg.textContent=L().checking;
+  try{
+   const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});
+   if(!r.ok)throw new Error("http "+r.status);
+   await r.json();
+   const now=new Date().toISOString();
+   try{localStorage.setItem("exus-status-checked",now)}catch(e){}
+   box.querySelector("[data-checked-time]").textContent=new Date(now).toLocaleString(ar()?"ar":"en");
+   msg.textContent=L().checkedOk;
+  }catch(e){msg.textContent=L().checkedFail}
+ });
+}
+
+/* update notice: version.json check + service-worker update */
+const upd=document.createElement("div");upd.id="exUpdate";upd.setAttribute("role","alertdialog");
+upd.setAttribute("aria-label",L().updateNow);document.body.appendChild(upd);
+function showUpdate(){
+ upd.innerHTML="<p>"+L().update+'</p><button type="button" data-upd-now>'+L().updateNow+
+  '</button><button type="button" class="secondary" data-upd-later>'+L().later+"</button>";
+ upd.classList.add("show");
+ upd.querySelector("[data-upd-now]").addEventListener("click",async()=>{
+  try{
+   if("serviceWorker" in navigator){
+    const reg=await navigator.serviceWorker.getRegistration();
+    if(reg&&reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+    if(reg)await reg.update();
+   }
+   if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)))}
+  }catch(e){}
+  location.reload();
+ });
+ upd.querySelector("[data-upd-later]").addEventListener("click",()=>upd.classList.remove("show"));
+}
+window.__exShowUpdate=showUpdate;
+function newer(a,b){const pa=a.split(".").map(Number),pb=b.split(".").map(Number);
+ for(let i=0;i<3;i++){if((pa[i]||0)!==(pb[i]||0))return (pa[i]||0)>(pb[i]||0)}return false}
+async function checkUpdate(){
+ try{
+  const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)return;const v=await r.json();
+  if(v&&v.version&&newer(v.version,VERSION))showUpdate();
+ }catch(e){}
+}
+if(location.protocol.indexOf("http")===0)setTimeout(checkUpdate,1500);
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.getRegistration().then(reg=>{
+  if(!reg)return;
+  reg.addEventListener("updatefound",()=>{
+   const nw=reg.installing;if(!nw)return;
+   nw.addEventListener("statechange",()=>{
+    if(nw.state==="installed"&&navigator.serviceWorker.controller)showUpdate();
+   });
+  });
+ }).catch(()=>{});
+}
+
+/* friendly errors with retry */
+let errorShown=false;
+function friendlyError(){
+ if(errorShown)return;errorShown=true;
+ const bar=document.createElement("div");bar.className="warn ex-error-bar";bar.setAttribute("role","alert");
+ bar.style.cssText="position:fixed;inset-inline:12px;top:12px;z-index:2300;box-shadow:0 12px 40px rgba(0,0,0,.7)";
+ bar.innerHTML="<strong>"+L().errorTitle+"</strong><p>"+L().errorBody+"</p>"+
+  '<div class="ex-actions"><button type="button" data-err-retry>'+L().retry+
+  '</button><button type="button" class="secondary" data-err-close>'+L().later+"</button></div>";
+ document.body.appendChild(bar);
+ bar.querySelector("[data-err-retry]").addEventListener("click",()=>location.reload());
+ bar.querySelector("[data-err-close]").addEventListener("click",()=>{bar.remove();errorShown=false});
+}
+window.__exFriendlyError=friendlyError;
+addEventListener("error",e=>{if(e&&e.message)friendlyError()});
+addEventListener("unhandledrejection",()=>friendlyError());
+/* retry button inside failure results */
+const FAIL_RE=/فشل|تعذر|حدث خطأ|failed|could not|error/i;
+new MutationObserver(muts=>{
+ muts.forEach(m=>m.addedNodes.forEach(n=>{
+  if(n.nodeType!==1)return;
+  const warns=n.classList&&n.classList.contains("warn")?[n]:[...(n.querySelectorAll?n.querySelectorAll(".warn"):[])];
+  warns.forEach(w=>{
+   if(w.querySelector(".ex-retry")||!FAIL_RE.test(w.textContent||""))return;
+   if(w.closest(".gate-slot")||w.closest(".ex-error-bar")||w.id==="locGate")return;
+   const b=document.createElement("button");b.type="button";b.className="secondary ex-retry";
+   b.textContent=L().retry;b.addEventListener("click",()=>location.reload());w.appendChild(b);
+  });
+ }));
+}).observe(document.body,{childList:true,subtree:true});
+
+/* confirmation before sensitive actions */
+const dlg=document.createElement("dialog");dlg.id="exConfirm";
+dlg.setAttribute("aria-labelledby","exConfirmTitle");dlg.setAttribute("aria-describedby","exConfirmBody");
+document.body.appendChild(dlg);
+let pendingEl=null;
+function askConfirm(message,el){
+ pendingEl=el;
+ dlg.innerHTML='<h3 id="exConfirmTitle">'+L().confirmTitle+'</h3><p id="exConfirmBody">'+message+"</p>"+
+  '<div class="ex-actions"><button type="button" data-confirm-yes>'+L().confirmYes+
+  '</button><button type="button" class="secondary" data-confirm-no>'+L().confirmNo+"</button></div>";
+ dlg.querySelector("[data-confirm-yes]").addEventListener("click",()=>{
+  dlg.close();const target=pendingEl;pendingEl=null;
+  if(target){target.dataset.exConfirmed="1";target.click();
+   setTimeout(()=>delete target.dataset.exConfirmed,0)}
+ });
+ dlg.querySelector("[data-confirm-no]").addEventListener("click",()=>{dlg.close();pendingEl=null});
+ if(typeof dlg.showModal==="function")dlg.showModal();
+ else if(confirm(message)){el.dataset.exConfirmed="1";el.click();delete el.dataset.exConfirmed}
+}
+document.addEventListener("click",e=>{
+ const el=e.target.closest&&e.target.closest("#exClearHist,#exClearAll,#locShow,#mediaLocBtn");
+ if(!el||el.dataset.exConfirmed||el.disabled)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ const msg=el.id==="exClearHist"?L().clearHist:el.id==="exClearAll"?L().clearAll:L().showLoc;
+ askConfirm(msg,el);
+},true);
+
+function renderAll(){
+ skip.textContent=L().skip;
+ if(bottom)bottom.setAttribute("aria-label",L().footerNav);
+ labelIconButtons();renderPages();renderFooter();renderSidebarTrust();
+ const sp=document.querySelector('[data-page="status"] .status-checked');
+ if(sp)delete sp.dataset.done;
+ ensureStatusChecked();trustRoute();
+}
+renderAll();
+const langBtn=document.getElementById("lang");
+if(langBtn)langBtn.addEventListener("click",()=>setTimeout(renderAll,90));
 })();
 </script>
 </body>

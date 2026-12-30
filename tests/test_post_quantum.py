@@ -17,7 +17,7 @@ def test_typage_vendored_locally_with_license():
 def test_pq_page_registered_and_gated():
     assert '"post-quantum-encryption","newtools","newtools:10"' in INDEX
     assert 'id="nt-pq"' in INDEX
-    assert 'vendor/typage/age.js?v=3.2.0' in INDEX
+    assert 'vendor/typage/age.js?v=3.3.0' in INDEX
     # No CDN for the crypto library.
     assert "cdn" not in INDEX.split("vendor/typage/age.js")[0].rsplit("ntLoadScript", 1)[-1]
 

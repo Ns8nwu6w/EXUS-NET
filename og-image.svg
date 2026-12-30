@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="NEXUS-NET">
+  <rect width="1200" height="630" fill="#050505"/>
+  <g fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="600" cy="150" r="58"/>
+    <circle cx="452" cy="330" r="58"/>
+    <circle cx="748" cy="330" r="58"/>
+    <path d="M600 208v58M600 266 482 292M600 266l118 26"/>
+  </g>
+  <text x="600" y="478" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="84" font-weight="800" fill="#ffffff" letter-spacing="2">NEXUS-NET</text>
+  <text x="600" y="548" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="36" fill="#bdbdbd">أدوات الشبكة والصورة والخصوصية والتشفير</text>
+</svg>

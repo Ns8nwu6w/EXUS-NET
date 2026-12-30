@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GitHub Pages serves one page; tool/trust routes are hash routes
+     (#/tool/..., #/about, #/faq) inside it, so only the canonical
+     public URL is listed here honestly. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ns8nwu6w.github.io/EXUS-NET/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

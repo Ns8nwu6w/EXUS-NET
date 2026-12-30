@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ns8nwu6w.github.io/EXUS-NET/sitemap.xml
