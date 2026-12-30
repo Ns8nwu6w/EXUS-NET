@@ -1,4 +1,4 @@
-"""3.4.0: site grade via Mozilla Observatory + HackerTarget, disclosed."""
+"""3.5.0: site grade via Mozilla Observatory + HackerTarget, disclosed."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,5 +26,5 @@ def test_disclosure_and_consent_gate():
 def test_honest_fallback_and_version():
     assert "فشلت الخدمتان معًا، ولم تُختلق نتيجة" in INDEX
     assert "فشلت خدمة واحدة، وتظهر نتيجة الأخرى بصدق" in INDEX
-    assert "Version 3.4.0" in INDEX
-    assert "nexus-net-3.4.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 3.5.0" in INDEX
+    assert "nexus-net-3.5.0" in (ROOT / "sw.js").read_text(encoding="utf-8")

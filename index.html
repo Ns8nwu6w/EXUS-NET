@@ -797,14 +797,14 @@ input[type=checkbox]{accent-color:#fff}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 3.4.0 · Signature: SHA-256</p>
+<p>Version 3.5.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.4.0 -->
-<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.4.0 -->
-<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.4.0 -->
+<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.5.0 -->
+<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.5.0 -->
+<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.5.0 -->
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -3440,11 +3440,11 @@ function ntLoadQrLibs(){
  if(!ntQrLibsPromise){
   ntQrLibsPromise=(async()=>{
    if(typeof qrcode==="undefined"){
-    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.4.0");
-    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.4.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.5.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.5.0");
    }
    if(typeof jsQR==="undefined")
-    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.4.0");
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.5.0");
   })();
  }
  return ntQrLibsPromise;
@@ -3743,7 +3743,7 @@ async function runNtMediaFfmpeg(){
 /* 11) Post-quantum encryption (typage, bundled locally, lazy-loaded) */
 let ntPqPromise=null;
 function ntLoadPq(){
- if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.4.0").then(()=>window.age);
+ if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.5.0").then(()=>window.age);
  return ntPqPromise;
 }
 async function runNtPqGen(){
@@ -4879,13 +4879,13 @@ function loadLib(src,isCss){if(loadedLibs[src])return loadedLibs[src];
   document.head.appendChild(el)});
  return loadedLibs[src]}
 const LIB_FOR={
- "image-info":["vendor/exifr/full.umd.js?v=3.4.0"],
- "strip-exif":["vendor/exifr/full.umd.js?v=3.4.0"],
- "edit-hints":["vendor/exifr/full.umd.js?v=3.4.0"],
- "photo-map":["vendor/leaflet/leaflet.css?v=3.4.0|css","vendor/leaflet/leaflet.js?v=3.4.0","vendor/exifr/full.umd.js?v=3.4.0"],
- "sun-shadow":["vendor/suncalc/suncalc.js?v=3.4.0","vendor/exifr/full.umd.js?v=3.4.0"],
- "deep-metadata":["vendor/exifr/full.umd.js?v=3.4.0"],
- "ai-image-hints":["vendor/exifr/full.umd.js?v=3.4.0"]
+ "image-info":["vendor/exifr/full.umd.js?v=3.5.0"],
+ "strip-exif":["vendor/exifr/full.umd.js?v=3.5.0"],
+ "edit-hints":["vendor/exifr/full.umd.js?v=3.5.0"],
+ "photo-map":["vendor/leaflet/leaflet.css?v=3.5.0|css","vendor/leaflet/leaflet.js?v=3.5.0","vendor/exifr/full.umd.js?v=3.5.0"],
+ "sun-shadow":["vendor/suncalc/suncalc.js?v=3.5.0","vendor/exifr/full.umd.js?v=3.5.0"],
+ "deep-metadata":["vendor/exifr/full.umd.js?v=3.5.0"],
+ "ai-image-hints":["vendor/exifr/full.umd.js?v=3.5.0"]
 };
 function lazyFor(slug){(LIB_FOR[slug]||[]).forEach(s=>{const css=s.endsWith("|css");
  loadLib(css?s.slice(0,-4):s,css).catch(()=>{})})}
@@ -4966,17 +4966,17 @@ function renderExtraPages(){
   "<li>You alone bear full legal responsibility for how you use the results; the author is not responsible for misuse.</li>"+
   "<li>Losing an encryption key or password means losing the encrypted file forever; keep them somewhere safe.</li></ul>");
  privacyPage.innerHTML=pageShell(L().privacy,ar?
-  "<p><strong>ما يبقى في جهازك:</strong> صورك وملفاتك وفيديوهاتك ومستنداتك وكلمات مرورك ومفاتيحك تُعالج محليًا في متصفحك ولا تُرفع إلى أي خادم. المفضلة والأخيرة والإعدادات والسجل الاختياري محفوظة في متصفحك فقط ويمكن مسحها من الإعدادات.</p>"+
+  "<p><strong>ما يبقى في جهازك:</strong> صورك وملفاتك وفيديوهاتك ومستنداتك وكلمات مرورك ومفاتيحك تُعالج محليًا في متصفحك ولا تُرفع إلى أي خادم. المفضلة والأخيرة والإعدادات والسجل الاختياري وملفك المحلي وملاحظاتك محفوظة في قاعدة Dexie داخل متصفحك فقط، بلا حساب ولا بريد ولا كلمة مرور ولا مزامنة، ويمكن مسحها من الإعدادات أو صفحة ملفي، وبحث MiniSearch يعمل داخل جهازك دون إرسال.</p>"+
   "<p><strong>ما يُرسل وبضغطك وإفصاح فقط:</strong> اسم المستخدم أو البريد أو النطاق أو عنوان الإنترنت أو الإحداثيات إلى الخدمات المعلنة عند كل أداة، وأول 5 خانات من بصمة كلمة المرور إلى خدمة التسريبات، واسم مضيف موقعك إلى Mozilla Observatory ورابط صفحته الرئيسة دون استعلام إلى HackerTarget لدرجة أمانه بعد إقرار ملكية وموافقة صريحة ويصل عنوان IP جهازك إليهما كأي طلب ويب دون ملفات أو أسرار، وبلاطات الخريطة من OpenStreetMap، وتنزيل محركات ثقيلة عند موافقتك دون إرسال ملفك. البحث العكسي رفعٌ تقوم به بنفسك في موقع الخدمة إن قررت.</p>"+
   "<p><strong>ما يراه أي موقع تزوره:</strong> عنوان IP ونوع الجهاز والمتصفح، ومنه استضافة GitHub Pages لهذا الموقع. لا متتبعات ولا إعلانات ولا تحليلات في هذا الموقع.</p>":
-  "<p><strong>What stays on your device:</strong> your photos, files, videos, documents, passwords, and keys are processed locally in your browser and never uploaded. Favorites, recent tools, settings, and optional history live only in your browser and can be cleared in Settings.</p>"+
+  "<p><strong>What stays on your device:</strong> your photos, files, videos, documents, passwords, and keys are processed locally in your browser and never uploaded. Favorites, recent tools, settings, optional history, your local profile and notes live only in a Dexie database inside your browser, with no account, email, password or sync, and can be cleared in Settings or on the profile page; MiniSearch search runs on your device and sends nothing.</p>"+
   "<p><strong>What is sent, only on your disclosed tap:</strong> a username, email, domain, IP address, or coordinates to the services each tool names; the first 5 characters of a password hash to the breach service; your hostname to Mozilla Observatory and its home-page URL with no query string to HackerTarget for its security grade, after an ownership declaration and explicit consent, with your device IP reaching both like any web request and no files or secrets; map tiles from OpenStreetMap; and heavy-engine downloads with your consent, without sending your file. Reverse image search is an upload you make yourself on that service, if you decide.</p>"+
   "<p><strong>What any site you visit sees:</strong> your IP address and device/browser type, including GitHub Pages hosting this site. This site has no trackers, ads, or analytics.</p>");
  const rows=cards.map(a=>{const s=slugOf(a);const kind=STATUS_KIND[s]||"local";
   return "<tr><td><a href=\"#/tool/"+s+"\"></a></td><td><span class=\"ex-badge\">"+(ar?KIND_AR:KIND_EN)[kind]+"</span></td></tr>"}).join("");
  statusPage.innerHTML=pageShell(L().status,
-  "<p>"+(ar?"حالة كل أداة بصدق: ما يعمل محليًا ودون إنترنت بعد أول تحميل، وما يحتاج إنترنت أو تنزيلًا أو سطر أوامر. التفاصيل والحدود الكاملة عند كل أداة نفسها."
-           :"Each tool's honest status: what runs locally and offline after first load, and what needs internet, a download, or the CLI. Full details and limits live on each tool itself.")+
+  "<p>"+(ar?"حالة كل أداة بصدق: ما يعمل محليًا ودون إنترنت بعد أول تحميل، وما يحتاج إنترنت أو تنزيلًا أو سطر أوامر. التفاصيل والحدود الكاملة عند كل أداة نفسها. صفحة ملفي وبحث MiniSearch وقاعدة Dexie تعمل محليًا ودون إنترنت بعد أول تحميل."
+           :"Each tool's honest status: what runs locally and offline after first load, and what needs internet, a download, or the CLI. Full details and limits live on each tool itself. The profile page, MiniSearch search and Dexie database run locally and offline after first load.")+
   '</p><table class="ex-table"><thead><tr><th>'+(ar?"الأداة":"Tool")+"</th><th>"+(ar?"الحالة":"Status")+"</th></tr></thead><tbody>"+rows+"</tbody></table>");
  [...statusPage.querySelectorAll("tbody a")].forEach(a=>{a.textContent=titleOfSlug(a.getAttribute("href").slice(7))});
 }
@@ -5019,7 +5019,7 @@ addEventListener("hashchange",()=>setTimeout(exRoute,0));
 exRoute();
 /* PWA service worker (idea 13) */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.4.0").catch(()=>{})});
+ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.5.0").catch(()=>{})});
 }
 })();
 </script>
@@ -5368,7 +5368,7 @@ input::placeholder,textarea::placeholder{color:#a8a8a8}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION="3.4.0",UPDATED="2026-12-30";
+const VERSION="3.5.0",UPDATED="2026-12-30";
 const REPO="https://github.com/Ns8nwu6w/EXUS-NET";
 const ar=()=>!english;
 const T={
@@ -5433,6 +5433,8 @@ function shell(title,body){
   '<div class="tool-page-card"><h2>'+title+"</h2>"+body+"</div>";
 }
 const CHANGELOG=[
+ ["3.5.0","2026-12-30","ملفي في هذا الجهاز: اسم ورمز أو صورة محلية وملاحظات وتصدير واستيراد ومسح بتأكيد، بلا بريد ولا كلمة مرور ولا مزامنة، مع قاعدة Dexie المحلية للمفضلة والأخيرة والإعدادات والسجل والملاحظات وترحيل آمن من التخزين السابق، وبحث MiniSearch دون إنترنت في الأدوات والدليل والأسئلة والملاحظات بتطبيع عربي ومرادفات، والمكتبتان مضمّنتان محليًا بترخيصيهما.",
+  "My profile on this device: local name, symbol or photo, notes, export/import and confirmed erase, with no email, password or sync; a local Dexie database for favorites, recent, settings, history and notes with safe migration from previous storage; and offline MiniSearch over tools, guide, FAQ and notes with Arabic normalization and synonyms. Both libraries are bundled locally with their licenses."],
  ["3.4.0","2026-12-30","درجة أمان موقعك من الجوال: درجة واختبارات Mozilla Observatory وترويسات HackerTarget الخام بحساب محلي، بإفصاح صريح وإقرار ملكية وموافقة قبل أي إرسال، وحدود خدمتين، وعرض نتيجة الأخرى وسبب الفشل عند تعطل إحداهما، في أداة الدرجة وتقرير الاختبار وصفحة الخصوصية والدليل والأسئلة الشائعة.",
   "Site security grade from your phone: Mozilla Observatory grade and tests plus HackerTarget raw headers scored locally, with explicit disclosure, ownership declaration and consent before any send, both service limits, and honest fallback showing the other result and failure reason, in the grade tool, test report, Privacy page, guide and FAQ."],
  ["3.3.0","2026-12-30","طبقة الثقة: من نحن وتواصل عبر GitHub وسجل تغييرات وأسئلة شائعة ودليل استخدام وتذييل بالإصدار والشروط والخصوصية والمصدر والتراخيص، وتنبيه تحديث، ووقت آخر فحص في صفحة الحالة، ورسائل خطأ واضحة مع إعادة محاولة، وتأكيد قبل الأفعال الحساسة، وإمكانية وصول أوسع، وصورة مشاركة ووصف بحث.",
@@ -5484,6 +5486,7 @@ function renderPages(){
   ["هل يعمل دون إنترنت؟","الأدوات المحلية تعمل دون إنترنت بعد أول تحميل. الأدوات التي تحتاج خدمة خارجية، مثل بحث اسم المستخدم، تبقى تحتاج إنترنت، وصفحة الحالة تبيّن ذلك لكل أداة."],
   ["ضاع مفتاح التشفير أو كلمة المرور، ماذا أفعل؟","لا يمكن استرداد الملف المشفر؛ لا توجد نسخة عندنا ولا باب خلفي. احفظ المفتاح الخاص وكلمة المرور في مكان آمن قبل التشفير."],
   ["هل النتائج إثبات قاطع؟","لا. مؤشرات تعديل الصورة وتوليدها وتخمين الموقع ومواقع عناوين الإنترنت تقريبية وإرشادية، وكل أداة تذكر حدودها بصدق."],
+  ["هل «ملفي» حساب؟ وهل يتزامن؟","لا. ملفي في هذا الجهاز فقط: اسم ورمز أو صورة وملاحظات ومفضلة وإعدادات محفوظة محليًا بقاعدة Dexie، بلا بريد ولا كلمة مرور ولا مزامنة. مسح بيانات المتصفح أو تغيير الجهاز يضيّعه ما لم تصدّره ملفًا وتحفظه عندك."],
   ["أين المصدر والتراخيص؟","المصدر كامل في مستودع GitHub العام، وروابطه في أسفل كل صفحة، مع تراخيص المكتبات المضمّنة محليًا."]
  ]:[
   ["Are my files or photos uploaded to a server?","No. Processing is local in your browser wherever possible: photos, files, video, documents, passwords and keys are not uploaded. Disclosed exceptions, only on your tap, are listed on the Privacy page."],
@@ -5493,6 +5496,7 @@ function renderPages(){
   ["Does it work offline?","Local tools work offline after first load. Tools that need an external service, such as username search, still need internet; the Status page says so per tool."],
   ["I lost my encryption key or password. What now?","The encrypted file cannot be recovered; there is no copy with us and no back door. Keep the private key and password somewhere safe before encrypting."],
   ["Are results conclusive proof?","No. Photo-editing and AI-generation indicators, location guesses and IP locations are approximate guidance, and every tool states its limits honestly."],
+  ["Is “My profile” an account? Does it sync?","No. My profile lives only on this device: name, symbol or photo, notes, favorites and settings stored locally with Dexie, with no email, password or sync. Clearing browser data or changing device loses it unless you export it as a file and keep it yourself."],
   ["Where are the source and licenses?","The full source is in the public GitHub repository, linked in the footer of every page, with the licenses of the locally bundled libraries."]
  ];
  pages.faq.innerHTML=shell(L().faq,faq.map(f=>"<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>").join(""));
@@ -5503,6 +5507,7 @@ function renderPages(){
   "<h3>صورة وموقعها</h3><p>اختر الصورة في «معلومات الصورة»، وستظهر الكاميرا والتاريخ والبيانات، ويبقى الموقع مخفيًا حتى توافق على شروطه وتضغط إظهاره وتؤكد. لتنظيف صورة قبل مشاركتها استخدم «تنظيف الصورة».</p>"+
   "<h3>تشفير ملف</h3><p>استخدم «تشفير ما بعد الكم» أو «تشفير ملف»، واحفظ المفتاح الخاص أو كلمة المرور في مكان آمن؛ ضياعهما يعني ضياع الملف.</p>"+
   "<h3>فحص موقعك</h3><p>من قسم «اختبار أنظمتك» وبعد إقرار الملكية، شغّل «درجة أمان موقعي» أو «تقرير اختبار موقعي». ستُرسل درجة الأمان اسم مضيف موقعك إلى Mozilla Observatory ورابطه إلى HackerTarget بعد موافقتك الصريحة على الإفصاح، فتحصل على درجة واختبارات وترويسات حقيقية من جوالك.</p>"+
+  "<h3>ملفي في هذا الجهاز</h3><p>من القائمة افتح «ملفي في هذا الجهاز» لوضع اسمك ورمزك أو صورتك وملاحظاتك، وتصدير ملفك أو استيراده أو مسحه بتأكيد. ليس حسابًا ولا يتزامن، وبياناته محلية بقاعدة Dexie وبحثه بـMiniSearch دون إنترنت.</p>"+
   "<h3>تثبيت كتطبيق</h3><p>على آيفون من Safari: مشاركة ثم «إضافة إلى الشاشة الرئيسية». الأدوات المحلية تعمل بعدها دون إنترنت بعد أول فتح.</p>":
   "<h3>Start from your goal</h3><p>On the home page tap a “What do you want to do?” button such as Check a photo, Encrypt a file or Check my site, or search a word like photo, encryption or ports, or pick a category from the menu.</p>"+
   "<h3>Simple and Advanced</h3><p>Simple shows the 12 most useful tools so nothing is confusing; Advanced shows all. Search always searches every tool, and favorites and recent tools stay on top.</p>"+
@@ -5510,6 +5515,7 @@ function renderPages(){
   "<h3>A photo and its location</h3><p>Pick the photo in “Photo info” to see camera, date and metadata; the location stays hidden until you agree to its terms, tap reveal, and confirm. To clean a photo before sharing, use “Clean photo”.</p>"+
   "<h3>Encrypting a file</h3><p>Use “Post-quantum encryption” or “Encrypt a file”, and keep the private key or password somewhere safe; losing them loses the file.</p>"+
   "<h3>Checking your site</h3><p>From “Test your own systems”, after the ownership declaration, run “My site grade” or “My site test report”. The grade sends your hostname to Mozilla Observatory and its URL to HackerTarget after your explicit consent to the disclosure, giving a real grade, tests, and headers from your phone.</p>"+
+  "<h3>My profile on this device</h3><p>Open “My profile on this device” from the menu to set your name, symbol or photo and notes, and to export, import or erase it with confirmation. It is not an account and does not sync; its data is local in Dexie and its search uses MiniSearch offline.</p>"+
   "<h3>Install as an app</h3><p>On iPhone from Safari: Share, then “Add to Home Screen”. Local tools then work offline after first open.</p>");
  /* enrich the existing About page (honest, no personal data) */
  const aboutCard=document.getElementById("sec-about");
@@ -5726,6 +5732,363 @@ function renderAll(){
 renderAll();
 const langBtn=document.getElementById("lang");
 if(langBtn)langBtn.addEventListener("click",()=>setTimeout(renderAll,90));
+})();
+</script>
+<!-- ===== 3.5.0 local profile layer: "My profile on this device" page,
+     Dexie.js local database (favorites/recent/settings/history/notes,
+     safe migration from localStorage) and MiniSearch offline search over
+     tools, guide, FAQ and local notes. Libraries bundled locally under
+     vendor/dexie (Apache-2.0) and vendor/minisearch (MIT), no CDN.
+     Not an account: no email, no password, no sync, no external send. ===== -->
+<style>
+.pf-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pf-avatar{width:84px;height:84px;border-radius:50%;background:#161616;border:1px solid #3a3a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;overflow:hidden;flex:none}
+.pf-avatar img{width:100%;height:100%;object-fit:cover}
+.pf-note{border:1px solid #262626;border-radius:12px;padding:12px 14px;margin-top:10px;background:#080808}
+.pf-note p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pf-symbols{display:flex;gap:8px;flex-wrap:wrap}
+.pf-symbols button{min-width:52px;min-height:52px;font-size:22px;background:#161616;color:#fff;border:1px solid #3a3a3a;border-radius:12px}
+.pf-symbols button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+#pfSearchExtra{margin-top:12px}
+#pfSearchExtra a{display:block;padding:12px 14px;border:1px solid #333;border-radius:12px;background:#0d0d0d;color:#fff;text-decoration:none;margin-top:8px;line-height:1.7}
+#pfSearchExtra a:hover,#pfSearchExtra a:focus-visible{background:#161616;border-color:#666}
+</style>
+<script src="vendor/dexie/dexie.min.js?v=3.5.0"></script>
+<script src="vendor/minisearch/minisearch.min.js?v=3.5.0"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ar=()=>!english;
+const T={
+ ar:{profile:"ملفي في هذا الجهاز",name:"اسمك في هذا الجهاز",symbol:"رمزك",photo:"صورة اختيارية من جهازك",
+  save:"حفظ ملفي",saved:"حُفظ ملفك في هذا الجهاز",notes:"ملاحظاتي",notePh:"اكتب ملاحظة محلية…",
+  addNote:"إضافة ملاحظة",del:"حذف",exportP:"تصدير ملفي ملفًا",importP:"استيراد ملفي من ملف",
+  clearP:"مسح ملفي وبياناتي المحلية",fav:"المفضلة",recent:"استخدمتها أخيرًا",settings:"الإعدادات",
+  history:"السجل الاختياري",open:"فتح",empty:"لا شيء هنا بعد.",
+  honest:"هذا ليس حسابًا: لا بريد ولا كلمة مرور ولا تسجيل عند أي خدمة، ولا يتزامن بين الجوال والكمبيوتر، وبياناته في هذا الجهاز فقط ولا تُرسل إلى أي مكان. إذا مسحت بيانات المتصفح أو غيّرت جهازك ضاع ملفك، فصدّره ملفًا واحفظه عندك إن أردت نقله بنفسك.",
+  dbNote:"تُحفظ المفضلة والأخيرة والإعدادات والسجل والملاحظات في قاعدة Dexie المحلية داخل متصفحك، مع نسخة احتياطية في تخزين المتصفح. البحث يعمل بـMiniSearch داخل جهازك دون إنترنت.",
+  clearAsk:"سيُمسح ملفك وملاحظاتك ومفضلتك وإعداداتك وسجلك من هذا الجهاز نهائيًا، ولا يمكن التراجع. هل تتابع؟",
+  imported:"استُورد ملفك. حدّث الصفحة إن لم تظهر كل البيانات.",badFile:"تعذر قراءة هذا الملف؛ تأكد أنه ملف ملفّ صدّرته من هنا.",
+  moreResults:"نتائج أخرى من الدليل والأسئلة وملاحظاتك",guide:"دليل الاستخدام",faq:"الأسئلة الشائعة",note:"ملاحظة"},
+ en:{profile:"My profile on this device",name:"Your name on this device",symbol:"Your symbol",photo:"Optional photo from your device",
+  save:"Save my profile",saved:"Your profile was saved on this device",notes:"My notes",notePh:"Write a local note…",
+  addNote:"Add note",del:"Delete",exportP:"Export my profile as a file",importP:"Import my profile from a file",
+  clearP:"Erase my profile and local data",fav:"Favorites",recent:"Recently used",settings:"Settings",
+  history:"Optional history",open:"Open",empty:"Nothing here yet.",
+  honest:"This is not an account: no email, no password, no sign-up with any service, and no sync between phone and computer. Its data lives only on this device and is sent nowhere. If you clear browser data or change device, your profile is gone, so export it as a file and keep it yourself if you want to move it.",
+  dbNote:"Favorites, recent tools, settings, history and notes are stored in a local Dexie database inside your browser, with a backup copy in browser storage. Search runs with MiniSearch on your device, offline.",
+  clearAsk:"Your profile, notes, favorites, settings and history will be erased from this device for good and cannot be undone. Continue?",
+  imported:"Your profile was imported. Reload the page if not everything shows.",badFile:"That file could not be read; make sure it is a profile file exported from here.",
+  moreResults:"More results from the guide, FAQ and your notes",guide:"User guide",faq:"FAQ",note:"Note"}};
+const L=()=>ar()?T.ar:T.en;
+const LS_KEYS=["exus-fav","exus-recent","exus-prefs","exus-mode","exus-history"];
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---- Dexie local database + safe migration from localStorage ---- */
+let db=null,dbReady=null;
+try{
+ if(window.Dexie){
+  db=new Dexie("exus-profile");
+  db.version(1).stores({kv:"key",notes:"++id,created",history:"++id,time,slug"});
+  dbReady=(async()=>{
+   const migrated=await db.kv.get("migrated");
+   if(!migrated){
+    for(const k of LS_KEYS){const v=lsGet(k,null);if(v!==null)await db.kv.put({key:k,value:v});}
+    const hist=lsGet("exus-history",[]);
+    if(Array.isArray(hist)&&hist.length&&!(await db.history.count()))
+     await db.history.bulkAdd(hist.map(h=>({slug:h.slug||"",time:h.time||"",text:h.text||""})));
+    await db.kv.put({key:"migrated",value:new Date().toISOString()});
+   }else{
+    /* restore into localStorage anything Dexie still has but the browser lost */
+    let restored=false;
+    for(const k of LS_KEYS){
+     if(localStorage.getItem(k)===null){
+      const row=await db.kv.get(k);
+      if(row&&row.value!==undefined){lsSet(k,row.value);restored=true;}
+     }
+    }
+    if(restored&&!sessionStorage.getItem("exus-restored")){
+     sessionStorage.setItem("exus-restored","1");location.reload();return;
+    }
+   }
+  })().catch(()=>{});
+ }
+}catch(e){db=null}
+let lastSync="";
+async function syncToDb(){
+ if(!db)return;
+ const snap=LS_KEYS.map(k=>localStorage.getItem(k)||"").join("|");
+ if(snap===lastSync)return;lastSync=snap;
+ try{
+  for(const k of LS_KEYS){const v=lsGet(k,null);
+   if(v===null)await db.kv.delete(k);else await db.kv.put({key:k,value:v});}
+  const hist=lsGet("exus-history",[]);
+  await db.history.clear();
+  if(Array.isArray(hist)&&hist.length)
+   await db.history.bulkAdd(hist.map(h=>({slug:h.slug||"",time:h.time||"",text:h.text||""})));
+ }catch(e){}
+}
+setInterval(syncToDb,2500);
+addEventListener("beforeunload",()=>{syncToDb()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)syncToDb()});
+
+/* settings clear buttons must clear Dexie too (after the confirmation flow) */
+document.addEventListener("click",e=>{
+ const el=e.target.closest&&e.target.closest("#exClearHist,#exClearAll");
+ if(!el||!db)return;
+ setTimeout(async()=>{
+  try{
+   if(el.id==="exClearHist"&&!localStorage.getItem("exus-history")){await db.history.clear();await db.kv.delete("exus-history");}
+   if(el.id==="exClearAll"&&!localStorage.getItem("exus-fav")){
+    await db.kv.clear();await db.history.clear();await db.notes.clear();
+    await db.kv.put({key:"migrated",value:new Date().toISOString()});lastSync="";
+    renderProfile();
+   }
+  }catch(err){}
+ },400);
+});
+
+/* ---- profile page ---- */
+const mainEl=document.querySelector("main");
+const page=document.createElement("div");
+page.className="page trust-page";page.dataset.page="profile";page.hidden=true;
+mainEl.appendChild(page);
+let profile={name:"",symbol:"★",photo:""};
+let notes=[];
+async function loadProfile(){
+ if(db){try{
+  const row=await db.kv.get("profile");if(row&&row.value)profile=Object.assign(profile,row.value);
+  notes=await db.notes.orderBy("created").reverse().toArray();
+ }catch(e){}}
+ else{profile=Object.assign(profile,lsGet("exus-profile",{}));notes=lsGet("exus-notes",[]);}
+}
+async function saveProfile(){
+ if(db){try{await db.kv.put({key:"profile",value:profile})}catch(e){}}
+ lsSet("exus-profile",profile);
+}
+function esc(v){return String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function toolTitle(slug){
+ const c=document.querySelector('.tool-card[data-slug="'+slug+'"] b');
+ return c?c.textContent.trim():slug;
+}
+function listLinks(slugs){
+ if(!slugs||!slugs.length)return '<p class="ex-empty">'+L().empty+"</p>";
+ return slugs.map(s=>'<p><a href="#/tool/'+esc(s)+'">'+esc(toolTitle(s))+"</a></p>").join("");
+}
+const SYMBOLS=["★","●","◆","▲","■","♥","✦","⬢"];
+function renderProfile(){
+ const fav=lsGet("exus-fav",[]),recent=lsGet("exus-recent",[]),hist=lsGet("exus-history",[]);
+ const prefs=lsGet("exus-prefs",{});
+ page.innerHTML=
+  '<div class="page-bar"><nav class="crumb" aria-label="breadcrumb"><a href="#/">'+(ar()?"الرئيسة":"Home")+
+  '</a><span aria-hidden="true">/</span><span aria-current="page">'+L().profile+"</span></nav></div>"+
+  '<div class="tool-page-card"><h2>'+L().profile+"</h2>"+
+  '<div class="pf-head"><div class="pf-avatar" id="pfAvatar">'+
+   (profile.photo?'<img alt="" src="'+profile.photo+'">':esc(profile.symbol||"★"))+"</div>"+
+   "<div><b>"+esc(profile.name||L().profile)+"</b><p>"+L().honest+"</p></div></div>"+
+  "<p>"+L().dbNote+"</p>"+
+  '<label for="pfName">'+L().name+'</label><input id="pfName" type="text" maxlength="60" autocomplete="off" value="'+esc(profile.name)+'">'+
+  "<p><b>"+L().symbol+'</b></p><div class="pf-symbols" id="pfSymbols">'+
+   SYMBOLS.map(s=>'<button type="button" data-sym="'+s+'" aria-pressed="'+String(profile.symbol===s)+'">'+s+"</button>").join("")+"</div>"+
+  '<label for="pfPhoto">'+L().photo+'</label><input id="pfPhoto" type="file" accept="image/*">'+
+  '<div class="ex-actions"><button type="button" id="pfSave">'+L().save+"</button></div>"+
+  "<h3>"+L().notes+'</h3><label class="sr-only" for="pfNote">'+L().notes+'</label>'+
+  '<textarea id="pfNote" rows="3" placeholder="'+esc(L().notePh)+'"></textarea>'+
+  '<div class="ex-actions"><button type="button" class="secondary" id="pfAddNote">'+L().addNote+"</button></div>"+
+  '<div id="pfNotes">'+(notes.length?notes.map(n=>
+   '<div class="pf-note"><small>'+esc(new Date(n.created).toLocaleString(ar()?"ar":"en"))+"</small><p>"+esc(n.text)+
+   '</p><button type="button" class="secondary" data-del-note="'+n.id+'">'+L().del+"</button></div>").join("")
+   :'<p class="ex-empty">'+L().empty+"</p>")+"</div>"+
+  "<h3>"+L().fav+"</h3>"+listLinks(fav)+
+  "<h3>"+L().recent+"</h3>"+listLinks(recent)+
+  "<h3>"+L().settings+'</h3><p><a href="#/settings">'+L().open+" · "+L().settings+"</a> · "+
+   esc(JSON.stringify(prefs))+"</p>"+
+  "<h3>"+L().history+"</h3>"+(hist.length?hist.slice(0,10).map(h=>
+   '<div class="pf-note"><b>'+esc(toolTitle(h.slug))+"</b> <small>"+
+   esc(h.time?new Date(h.time).toLocaleString(ar()?"ar":"en"):"")+"</small></div>").join("")
+   :'<p class="ex-empty">'+L().empty+"</p>")+
+  '<div class="ex-actions"><button type="button" class="secondary" id="pfExport">'+L().exportP+"</button>"+
+  '<label class="secondary" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border:1px solid #3a3a3a;border-radius:12px;cursor:pointer;flex:1 1 150px">'+
+   L().importP+'<input id="pfImport" type="file" accept="application/json,.json" hidden></label></div>'+
+  '<div class="ex-actions"><button type="button" class="secondary" id="pfClear">'+L().clearP+"</button></div>"+
+  '<p id="pfMsg" aria-live="polite"></p></div>';
+ const msg=t=>{const m=$("#pfMsg");if(m)m.textContent=t};
+ $("#pfSymbols").addEventListener("click",e=>{
+  const b=e.target.closest("[data-sym]");if(!b)return;
+  profile.symbol=b.dataset.sym;profile.photo="";
+  $$("#pfSymbols button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  $("#pfAvatar").textContent=profile.symbol;
+ });
+ $("#pfPhoto").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const img=new Image();const url=URL.createObjectURL(f);
+  img.onload=()=>{
+   const c=document.createElement("canvas");const s=Math.min(256,img.width,img.height)||256;
+   c.width=s;c.height=s;
+   const ctx=c.getContext("2d");
+   const side=Math.min(img.width,img.height);
+   ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,s,s);
+   profile.photo=c.toDataURL("image/jpeg",0.85);
+   URL.revokeObjectURL(url);renderProfile();
+  };
+  img.src=url;
+ });
+ $("#pfSave").addEventListener("click",async()=>{
+  profile.name=$("#pfName").value.trim().slice(0,60);
+  await saveProfile();renderProfile();msg(L().saved);buildIndex();
+ });
+ $("#pfAddNote").addEventListener("click",async()=>{
+  const text=$("#pfNote").value.trim();if(!text)return;
+  const note={text:text.slice(0,4000),created:new Date().toISOString()};
+  if(db){try{note.id=await db.notes.add(note)}catch(e){}}
+  notes.unshift(note);
+  if(!db)lsSet("exus-notes",notes);
+  renderProfile();buildIndex();
+ });
+ $$("[data-del-note]").forEach(b=>b.addEventListener("click",async()=>{
+  const id=Number(b.dataset.delNote);
+  notes=notes.filter(n=>n.id!==id);
+  if(db){try{await db.notes.delete(id)}catch(e){}}else lsSet("exus-notes",notes);
+  renderProfile();buildIndex();
+ }));
+ $("#pfExport").addEventListener("click",async()=>{
+  await syncToDb();
+  const data={app:"EXUS-NET",kind:"local-profile",version:1,exported:new Date().toISOString(),
+   profile:profile,notes:notes.map(n=>({text:n.text,created:n.created}))};
+  LS_KEYS.forEach(k=>{data[k]=lsGet(k,null)});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  a.download="exus-net-profile.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ });
+ $("#pfImport").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{
+   const data=JSON.parse(await f.text());
+   if(!data||data.kind!=="local-profile")throw new Error("bad");
+   profile=Object.assign({name:"",symbol:"★",photo:""},data.profile||{});
+   if(profile.photo&&String(profile.photo).indexOf("data:image/")!==0)profile.photo="";
+   await saveProfile();
+   notes=Array.isArray(data.notes)?data.notes.filter(n=>n&&n.text)
+     .map(n=>({text:String(n.text).slice(0,4000),created:n.created||new Date().toISOString()})):[];
+   if(db){await db.notes.clear();if(notes.length)await db.notes.bulkAdd(notes);
+    notes=await db.notes.orderBy("created").reverse().toArray();}
+   else lsSet("exus-notes",notes);
+   for(const k of LS_KEYS){if(data[k]!==undefined&&data[k]!==null)lsSet(k,data[k]);}
+   lastSync="";await syncToDb();
+   renderProfile();buildIndex();msg(L().imported);
+  }catch(err){msg(L().badFile)}
+ });
+ $("#pfClear").addEventListener("click",async()=>{
+  if(!window.confirm(L().clearAsk))return;
+  profile={name:"",symbol:"★",photo:""};notes=[];
+  LS_KEYS.concat(["exus-profile","exus-notes"]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  if(db){try{await db.kv.clear();await db.notes.clear();await db.history.clear();
+   await db.kv.put({key:"migrated",value:new Date().toISOString()});}catch(e){}}
+  lastSync="";renderProfile();buildIndex();
+ });
+}
+function profileRoute(){
+ if(location.hash.replace(/^#\/?/,"")==="profile"){
+  $$(".page").forEach(p=>p.hidden=p!==page);
+  $$(".sidebar [data-route]").forEach(a=>{
+   if(a.dataset.route==="profile")a.setAttribute("aria-current","page");
+   else a.removeAttribute("aria-current")});
+  document.title=L().profile+" · NEXUS-NET";scrollTo(0,0);
+ }
+}
+addEventListener("hashchange",()=>setTimeout(profileRoute,0));
+
+/* sidebar + footer links to the profile */
+(function(){
+ const sidebar=$(".sidebar");
+ if(sidebar&&!sidebar.querySelector('[data-route="profile"]')){
+  const g=sidebar.querySelector("[data-trust-group]")||sidebar;
+  const a=document.createElement("a");a.className="side-link";a.href="#/profile";a.dataset.route="profile";
+  a.innerHTML='<span aria-hidden="true">●</span><span data-pf-link></span>';
+  g.appendChild(a);
+ }
+ const nav=$(".trust-footer .tf-links");
+ if(nav&&!nav.querySelector('a[href="#/profile"]')){
+  const a=document.createElement("a");a.href="#/profile";a.dataset.pfLink="1";nav.prepend(a);
+ }
+ function labels(){$$("[data-pf-link]").forEach(el=>el.textContent=L().profile)}
+ labels();
+ const lang=$("#lang");if(lang)lang.addEventListener("click",()=>setTimeout(()=>{labels();renderProfile();buildIndex()},120));
+})();
+
+/* ---- MiniSearch: tools + guide + FAQ + local notes, Arabic-normalized ---- */
+const SYN={موقع:["gps","location","خريطة"],صورة:["photo","image","exif"],تشفير:["encrypt","كم"],
+ كلمة:["password"],مرور:["password"],شبكة:["network","subnet"],رابط:["url","link"],بريد:["email"],
+ حساب:["username","account"],ملف:["file"],فيديو:["video","media"],نص:["ocr","text"],سر:["secret","token"],
+ مفتاح:["key","secret"],ارشيف:["wayback","archive"],تاريخ:["history","wayback"],خصوصية:["privacy"],
+ منفذ:["port"],نطاق:["domain","subdomain"],بصمة:["hash","fingerprint"],كمي:["quantum"],
+ location:["gps","موقع"],photo:["image","صورة"],password:["كلمة"],encrypt:["تشفير"],network:["شبكة"]};
+function norm(s){return (s||"").toLowerCase().replace(/[ً-ٰٟ]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")}
+let mini=null;
+function buildIndex(){
+ if(!window.MiniSearch)return;
+ const docs=[];
+ $$(".home-group[data-cat] .tool-card[data-slug]").forEach(c=>{
+  docs.push({id:"tool:"+c.dataset.slug,kind:"tool",slug:c.dataset.slug,
+   title:(c.querySelector("b")||{}).textContent||c.dataset.slug,
+   text:norm(c.dataset.search||"")});
+ });
+ [["guide",L().guide],["faq",L().faq]].forEach(([key,title])=>{
+  const p=document.querySelector('[data-page="'+key+'"]');
+  if(p)docs.push({id:"page:"+key,kind:"page",slug:key,title:title,text:norm(p.innerText||"")});
+ });
+ notes.forEach((n,i)=>docs.push({id:"note:"+i,kind:"note",slug:"profile",
+  title:L().note,text:norm(n.text)}));
+ if(profile.name)docs.push({id:"profile",kind:"page",slug:"profile",
+  title:L().profile,text:norm(profile.name+" "+L().profile)});
+ mini=new MiniSearch({fields:["title","text"],storeFields:["kind","slug","title"],
+  processTerm:term=>{const t=norm(term);return t||null},
+  searchOptions:{prefix:true,fuzzy:0.2,boost:{title:3}}});
+ const seen=new Set();mini.addAll(docs.filter(d=>seen.has(d.id)?false:(seen.add(d.id),true)));
+}
+const prevSearch=window.__homeSearch;
+window.__homeSearch=function(query,silent){
+ const raw=(query||"").trim();
+ const extra=$("#pfSearchExtra");
+ if(!raw||!mini){if(extra)extra.hidden=true;return prevSearch?prevSearch(query,silent):0;}
+ const toks=norm(raw).split(/\s+/).filter(Boolean);
+ const expanded=new Set(toks);
+ toks.forEach(t=>{(SYN[t]||[]).forEach(x=>expanded.add(norm(x)))});
+ let results=[];
+ try{results=mini.search([...expanded].join(" "),{combineWith:"OR"})}catch(e){results=[]}
+ const toolSlugs=new Set(results.filter(r=>r.kind==="tool").map(r=>r.slug));
+ let shown=0;
+ $$(".home-group[data-cat] .tool-card[data-slug]").forEach(c=>{
+  const m=toolSlugs.has(c.dataset.slug);c.hidden=!m;if(m)shown++;
+ });
+ $$(".home-group[data-cat]").forEach(g=>{
+  g.hidden=![...g.querySelectorAll(".tool-card")].some(a=>!a.hidden)});
+ const favSec=$("#exFav"),recSec=$("#exRecent");
+ if(favSec)favSec.hidden=true;if(recSec)recSec.hidden=true;
+ const nr=$$('[data-page="home"] .warn').find(p=>!p.id);
+ if(nr)nr.hidden=shown>0;
+ const others=results.filter(r=>r.kind!=="tool").slice(0,6);
+ let box=extra;
+ if(!box){
+  box=document.createElement("div");box.id="pfSearchExtra";
+  const card=$("#sec-search");if(card)card.appendChild(box);
+ }
+ if(box){
+  box.hidden=!others.length;
+  box.innerHTML=others.length?"<p><b>"+L().moreResults+"</b></p>"+others.map(r=>
+   '<a href="#/'+(r.kind==="note"?"profile":r.slug)+'">'+esc(r.title)+"</a>").join(""):"";
+ }
+ const status=$("#toolSearchStatus");
+ if(status)status.textContent=ar()?(shown+" أداة مطابقة، وامسح البحث لإظهار الكل.")
+  :(shown+" tool(s) match. Clear the search to show all.");
+ return shown;
+};
+
+(async()=>{if(dbReady)await dbReady;await loadProfile();renderProfile();buildIndex();profileRoute();syncToDb();})();
 })();
 </script>
 </body>
