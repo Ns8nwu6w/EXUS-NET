@@ -1,17 +1,23 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.5.0.
+بفحصها. الإصدار 2.6.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.5.0.
+private networks. Version 2.6.0.
 
 ## Live web version / نسخة الويب
 
 https://ns8nwu6w.github.io/EXUS-NET/
 
-نسخة الويب (عربية فصحى/إنجليزية) منظمة بشريط تنقل ثابت وبطاقات أقسام
-وبحث عن أداة وأزرار كبيرة مناسبة للجوال، وتحسب وتخطط فورًا: حاسبة IPv4،
+نسخة الويب (عربية فصحى/إنجليزية) منظمة مثل تطبيق بقائمة جانبية على
+الشاشات الواسعة وقائمة سفلية ودرج قابل للطي على الجوال، وصفحة رئيسة
+ببطاقات الأدوات وبحث عن أداة، ولكل أداة من الأدوات الست والعشرين صفحتها
+الخاصة برابط مباشر قابل للحفظ والمشاركة (مثل
+`#/tool/subnet-calculator` و`#/tool/photo-map`) مع زر لنسخ رابط الصفحة
+وتنقل دون إعادة تحميل، والروابط القديمة للأقسام (مثل `#sec-network`
+و`#adv-map`) تتحول تلقائيًا إلى صفحات الأدوات الجديدة. أزرار كبيرة
+مناسبة للجوال، وتحسب وتخطط فورًا: حاسبة IPv4،
 تقسيم CIDR مع نسخ القائمة، تخطيط عناوين الشبكات الفرعية (VLSM) مع تصدير
 CSV/JSON، دمج الشبكات في شبكة جامعة، حاسبة عناوين IPv6 الخاصة، ومرجع
 مخاطر المنافذ الشائعة، وأداة معلومات الصورة وموقعها: اختر صورة أو اسحبها
@@ -407,6 +413,15 @@ pytest
 
 ## Changelog
 
+- 2.6.0 — Web app restructure: sidebar on wide screens, bottom navigation
+  plus a slide-in drawer on phones, a home page with tool cards and search
+  across all 26 tools, and one shareable hash page per tool
+  (`#/tool/<slug>`, plus `#/` home and `#/about`) with copy-link buttons
+  and no-reload navigation. Old section anchors (`#sec-network`,
+  `#adv-map`, …) redirect to the new tool pages. No tool behavior changed:
+  consent gates, hidden locations, disclosed external actions, and local
+  processing are exactly as before; the split/VLSM pages now carry the
+  shared network-address field on the page itself.
 - 2.5.0 — Username search across 99 well-known sites (web + CLI),
   hidden behind explicit consent to bilingual legal terms (own
   username or owner's permission only; no tracking/harassment/private

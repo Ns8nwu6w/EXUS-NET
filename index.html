@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101827">
 <meta name="description" content="NEXUS-NET: حاسبة وأداة تشخيص للشبكات الخاصة المصرح بفحصها.">
 <title>NEXUS-NET</title>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.5.0">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.6.0">
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:24px;background:#101827;color:#edf4ff;font-family:system-ui,Arial,sans-serif}
@@ -57,6 +57,80 @@ input[type=file]{min-height:52px}
  h1{white-space:nowrap;font-size:30px}
  .actions{flex-direction:column}
  .photo-map{height:320px}}
+
+/* ===== 2.6.0 app shell: sidebar / bottom nav / one page per tool ===== */
+:root{--bg:#0d1420;--panel:#16202f;--panel2:#1c293b;--line:#27374d;--text:#edf4ff;--muted:#9db2c8;--accent:#55d6be;--accent-dim:#14302a}
+body{padding:0;background:var(--bg)}
+.app{display:flex;min-height:100vh;align-items:stretch}
+.sidebar{position:sticky;top:0;height:100vh;height:100dvh;width:284px;flex:none;overflow-y:auto;background:#0a101a;border-inline-end:1px solid var(--line);padding:18px 14px 28px;z-index:900}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;color:var(--text);text-decoration:none}
+.brand-mark{width:38px;height:38px;flex:none;border-radius:11px;background:var(--accent-dim);border:1px solid #2f7d6b;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.brand b{font-size:19px;letter-spacing:.02em;display:block;line-height:1.2}
+.brand small{color:var(--muted);font-size:12px}
+.side-home{display:flex;align-items:center;gap:10px;min-height:52px;padding:12px;border-radius:13px;color:var(--text);text-decoration:none;font-weight:700;background:var(--panel);border:1px solid var(--line);margin-bottom:14px}
+.side-home[aria-current="page"]{background:var(--accent-dim);border-color:#2f7d6b;color:var(--accent)}
+.side-group{margin-top:16px}
+.side-group>h2{font-size:12.5px;color:var(--muted);margin:0 8px 6px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.side-link{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 10px;border-radius:11px;color:#d7e4f2;text-decoration:none;line-height:1.45}
+.side-link svg{flex:none;color:var(--muted)}
+.side-link:hover,.side-link:focus-visible{background:var(--panel)}
+.side-link[aria-current="page"]{background:var(--accent-dim);color:var(--accent);font-weight:700}
+.side-link[aria-current="page"] svg{color:var(--accent)}
+.lock{margin-inline-start:auto;flex:none;color:#c9a45c;display:inline-flex}
+.content{flex:1;min-width:0;padding:20px clamp(16px,4vw,44px) 56px}
+main{max-width:920px;margin:auto}
+header.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 0 6px}
+header.topbar h1{font-size:clamp(24px,4vw,34px)}
+.menu-btn{display:none}
+.nav{display:none}
+[hidden]{display:none!important}
+.page{animation:pagein .18s ease-out}
+@keyframes pagein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}}
+.hero{padding:26px 4px 6px}
+.hero h2{font-size:clamp(26px,5vw,38px);margin:0 0 8px;line-height:1.35}
+.hero p{max-width:640px;margin:0}
+.home-group{margin-top:30px}
+.home-group>h3{font-size:19px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:8px}
+.home-group>p{margin:0 0 14px;font-size:14.5px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.tool-card{display:flex;flex-direction:column;gap:7px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--text);min-height:128px}
+.tool-card:hover,.tool-card:focus-visible{border-color:#2f7d6b;background:#1e2d42}
+.tool-card .tc-top{display:flex;align-items:center;gap:10px}
+.tool-card .tc-icon{width:40px;height:40px;flex:none;border-radius:11px;background:var(--accent-dim);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.tool-card b{font-size:16.5px;line-height:1.5}
+.tool-card span.tc-desc{color:var(--muted);font-size:14px;line-height:1.75}
+.tool-card .tc-lock{margin-top:auto;color:#c9a45c;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.page-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
+.crumb{color:var(--muted);font-size:14px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:700;padding:8px 2px}
+.copy-link{margin-inline-start:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);min-height:48px;padding:11px 16px;display:inline-flex;align-items:center;gap:8px}
+.tool-page-card{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:14px}
+.tool-page-card .tool{border-top:0;padding-top:0;margin-top:0}
+.tool-page-card .tool h4{font-size:21px;color:var(--text);line-height:1.55}
+.tool-page-card>h2,.tool-page-card>h3{margin-top:2px;line-height:1.55}
+.gate-slot .warn{margin-top:14px}
+.cat-intro{color:var(--muted)}
+.shared-net{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px;margin:14px 0}
+.bottom-nav{display:none}
+.drawer-scrim{display:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:900px){
+ .sidebar{position:fixed;inset-block:0;inset-inline-start:0;width:min(320px,86vw);transform:translateX(-105%);transition:transform .22s ease-out;box-shadow:0 0 60px rgba(0,0,0,.55)}
+ html[dir="rtl"] .sidebar{transform:translateX(105%)}
+ body.drawer-open .sidebar{transform:none}
+ .drawer-scrim{display:block;position:fixed;inset:0;background:rgba(4,8,14,.62);z-index:890;opacity:0;pointer-events:none;transition:opacity .22s}
+ body.drawer-open .drawer-scrim{opacity:1;pointer-events:auto}
+ .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:52px;min-height:52px;flex:none;background:var(--panel);color:var(--text);border:1px solid var(--line)}
+ header.topbar h1{flex:1}
+ .content{padding-bottom:104px}
+ .bottom-nav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:880;background:rgba(10,16,26,.97);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .bottom-nav a,.bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;border-radius:13px;color:var(--muted);text-decoration:none;font-size:12px;font-weight:700;background:none;border:0;padding:6px 2px}
+ .bottom-nav a[aria-current="page"]{color:var(--accent);background:var(--accent-dim)}
+ .tool-grid{grid-template-columns:1fr}
+ .tool-card{min-height:0}
+}
+@media(max-width:560px){.content{padding-inline:14px}.card,.tool-page-card{padding:18px 16px}.copy-link{width:auto}}
 </style>
 </head>
 <body>
@@ -76,7 +150,7 @@ input[type=file]{min-height:52px}
 </nav>
 <section class="card" id="sec-search">
 <h3 id="searchTitle">البحث عن أداة</h3>
-<p id="searchDesc">اكتب كلمة مثل: خريطة، نص، موقع، رابط، كلمة مرور، لتصفية الأدوات في أقسام الخصوصية والأمان والصورة والموقع المتقدمة وبحث اسم المستخدم. الأدوات المقفلة بالشروط تبقى مقفلة حتى توافق عليها.</p>
+<p id="searchDesc">اكتب كلمة مثل: خريطة، نص، موقع، رابط، كلمة مرور، شبكة، لتصفية كل الأدوات أدناه. الأدوات المقفلة بالشروط تبقى مقفلة حتى توافق عليها في صفحتها.</p>
 <input id="toolSearch" type="search" autocomplete="off" placeholder="ابحث عن أداة…">
 <p><small id="toolSearchStatus" aria-live="polite"></small></p>
 </section>
@@ -95,7 +169,7 @@ input[type=file]{min-height:52px}
 
 <section class="card">
 <h3 id="splitTitle">تقسيم الشبكة إلى شبكات فرعية</h3>
-<p id="splitDesc">قسّم الشبكة المدخلة أعلاه إلى شبكات فرعية متساوية باختيار طول البادئة الجديد، مثل تقسيم /24 إلى أربع شبكات /26.</p>
+<p id="splitDesc">قسّم الشبكة المدخلة في هذه الصفحة إلى شبكات فرعية متساوية باختيار طول البادئة الجديد، مثل تقسيم /24 إلى أربع شبكات /26.</p>
 <label id="splitLabel" for="newPrefix">طول البادئة الجديد</label>
 <input id="newPrefix" type="number" min="24" max="32" step="1" value="26" dir="ltr">
 <div class="actions">
@@ -107,7 +181,7 @@ input[type=file]{min-height:52px}
 
 <section class="card">
 <h3 id="vlsmTitle">تخطيط عناوين الشبكات الفرعية (VLSM)</h3>
-<p id="vlsmDesc">أدخل عدد الأجهزة المطلوب لكل شبكة فرعية داخل الشبكة أعلاه، وسيوزّعها المخطط بأحجام مناسبة دون تداخل، مع تصدير CSV أو JSON.</p>
+<p id="vlsmDesc">أدخل عدد الأجهزة المطلوب لكل شبكة فرعية داخل الشبكة المدخلة في هذه الصفحة، وسيوزّعها المخطط بأحجام مناسبة دون تداخل، مع تصدير CSV أو JSON.</p>
 <label id="vlsmLabel" for="vlsmHosts">أعداد الأجهزة (مفصولة بفواصل)</label>
 <input id="vlsmHosts" placeholder="50,20,10,2" dir="ltr" autocomplete="off">
 <div class="actions">
@@ -375,14 +449,14 @@ input[type=file]{min-height:52px}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 2.5.0 · Signature: SHA-256</p>
+<p>Version 2.6.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<script src="vendor/exifr/full.umd.js?v=2.5.0"></script>
-<script src="vendor/leaflet/leaflet.js?v=2.5.0"></script>
-<script src="vendor/suncalc/suncalc.js?v=2.5.0"></script>
+<script src="vendor/exifr/full.umd.js?v=2.6.0"></script>
+<script src="vendor/leaflet/leaflet.js?v=2.6.0"></script>
+<script src="vendor/suncalc/suncalc.js?v=2.6.0"></script>
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -418,14 +492,14 @@ function toggleLanguage(){
  document.getElementById("clear").textContent=english?"Clear field":"مسح الخانة";
  document.getElementById("about").textContent=english?"About the project":"عن المشروع";
  document.getElementById("splitTitle").textContent=english?"Split into subnets":"تقسيم الشبكة إلى شبكات فرعية";
- document.getElementById("splitDesc").textContent=english?"Split the network entered above into equal subnets by choosing the new prefix length, e.g. a /24 into four /26 subnets.":"قسّم الشبكة المدخلة أعلاه إلى شبكات فرعية متساوية باختيار طول البادئة الجديد، مثل تقسيم /24 إلى أربع شبكات /26.";
+ document.getElementById("splitDesc").textContent=english?"Split the network entered on this page into equal subnets by choosing the new prefix length, e.g. a /24 into four /26 subnets.":"قسّم الشبكة المدخلة في هذه الصفحة إلى شبكات فرعية متساوية باختيار طول البادئة الجديد، مثل تقسيم /24 إلى أربع شبكات /26.";
  document.getElementById("splitLabel").textContent=english?"New prefix length":"طول البادئة الجديد";
  document.getElementById("splitBtn").textContent=english?"Split network":"تقسيم الشبكة";
  document.getElementById("copyBtn").textContent=english?"Copy subnet list":"نسخ قائمة الشبكات";
  document.getElementById("splitResult").innerHTML="";
  document.getElementById("copyBtn").hidden=true;
  document.getElementById("vlsmTitle").textContent=english?"VLSM planner & address plan":"تخطيط عناوين الشبكات الفرعية (VLSM)";
- document.getElementById("vlsmDesc").textContent=english?"Enter the host count for each subnet inside the network above; the planner allocates right-sized, non-overlapping blocks, with CSV/JSON export.":"أدخل عدد الأجهزة المطلوب لكل شبكة فرعية داخل الشبكة أعلاه، وسيوزّعها المخطط بأحجام مناسبة دون تداخل، مع تصدير CSV أو JSON.";
+ document.getElementById("vlsmDesc").textContent=english?"Enter the host count for each subnet inside the network entered on this page; the planner allocates right-sized, non-overlapping blocks, with CSV/JSON export.":"أدخل عدد الأجهزة المطلوب لكل شبكة فرعية داخل الشبكة المدخلة في هذه الصفحة، وسيوزّعها المخطط بأحجام مناسبة دون تداخل، مع تصدير CSV أو JSON.";
  document.getElementById("vlsmLabel").textContent=english?"Host counts (comma-separated)":"أعداد الأجهزة (مفصولة بفواصل)";
  document.getElementById("vlsmBtn").textContent=english?"Build plan":"إنشاء المخطط";
  document.getElementById("vlsmCsv").textContent=english?"Export CSV":"تصدير CSV";
@@ -454,7 +528,7 @@ function toggleLanguage(){
   :{network:"الشبكة",image:"الصورة وموقعها",extra:"الخصوصية والأمان",advanced:"الصورة والموقع المتقدمة",username:"بحث اسم المستخدم",risk:"مخاطر المنافذ",about:"عن المشروع"};
  document.querySelectorAll("[data-nav]").forEach(el=>{el.textContent=NAV[el.dataset.nav]||el.textContent});
  document.getElementById("searchTitle").textContent=english?"Find a tool":"البحث عن أداة";
- document.getElementById("searchDesc").textContent=english?"Type a word such as: map, text, location, link, password, to filter the tools in the privacy/security, advanced photo, and username-search sections. Consent-gated tools stay locked until you agree to their terms.":"اكتب كلمة مثل: خريطة، نص، موقع، رابط، كلمة مرور، لتصفية الأدوات في أقسام الخصوصية والأمان والصورة والموقع المتقدمة وبحث اسم المستخدم. الأدوات المقفلة بالشروط تبقى مقفلة حتى توافق عليها.";
+ document.getElementById("searchDesc").textContent=english?"Type a word such as: map, text, location, link, password, network, to filter every tool below. Consent-gated tools stay locked until you agree to their terms on their page.":"اكتب كلمة مثل: خريطة، نص، موقع، رابط، كلمة مرور، شبكة، لتصفية كل الأدوات أدناه. الأدوات المقفلة بالشروط تبقى مقفلة حتى توافق عليها في صفحتها.";
  document.getElementById("toolSearch").placeholder=english?"Search for a tool…":"ابحث عن أداة…";
  renderRiskTable();
  clearField();
@@ -506,7 +580,7 @@ function splitNetwork(){
  const copyBtn=document.getElementById("copyBtn");
  const parsed=parseNetwork();
  splitList=[];copyBtn.hidden=true;
- if(!parsed){out.innerHTML=`<p>${english?"Enter a valid private network above first.":"أدخل شبكة خاصة صحيحة أعلاه أولًا."}</p>`;return}
+ if(!parsed){out.innerHTML=`<p>${english?"Enter a valid private network on this page first.":"أدخل شبكة خاصة صحيحة في هذه الصفحة أولًا."}</p>`;return}
  const newPrefix=Number(document.getElementById("newPrefix").value);
  if(!Number.isInteger(newPrefix)||newPrefix<parsed.prefix||newPrefix>32){
   out.innerHTML=`<p>${english?`New prefix must be between /${parsed.prefix} and /32.`:`طول البادئة الجديد يجب أن يكون بين /${parsed.prefix} و/32.`}</p>`;return}
@@ -548,7 +622,7 @@ function planVlsm(){
  vlsmPlan=[];
  document.getElementById("vlsmCsv").hidden=true;
  document.getElementById("vlsmJson").hidden=true;
- if(!parsed){out.innerHTML=`<p>${english?"Enter a valid private network above first.":"أدخل شبكة خاصة صحيحة أعلاه أولًا."}</p>`;return}
+ if(!parsed){out.innerHTML=`<p>${english?"Enter a valid private network on this page first.":"أدخل شبكة خاصة صحيحة في هذه الصفحة أولًا."}</p>`;return}
  const counts=document.getElementById("vlsmHosts").value.split(",").map(s=>Number(s.trim())).filter(n=>Number.isInteger(n)&&n>0);
  if(!counts.length){out.innerHTML=`<p>${english?"Enter host counts like 50,20,10.":"أدخل أعداد أجهزة مثل 50,20,10."}</p>`;return}
  const requests=[...counts].sort((a,b)=>b-a);
@@ -2286,17 +2360,7 @@ if(ocrConsent)ocrConsent.addEventListener("change",()=>{
  if(el)el.addEventListener("click",handler);
 });
 function filterTools(query){
- const q=(query||"").trim().toLowerCase();
- let shown=0;
- document.querySelectorAll("#extraTools .tool, #advTools .tool, #usernameTools .tool").forEach(tool=>{
-  const match=!q||tool.textContent.toLowerCase().includes(q);
-  tool.hidden=!match;
-  if(match)shown++;
- });
- const status=document.getElementById("toolSearchStatus");
- if(status)status.textContent=q
-  ?(english?`${shown} tool(s) match. Clear the search to show all.`:`${shown} أداة مطابقة، وامسح البحث لإظهار الكل.`)
-  :"";
+ if(typeof window.__homeSearch==="function")window.__homeSearch(query);
 }
 const toolSearch=document.getElementById("toolSearch");
 if(toolSearch)toolSearch.addEventListener("input",()=>filterTools(toolSearch.value));
@@ -2443,6 +2507,281 @@ const usernameInput=document.getElementById("usernameInput");
 if(usernameInput)usernameInput.addEventListener("keydown",event=>{if(event.key==="Enter")runUsernameSearch()});
 renderUserLabels();
 /*USER-TOOLS-END*/
+
+</script>
+<script>
+
+/* ===== 2.6.0 app shell: sidebar + bottom nav + one hash page per tool.
+   Reorganizes the existing DOM only; every tool, gate, consent checkbox,
+   hidden-location rule and local-processing handler stays exactly as built. */
+(function(){
+"use strict";
+const ICONS={
+ home:'<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/>',
+ network:'<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4v4M12 11.4 6.4 16.8M12 11.4l5.6 5.4"/>',
+ image:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17.5 4.5-4 3.5 3 2.5-2.2 3.5 3.2"/>',
+ extra:'<path d="M12 3.5 5 6v5.5c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6Z"/><path d="m9 11.8 2.2 2.2L15.4 9.6"/>',
+ advanced:'<path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/>',
+ username:'<circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.6a2.4 2.4 0 0 0 4.8 0V12a8.4 8.4 0 1 0-3.4 6.7"/>',
+ risk:'<path d="M12 4 3.8 19.5h16.4Z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/>',
+ about:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor"/>',
+ menu:'<path d="M4.5 7h15M4.5 12h15M4.5 17h15"/>',
+ lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'
+};
+function icon(name,size){return '<svg width="'+(size||20)+'" height="'+(size||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>'}
+const CATS=[
+ {id:"network",ar:"الشبكة",en:"Network",icon:"network",arD:"حاسبات الشبكات الخاصة وتخطيط عناوينها.",enD:"Private-network calculators and address planning."},
+ {id:"image",ar:"الصورة وموقعها",en:"Photo & location",icon:"image",arD:"بيانات الصورة وموقعها المخفي حتى توافق على إظهاره، محليًا في متصفحك.",enD:"Photo data with its location hidden until you consent to reveal it, locally in your browser."},
+ {id:"extra",ar:"الخصوصية والأمان",en:"Privacy & security",icon:"extra",gate:"extraGate",box:"extraTools",unlock:"extraUnlock",introSel:'[data-xt="title"],[data-xt="desc"]',arD:"عشر أدوات للملفات والروابط وكلمات المرور والبريد، بعد الموافقة على الشروط.",enD:"Ten tools for files, links, passwords, and email, after agreeing to the terms."},
+ {id:"advanced",ar:"الصورة والموقع المتقدمة",en:"Advanced photo & location",icon:"advanced",gate:"advGate",box:"advTools",unlock:"advUnlock",introSel:'[data-at="title"],[data-at="desc"]',arD:"ثماني أدوات متقدمة للخريطة والشمس والنص والأصالة، بعد الموافقة على الشروط.",enD:"Eight advanced tools for maps, sun, text, and authenticity, after agreeing to the terms."},
+ {id:"username",ar:"بحث اسم المستخدم",en:"Username search",icon:"username",gate:"userGate",box:"usernameTools",unlock:"userUnlock",introSel:'[data-ut="title"],[data-ut="desc"]',arD:"بحث اسمك أنت في 99 موقعًا معروفًا، بعد الموافقة على الشروط.",enD:"Search your own username across 99 well-known sites, after agreeing to the terms."},
+ {id:"risk",ar:"مخاطر المنافذ",en:"Port risks",icon:"risk",arD:"مرجع دفاعي سريع لمخاطر المنافذ الشائعة وتوصياتها.",enD:"A quick defensive reference for common port risks and advice."}
+];
+/* slug, category, element finder, Arabic card text, English card text, search keywords */
+const TOOLS=[
+ ["subnet-calculator","network","#sec-network","حساب الشبكة والقناع وعنوان البث والعناوين القابلة للاستخدام.","Network, mask, broadcast, and usable addresses.","ipv4 شبكة قناع بث subnet mask broadcast"],
+ ["subnet-split","network","#splitTitle","تقسيم شبكة إلى شبكات فرعية متساوية مع نسخ القائمة.","Split a network into equal subnets, with a copyable list.","cidr تقسيم فرعية split"],
+ ["vlsm-planner","network","#vlsmTitle","تخطيط شبكات فرعية بأحجام مناسبة مع تصدير CSV وJSON.","Right-sized subnet plan with CSV and JSON export.","vlsm تخطيط أجهزة planner export"],
+ ["supernet-merge","network","#mergeTitle","حساب أصغر شبكة جامعة لشبكتين خاصتين أو أكثر.","Smallest covering supernet for two or more private networks.","دمج جامعة supernet merge"],
+ ["ipv6-calculator","network","#ipv6Title","تفاصيل شبكة IPv6 خاصة أو محلية للربط.","Details of a private or link-local IPv6 network.","ipv6 ula fe80"],
+ ["image-info","image","#sec-image","الكاميرا والتاريخ والأبعاد والبيانات الوصفية، والموقع مخفي حتى توافق.","Camera, date, dimensions, and metadata; location hidden until you consent.","exif gps صورة موقع كاميرا photo location"],
+ ["strip-exif","extra","extra:0","نسخة نظيفة من الصورة بلا بيانات وصفية أو موقع، مع تحقق.","A verified clean copy of a photo with no metadata or location.","حذف تنظيف exif gps strip clean"],
+ ["edit-hints","extra","extra:1","مؤشرات تقريبية على تعديل الصورة، لا إثبات.","Approximate photo-editing indicators, never proof.","تعديل فوتوشوب edit photoshop"],
+ ["media-info","extra","extra:2","تواريخ ومدة الفيديو ووسوم الصوت، والموقع مخفي حتى تظهره.","Video dates and duration and audio tags; location hidden until revealed.","فيديو صوت mp4 mp3 video audio"],
+ ["document-info","extra","extra:3","المؤلف والبرنامج والتواريخ من PDF وDOCX محليًا.","Author, software, and dates from PDF and DOCX, locally.","مستند pdf docx document"],
+ ["file-hash","extra","extra:4","بصمة ملف ومقارنة ملفين محليًا في المتصفح.","File fingerprint and two-file comparison, locally in your browser.","بصمة sha256 hash fingerprint"],
+ ["link-check","extra","extra:5","فحص الرابط دون فتحه: تتبع ومختصرات وخدع إخفاء الوجهة.","Check a link without opening it: tracking, shorteners, destination tricks.","رابط مختصر تتبع url link shortener"],
+ ["ip-info","extra","extra:6","بلد عنوان الإنترنت ومدينته التقريبيان، بإفصاح وبضغطك فقط.","Approximate IP country and city, disclosed and only on your tap.","عنوان ip دولة مدينة country city isp"],
+ ["password-check","extra","extra:7","فحص كلمتك أنت في التسريبات دون إرسالها، بخصوصية k-anonymity.","Check your own password in breaches without sending it (k-anonymity).","كلمة مرور مسربة password pwned hibp"],
+ ["site-check","extra","extra:8","تحقق أساسي من موقع وحدود فحص الشهادة في المتصفح بصدق.","Basic site check, with honest browser limits on certificate checks.","شهادة موقع tls https site certificate"],
+ ["email-headers","extra","extra:9","تحليل ترويسات رسالة وصلتك: المرسل وSPF وDKIM وDMARC.","Analyze headers of mail you received: sender, SPF, DKIM, DMARC.","بريد ترويسات email headers spf dkim dmarc"],
+ ["photo-map","advanced","#adv-map","نقاط صور متعددة ومسار وخط زمني، وبلاطات الخريطة بإفصاح وزر منفصل.","Multi-photo points, path, and timeline; map tiles only via a disclosed button.","خريطة مسار صور map path timeline"],
+ ["sun-shadow","advanced","#adv-sun","موضع الشمس واتجاه الظل من موقع الصورة ووقتها.","Sun position and shadow direction from photo place and time.","شمس ظل sun shadow"],
+ ["ocr","advanced","#adv-ocr","استخراج نص عربي وإنجليزي بعد موافقة على تحميل المحرك.","Arabic and English text extraction after consenting to load the engine.","نص ocr text tesseract"],
+ ["c2pa","advanced","#adv-c2pa","كشف وجود بيان أصالة المحتوى، دون ادعاء تحقق تشفيري.","Detect a content-credentials manifest, with no claimed cryptographic verification.","أصالة توقيع c2pa credentials"],
+ ["deep-metadata","advanced","#adv-deep","بيانات XMP وIPTC وملف الألوان، مع إخفاء إحداثيات الموقع.","XMP, IPTC, and color profile, with location coordinates hidden.","بيانات عميقة xmp iptc metadata"],
+ ["geoclip","advanced","#adv-geoclip","تخمين موقع إحصائي بشروط صارمة، وليس دليلًا أبدًا.","Statistical location guessing under strict terms, never evidence.","تخمين موقع geoclip guess"],
+ ["ai-image-hints","advanced","#adv-ai","مؤشرات احتمال على صورة مولّدة، لا إثبات أبدًا.","Probability indicators of a generated image, never proof.","مولدة ذكاء اصطناعي ai generated"],
+ ["reverse-image-search","advanced","#adv-reverse","روابط بحث عكسي تفتحها وترفع فيها بنفسك إن قررت.","Reverse-search links you open and upload to yourself, if you decide.","بحث عكسي reverse lens yandex tineye"],
+ ["username-search","username","#user-search","فحص اسمك في مواقع تسمح واجهاتها، وروابط يدوية للباقي.","Check your username where public APIs allow, manual links for the rest.","اسم مستخدم حسابات username accounts sherlock"],
+ ["port-risks","risk","#sec-risk","مخاطر المنافذ الشائعة وتوصية دفاعية لكل منفذ.","Common port risks with defensive advice for each port.","منافذ مخاطر ports risk"]
+];
+const LEGACY={"sec-network":"subnet-calculator","sec-image":"image-info","sec-extra":"strip-exif","sec-advanced":"photo-map","sec-username":"username-search","sec-risk":"port-risks","sec-about":"about","sec-search":"","adv-map":"photo-map","adv-sun":"sun-shadow","adv-ocr":"ocr","adv-c2pa":"c2pa","adv-deep":"deep-metadata","adv-geoclip":"geoclip","adv-ai":"ai-image-hints","adv-reverse":"reverse-image-search","user-search":"username-search"};
+const UI={
+ ar:{home:"الرئيسة",menu:"القائمة",about:"عن المشروع",brandSub:"أدوات الشبكة والصورة والخصوصية",heroT:"كل أداة في صفحتها",heroD:"اختر أداة من القائمة أو البطاقات، أو ابحث عنها. لكل أداة رابط مباشر يمكنك حفظه ومشاركته، والمعالجة المحلية والشروط والموافقات كما هي دون تغيير.",locked:"تُفتح بعد الموافقة على الشروط",copy:"نسخ رابط الصفحة",copied:"نُسخ الرابط",noResults:"لا توجد أداة مطابقة لبحثك. جرّب كلمة أخرى أو امسح البحث.",match:n=>n+" أداة مطابقة، وامسح البحث لإظهار الكل.",net:"الشبكة",photo:"الصورة",privacy:"الخصوصية"},
+ en:{home:"Home",menu:"Menu",about:"About",brandSub:"Network, photo & privacy tools",heroT:"Every tool on its own page",heroD:"Pick a tool from the menu or the cards, or search for one. Every tool has a direct link you can bookmark and share, and local processing, terms, and consent work exactly as before.",locked:"Opens after agreeing to the terms",copy:"Copy page link",copied:"Link copied",noResults:"No tool matches your search. Try another word or clear the search.",match:n=>n+" tool(s) match. Clear the search to show all.",net:"Network",photo:"Photo",privacy:"Privacy"}
+};
+const main=document.querySelector("main");
+const header=main.querySelector("header");
+header.classList.add("topbar");
+const oldNav=main.querySelector(".nav");
+/* layout shell */
+const app=document.createElement("div");app.className="app";
+const sidebar=document.createElement("aside");sidebar.className="sidebar";sidebar.id="sidebar";
+const content=document.createElement("div");content.className="content";
+const scrim=document.createElement("div");scrim.className="drawer-scrim";
+const bottom=document.createElement("nav");bottom.className="bottom-nav";
+document.body.insertBefore(app,main);
+app.appendChild(sidebar);app.appendChild(content);content.appendChild(main);
+document.body.appendChild(scrim);document.body.appendChild(bottom);
+const menuBtn=document.createElement("button");
+menuBtn.className="menu-btn";menuBtn.type="button";menuBtn.innerHTML=icon("menu",24);
+menuBtn.setAttribute("aria-controls","sidebar");menuBtn.setAttribute("aria-expanded","false");
+header.insertBefore(menuBtn,header.firstChild);
+function setDrawer(open){document.body.classList.toggle("drawer-open",open);menuBtn.setAttribute("aria-expanded",String(open))}
+menuBtn.addEventListener("click",()=>setDrawer(!document.body.classList.contains("drawer-open")));
+scrim.addEventListener("click",()=>setDrawer(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
+
+function findEl(finder){
+ if(finder.indexOf(":")>0){const p=finder.split(":");const box={extra:"extraTools",advanced:"advTools",username:"usernameTools"}[p[0]];
+  return document.querySelectorAll("#"+box+" > .tool")[Number(p[1])];}
+ const el=document.querySelector(finder);
+ if(!el)return el;
+ return (el.classList.contains("tool")||el.classList.contains("card"))?el:el.closest("section");
+}
+function titleOf(el){const h=el.querySelector("h2,h3,h4");return h?h.textContent.replace(/^\s*\d+\)\s*/,"").trim():""}
+const catById={};CATS.forEach(c=>catById[c.id]=c);
+const tools=TOOLS.map(t=>{const el=findEl(t[2]);return{slug:t[0],cat:t[1],el:el,arD:t[3],enD:t[4],kw:t[5]}});
+const toolBySlug={};tools.forEach(t=>toolBySlug[t.slug]=t);
+
+/* pages */
+const pages={};
+function makePage(key){
+ const s=document.createElement("div");s.className="page";s.dataset.page=key;s.hidden=true;main.appendChild(s);pages[key]=s;return s;
+}
+const homePage=makePage("home");
+const hero=document.createElement("div");hero.className="hero";
+hero.innerHTML='<h2 data-ui="heroT"></h2><p data-ui="heroD"></p>';
+homePage.appendChild(hero);
+const searchCard=document.getElementById("sec-search");
+homePage.appendChild(searchCard);
+const noResults=document.createElement("p");noResults.className="warn";noResults.hidden=true;homePage.appendChild(noResults);
+const homeGroups={};
+CATS.forEach(c=>{
+ const g=document.createElement("section");g.className="home-group";g.dataset.cat=c.id;
+ g.innerHTML='<h3>'+icon(c.icon,22)+'<span data-cat-title></span></h3><p data-cat-desc></p><div class="tool-grid"></div>';
+ homePage.appendChild(g);homeGroups[c.id]=g;
+});
+tools.forEach(t=>{
+ const c=catById[t.cat];
+ const a=document.createElement("a");a.className="tool-card";a.href="#/tool/"+t.slug;a.dataset.slug=t.slug;
+ a.innerHTML='<span class="tc-top"><span class="tc-icon">'+icon(c.icon,21)+'</span><b data-tool-title></b></span><span class="tc-desc" data-tool-desc></span>'+(c.gate?'<span class="tc-lock">'+icon("lock",15)+'<span data-ui="locked"></span></span>':"");
+ homeGroups[t.cat].querySelector(".tool-grid").appendChild(a);t.card=a;
+});
+const aboutCard=document.getElementById("sec-about");
+/* move tools into their own pages, in registry order after home */
+tools.forEach(t=>{
+ const c=catById[t.cat];
+ const page=makePage(t.slug);
+ const bar=document.createElement("div");bar.className="page-bar";
+ bar.innerHTML='<nav class="crumb"><a href="#/" data-ui="home"></a><span aria-hidden="true">/</span><span data-cat-title></span></nav>'+
+  '<button type="button" class="copy-link">'+icon("copy",17)+'<span data-ui="copy"></span></button>';
+ page.appendChild(bar);
+ bar.querySelector(".copy-link").addEventListener("click",function(){
+  const url=location.href;const label=this.querySelector("[data-ui]");
+  const done=()=>{label.textContent=UI[english?"en":"ar"].copied;setTimeout(refreshLabels,1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(()=>{});
+ });
+ if(c.gate){const slot=document.createElement("div");slot.className="gate-slot";page.appendChild(slot);t.gateSlot=slot;}
+ const wrap=document.createElement("div");wrap.className="tool-page-card";
+ page.appendChild(wrap);wrap.appendChild(t.el);
+ t.el.classList.remove("card");t.page=page;
+});
+const aboutPage=makePage("about");
+aboutPage.innerHTML='<div class="page-bar"><nav class="crumb"><a href="#/" data-ui="home"></a><span aria-hidden="true">/</span><span data-ui="about"></span></nav></div>';
+aboutCard.classList.add("tool-page-card");aboutCard.classList.remove("card");aboutPage.appendChild(aboutCard);
+/* leftover empty gated sections hold only gate/intro state; keep them out of view */
+["sec-extra","sec-advanced","sec-username"].forEach(id=>{const s=document.getElementById(id);if(s)s.hidden=true});
+if(oldNav)oldNav.hidden=true;
+/* shared network-address field for split/VLSM pages (same node, value preserved) */
+const subnetLabel=document.getElementById("label"),subnetInput=document.getElementById("subnet");
+const subnetHome=document.createComment("subnet-home");
+subnetLabel.parentNode.insertBefore(subnetHome,subnetLabel);
+["subnet-split","vlsm-planner"].forEach(slug=>{
+ const slot=document.createElement("div");slot.className="shared-net";slot.dataset.netSlot=slug;
+ const card=toolBySlug[slug].el;card.insertBefore(slot,card.querySelector("label"));
+});
+function placeSubnet(slug){
+ const slot=document.querySelector('[data-net-slot="'+slug+'"]');
+ if(slot){slot.appendChild(subnetLabel);slot.appendChild(subnetInput);}
+ else{subnetHome.parentNode.insertBefore(subnetInput,subnetHome.nextSibling);subnetHome.parentNode.insertBefore(subnetLabel,subnetInput);}
+}
+/* sidebar + bottom nav */
+sidebar.innerHTML='<a class="brand" href="#/"><span class="brand-mark">'+icon("network",21)+'</span><span><b>NEXUS-NET</b><small data-ui="brandSub"></small></span></a>'+
+ '<a class="side-home" href="#/" data-route="home">'+icon("home",20)+'<span data-ui="home"></span></a>';
+CATS.forEach(c=>{
+ const g=document.createElement("div");g.className="side-group";
+ g.innerHTML='<h2>'+icon(c.icon,15)+'<span data-cat-title data-cat="'+c.id+'"></span></h2>';
+ tools.filter(t=>t.cat===c.id).forEach(t=>{
+  const a=document.createElement("a");a.className="side-link";a.href="#/tool/"+t.slug;a.dataset.route=t.slug;
+  a.innerHTML=icon(c.icon,18)+'<span data-tool-title data-slug="'+t.slug+'"></span>'+(c.gate?'<span class="lock">'+icon("lock",14)+'</span>':"");
+  g.appendChild(a);
+ });
+ sidebar.appendChild(g);
+});
+const aboutGroup=document.createElement("div");aboutGroup.className="side-group";
+aboutGroup.innerHTML='<a class="side-link" href="#/about" data-route="about">'+icon("about",18)+'<span data-ui="about"></span></a>';
+sidebar.appendChild(aboutGroup);
+bottom.innerHTML=
+ '<a href="#/" data-bottom="home">'+icon("home",22)+'<span data-ui="home"></span></a>'+
+ '<a href="#/tool/subnet-calculator" data-bottom="network">'+icon("network",22)+'<span data-ui="net"></span></a>'+
+ '<a href="#/tool/image-info" data-bottom="image">'+icon("image",22)+'<span data-ui="photo"></span></a>'+
+ '<a href="#/tool/strip-exif" data-bottom="extra">'+icon("extra",22)+'<span data-ui="privacy"></span></a>'+
+ '<button type="button" data-bottom-menu>'+icon("menu",22)+'<span data-ui="menu"></span></button>';
+bottom.querySelector("[data-bottom-menu]").addEventListener("click",()=>setDrawer(true));
+sidebar.addEventListener("click",e=>{if(e.target.closest("a"))setDrawer(false)});
+
+/* labels (Arabic/English) */
+function refreshLabels(){
+ const L=UI[english?"en":"ar"];
+ document.querySelectorAll("[data-ui]").forEach(el=>{if(L[el.dataset.ui])el.textContent=L[el.dataset.ui]});
+ menuBtn.setAttribute("aria-label",L.menu);
+ sidebar.setAttribute("aria-label",L.menu);
+ tools.forEach(t=>{
+  const title=titleOf(t.el);
+  t.card.querySelector("[data-tool-title]").textContent=title;
+  t.card.querySelector("[data-tool-desc]").textContent=english?t.enD:t.arD;
+  t.card.dataset.search=(t.slug+" "+title+" "+t.arD+" "+t.enD+" "+t.kw+" "+catById[t.cat].ar+" "+catById[t.cat].en).toLowerCase();
+  const side=sidebar.querySelector('[data-slug="'+t.slug+'"]');if(side)side.textContent=title;
+  const crumb=t.page.querySelector("[data-cat-title]");if(crumb)crumb.textContent=english?catById[t.cat].en:catById[t.cat].ar;
+ });
+ CATS.forEach(c=>{
+  const g=homeGroups[c.id];
+  g.querySelector("[data-cat-title]").textContent=english?c.en:c.ar;
+  g.querySelector("[data-cat-desc]").textContent=english?c.enD:c.arD;
+  const side=sidebar.querySelector('[data-cat="'+c.id+'"]');if(side)side.textContent=english?c.en:c.ar;
+ });
+ applySearch(document.getElementById("toolSearch").value,true);
+}
+/* home search filters tool cards (all tools; gated ones stay gated) */
+function applySearch(query,silent){
+ const q=(query||"").trim().toLowerCase();let shown=0;
+ tools.forEach(t=>{const m=!q||t.card.dataset.search.includes(q);t.card.hidden=!m;if(m)shown++});
+ CATS.forEach(c=>{const g=homeGroups[c.id];
+  g.hidden=![...g.querySelectorAll(".tool-card")].some(a=>!a.hidden);});
+ noResults.hidden=shown>0;noResults.textContent=UI[english?"en":"ar"].noResults;
+ const status=document.getElementById("toolSearchStatus");
+ if(status&&!silent)status.textContent=q?UI[english?"en":"ar"].match(shown):"";
+ if(status&&silent&&q)status.textContent=UI[english?"en":"ar"].match(shown);
+ return shown;
+}
+window.__homeSearch=applySearch;
+document.getElementById("toolSearch").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){const first=tools.find(t=>!t.card.hidden);if(first)location.hash="#/tool/"+first.slug;}
+});
+/* gates: intro + terms move into the open gated page; tool stays hidden until consent */
+function refreshGate(t){
+ const c=catById[t.cat];if(!c.gate)return;
+ const unlocked=!document.getElementById(c.box).hidden;
+ const gate=document.getElementById(c.gate);
+ const intro=[...document.querySelectorAll(c.introSel)];
+ if(unlocked){t.el.hidden=false;intro.forEach(el=>el.hidden=true);}
+ else{
+  t.el.hidden=true;
+  intro.forEach(el=>{el.hidden=false;t.gateSlot.appendChild(el)});
+  t.gateSlot.appendChild(gate);
+ }
+}
+CATS.filter(c=>c.gate).forEach(c=>{
+ document.getElementById(c.unlock).addEventListener("click",()=>{
+  tools.filter(t=>t.cat===c.id).forEach(refreshGate);
+ });
+});
+/* router */
+let current=null;
+function route(){
+ let hash=location.hash.replace(/^#/,"");
+ let key="home";
+ if(hash===""||hash==="/"||hash==="/home")key="home";
+ else if(hash==="/about"||hash==="about")key="about";
+ else if(hash.indexOf("/tool/")===0&&toolBySlug[hash.slice(6)])key=hash.slice(6);
+ else if(Object.prototype.hasOwnProperty.call(LEGACY,hash)){key=LEGACY[hash]||"home";
+  history.replaceState(null,"",key==="home"?"#/":key==="about"?"#/about":"#/tool/"+key);}
+ else key="home";
+ Object.keys(pages).forEach(k=>{pages[k].hidden=k!==key});
+ const t=toolBySlug[key];
+ if(t)refreshGate(t);
+ placeSubnet(key);
+ sidebar.querySelectorAll("[data-route]").forEach(a=>{
+  if(a.dataset.route===key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ const bottomKey=key==="home"?"home":t?(t.cat==="network"||t.cat==="risk"?"network":t.cat==="image"||t.cat==="advanced"?"image":"extra"):null;
+ bottom.querySelectorAll("[data-bottom]").forEach(a=>{
+  if(a.dataset.bottom===bottomKey)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ const L=UI[english?"en":"ar"];
+ document.title=key==="home"?"NEXUS-NET":key==="about"?L.about+" · NEXUS-NET":titleOf(t.el)+" · NEXUS-NET";
+ if(current!==key){window.scrollTo(0,0);current=key;}
+ if(key==="photo-map"&&typeof photoMapObj!=="undefined"&&photoMapObj)
+  setTimeout(()=>{try{photoMapObj.invalidateSize()}catch(e){}},60);
+ setDrawer(false);
+}
+window.addEventListener("hashchange",route);
+document.getElementById("lang").addEventListener("click",()=>{refreshLabels();route()});
+refreshLabels();
+route();
+})();
 
 </script>
 </body>
