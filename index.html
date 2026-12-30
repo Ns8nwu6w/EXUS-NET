@@ -714,10 +714,11 @@ input[type=checkbox]{accent-color:#fff}
 
 <div class="tool" id="pt-grade">
 <h4 data-pt="t3">3) درجة أمان موقعك: ترويسات وشهادة وكوكيز</h4>
-<p class="warn" data-pt="t3d">لموقعك أنت فقط. المتصفح يقرأ جزءًا من الترويسات فقط عند سماح الموقع، فالنتيجة جزئية بصدق. الدرجة الكاملة مع الشهادة والكوكيز في سطر الأوامر: nexus --site-grade URL --i-own-this-target</p>
+<p class="warn" data-pt="t3d">لموقعك أنت فقط. إفصاح قبل الضغط: سيُرسل اسم مضيف موقعك إلى Mozilla Observatory لدرجته واختباراته، ورابط صفحته الرئيسة دون أي استعلام إلى HackerTarget لترويساته الخام، وسيصل عنوان IP جهازك إلى الخدمتين كأي طلب ويب. لا تُرسل ملفات ولا أسرار ولا كلمات مرور. حدود الخدمتين: فحص موزيلا واحد لكل مضيف كل دقيقة تقريبًا، وHackerTarget نحو 50 فحصًا يوميًا لكل IP. الشهادة والكوكيز كاملة في سطر الأوامر: nexus --site-grade URL --i-own-this-target</p>
 <label data-pt="site2" for="ptGradeUrl">رابط موقعك</label>
 <input id="ptGradeUrl" dir="ltr" spellcheck="false" placeholder="https://example.com">
-<div class="actions"><button id="ptGradeBtn" data-pt="t3btn">حساب درجة أمان موقعي</button></div>
+<label class="agree"><input type="checkbox" id="ptGradeConsent"><span data-pt="gconsent">أقرّ أن الموقع ملكي أو لديّ إذن مكتوب بفحصه، وأوافق على إرسال اسم مضيفه إلى Mozilla ورابطه إلى HackerTarget كما في الإفصاح أعلاه.</span></label>
+<div class="actions"><button id="ptGradeBtn" data-pt="t3btn" disabled>حساب درجة أمان موقعي</button></div>
 <div id="ptGradeResult" aria-live="polite"></div>
 </div>
 
@@ -776,10 +777,11 @@ input[type=checkbox]{accent-color:#fff}
 
 <div class="tool" id="pt-report">
 <h4 data-pt="t10">10) تقرير اختبار موقعك</h4>
-<p class="warn" data-pt="t10d">لموقعك أنت فقط. يجمع فحوص الملفات المكشوفة ودرجة الأمان ومنافذ الويب بدرجات خطورة وإصلاحات، مع تصدير Markdown. حدود المتصفح كما في أدواتها، والتقرير الكامل في سطر الأوامر: nexus --pentest-report URL --i-own-this-target</p>
+<p class="warn" data-pt="t10d">لموقعك أنت فقط. يجمع فحوص الملفات المكشوفة ودرجة الأمان ومنافذ الويب بدرجات خطورة وإصلاحات، مع تصدير Markdown. إفصاح قبل الضغط: لدرجة الأمان سيُرسل اسم مضيف موقعك إلى Mozilla Observatory ورابط صفحته الرئيسة دون أي استعلام إلى HackerTarget، وسيصل عنوان IP جهازك إلى الخدمتين كأي طلب ويب، ولا تُرسل ملفات ولا أسرار. التقرير الكامل في سطر الأوامر: nexus --pentest-report URL --i-own-this-target</p>
 <label data-pt="site3" for="ptReportUrl">رابط موقعك</label>
 <input id="ptReportUrl" dir="ltr" spellcheck="false" placeholder="https://example.com">
-<div class="actions"><button id="ptReportBtn" data-pt="t10btn">إنشاء تقرير اختبار موقعي</button></div>
+<label class="agree"><input type="checkbox" id="ptReportConsent"><span data-pt="rconsent">أقرّ أن الموقع ملكي أو لديّ إذن مكتوب بفحصه، وأوافق على إرسال اسم مضيفه إلى Mozilla ورابطه إلى HackerTarget كما في الإفصاح أعلاه.</span></label>
+<div class="actions"><button id="ptReportBtn" data-pt="t10btn" disabled>إنشاء تقرير اختبار موقعي</button></div>
 <div id="ptReportResult" aria-live="polite"></div>
 </div>
 
@@ -795,14 +797,14 @@ input[type=checkbox]{accent-color:#fff}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 3.3.0 · Signature: SHA-256</p>
+<p>Version 3.4.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.3.0 -->
-<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.3.0 -->
-<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.3.0 -->
+<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.4.0 -->
+<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.4.0 -->
+<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.4.0 -->
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -3438,11 +3440,11 @@ function ntLoadQrLibs(){
  if(!ntQrLibsPromise){
   ntQrLibsPromise=(async()=>{
    if(typeof qrcode==="undefined"){
-    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.3.0");
-    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.3.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.4.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.4.0");
    }
    if(typeof jsQR==="undefined")
-    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.3.0");
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.4.0");
   })();
  }
  return ntQrLibsPromise;
@@ -3741,7 +3743,7 @@ async function runNtMediaFfmpeg(){
 /* 11) Post-quantum encryption (typage, bundled locally, lazy-loaded) */
 let ntPqPromise=null;
 function ntLoadPq(){
- if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.3.0").then(()=>window.age);
+ if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.4.0").then(()=>window.age);
  return ntPqPromise;
 }
 async function runNtPqGen(){
@@ -3898,7 +3900,8 @@ const PT_EN={
  t2d:"Your site only. Sequential HEAD requests with delays check whether sensitive paths like .env, .git and backups exist — existence alerts only, file contents are never downloaded. If the browser cannot read the status the result is 'inconclusive'; the full check is in the CLI: nexus --exposed-files URL --i-own-this-target",
  site:"Your site URL",t2btn:"Check my site for exposed files",
  t3:"3) Your site's security grade: headers, certificate, cookies",
- t3d:"Your site only. The browser reads only part of the headers when the site allows it, so this result is honestly partial. The full grade with certificate and cookies is in the CLI: nexus --site-grade URL --i-own-this-target",
+ t3d:"Your site only. Disclosure before you tap: your site hostname is sent to Mozilla Observatory for its grade and tests, and its home-page URL with no query string to HackerTarget for raw headers; your device IP reaches both services like any web request. No files, secrets, or passwords are sent. Service limits: about one Mozilla scan per host per minute, and about 50 HackerTarget checks per day per IP. Full certificate and cookies are in the CLI: nexus --site-grade URL --i-own-this-target",
+ gconsent:"I declare this site is mine or I have written permission to check it, and I agree to sending its hostname to Mozilla and its URL to HackerTarget as disclosed above.",
  site2:"Your site URL",t3btn:"Grade my site's security",
  t4:"4) Subdomain at takeover risk",
  t4d:"Your subdomain only. Disclosure: the name is sent to Cloudflare DNS-over-HTTPS to read its CNAME; the subdomain itself is not contacted. Alert only if it points to a claimable service that no longer resolves — nothing is ever claimed. CLI: nexus --takeover-check HOST --i-own-this-target",
@@ -3919,7 +3922,8 @@ const PT_EN={
  t9:"9) Analyse your local network",
  t9d:"Your private network only. Browsers cannot scan your LAN, so this is CLI-only, honestly: nexus --lan-analysis 192.168.1.0/24 --i-own-this-target — finds hosts, open ports and weak services on RFC1918 private networks only, capped at /24.",
  t10:"10) Your site self-test report",
- t10d:"Your site only. Combines exposed-file, security-grade and web-port checks with severities and fixes, with Markdown export. Browser limits as at each tool; the full report is in the CLI: nexus --pentest-report URL --i-own-this-target",
+ t10d:"Your site only. Combines exposed-file, security-grade and web-port checks with severities and fixes, with Markdown export. Disclosure before you tap: for the grade, your hostname is sent to Mozilla Observatory and its home-page URL with no query string to HackerTarget, and your device IP reaches both like any web request; no files or secrets are sent. The full report is in the CLI: nexus --pentest-report URL --i-own-this-target",
+ rconsent:"I declare this site is mine or I have written permission to check it, and I agree to sending its hostname to Mozilla and its URL to HackerTarget as disclosed above.",
  site3:"Your site URL",t10btn:"Build my site self-test report"
 };
 const PT_TERMS={
@@ -3927,14 +3931,14 @@ const PT_TERMS={
  "المسؤولية القانونية كاملة عليك وحدك عن كل فحص تجريه وكيفية استخدام نتائجه، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.",
  "حدود صارمة داخل الأدوات: قوائم منافذ صغيرة، طلبات متتابعة بمهلات، وطلبات HEAD فقط للملفات المكشوفة دون تنزيل محتواها أبدًا، حتى لا يتحول الفحص إلى إغراق أو ضرر.",
  "ممنوع تمامًا: استغلال الثغرات فعليًا، تخمين كلمات المرور على أي حساب، تجاوز الحماية أو الكابتشا أو جدران تسجيل الدخول، الاستيلاء على نطاق فرعي، إرسال تصيد لأي شخص، وجمع بيانات خاصة عن أي شخص.",
- "المعالجة محلية قدر الإمكان. الإرسالات المعلنة بضغطك فقط: طلبات فحص إلى موقعك أنت، واسم نطاقك الفرعي إلى Cloudflare DNS، وبصمة جزئية من كلمة مرورك إلى خدمة التسريبات إن اخترت ذلك.",
- "النتائج دفاعية إرشادية بحدود مكتوبة: المتصفح لا يفحص منافذ خام ولا يقرأ كل الترويسات، و«غير مؤكد» ليس «آمنًا»، وغياب النتائج لا يضمن سلامة موقعك."],
+ "المعالجة محلية قدر الإمكان. الإرسالات المعلنة بضغطك وموافقتك فقط: طلبات فحص إلى موقعك أنت، واسم نطاقك الفرعي إلى Cloudflare DNS، وبصمة جزئية من كلمة مرورك إلى خدمة التسريبات إن اخترت ذلك، واسم مضيف موقعك إلى Mozilla Observatory ورابط صفحته الرئيسة دون استعلام إلى HackerTarget لدرجة أمانه وترويساته، مع وصول عنوان IP جهازك إلى تلك الخدمات كأي طلب ويب، ودون أي ملفات أو أسرار.",
+ "النتائج دفاعية إرشادية بحدود مكتوبة: المتصفح لا يفحص منافذ خام، ودرجة الأمان من Mozilla والترويسات من HackerTarget بحدود خدمتيهما وقد تفشل إحداهما فتظهر نتيجة الأخرى وسبب الفشل، و«غير مؤكد» ليس «آمنًا»، وغياب النتائج لا يضمن سلامة موقعك."],
  en:["Ownership declaration is mandatory: check only a site, network, account or files you own, or have explicit written permission to test. Testing others' systems is strictly prohibited and may be a crime where you live.",
  "You alone bear full legal responsibility for every check you run and how you use its results; the tool's author is not responsible for misuse.",
  "Strict built-in limits: small port lists, sequential requests with delays, and HEAD-only probes for exposed files that never download contents, so checks never become flooding or harm.",
  "Strictly prohibited: actually exploiting vulnerabilities, guessing passwords on any account, bypassing protection, captchas or login walls, claiming a subdomain, sending phishing to anyone, and collecting anyone's private data.",
- "Processing is local wherever possible. Disclosed sends, on your tap only: check requests to your own site, your subdomain name to Cloudflare DNS, and a partial password hash to the breach service if you choose it.",
- "Results are defensive guidance with stated limits: browsers cannot scan raw ports or read all headers, 'inconclusive' is not 'safe', and no findings does not guarantee your site is secure."]
+ "Processing is local wherever possible. Disclosed sends, on your tap and consent only: check requests to your own site, your subdomain name to Cloudflare DNS, a partial password hash to the breach service if you choose it, and your hostname to Mozilla Observatory plus its home-page URL with no query string to HackerTarget for its security grade and headers, with your device IP reaching those services like any web request, and no files or secrets.",
+ "Results are defensive guidance with stated limits: browsers cannot scan raw ports, the security grade comes from Mozilla and headers from HackerTarget within their service limits and either may fail, showing the other result and the failure reason; 'inconclusive' is not 'safe', and no findings does not guarantee your site is secure."]
 };
 const PT_AR={};
 function renderPtLabels(){
@@ -4013,32 +4017,90 @@ async function runPtExposed(){
  if(!res){out.innerHTML=`<p class="warn">${english?"Enter your site URL.":"أدخل رابط موقعك."}</p>`;return}
  out.innerHTML=ptRows(res.rows)+`<p><small>${english?"HEAD requests only; contents were never downloaded. 'Inconclusive' usually means the browser was blocked from reading the status — run the CLI check for certainty.":"طلبات HEAD فقط، ولم يُنزّل محتوى أبدًا. «غير مؤكد» يعني غالبًا أن المتصفح مُنع من قراءة الحالة، فشغّل فحص سطر الأوامر لليقين."}</small></p>`;
 }
-/* 3) partial header grade in browser */
+/* 3) site grade: Mozilla Observatory grade + HackerTarget raw headers.
+   Disclosed external sends on explicit consent only: hostname to Mozilla,
+   home-page URL (no query/fragment/credentials) to HackerTarget.  Either
+   service may fail; the other result is shown honestly with the reason. */
 const PT_HEADERS=["strict-transport-security","content-security-policy","x-content-type-options","x-frame-options","referrer-policy","permissions-policy"];
-async function ptGrade(baseRaw){
- const u=ptUrl(baseRaw);if(!u)return null;
- let headers=null,status=null;
- try{
-  const r=await ptFetch(u.origin+"/",{cache:"no-store"},8000);
-  status=r.status;headers=r.headers;
- }catch(e){}
- if(!headers)return {readable:false,rows:[],score:null,findings:[]};
- const rows=[];const findings=[];let score=100;
- const weights={"strict-transport-security":18,"content-security-policy":18,"x-content-type-options":10,"x-frame-options":10,"referrer-policy":5,"permissions-policy":5};
- for(const h of PT_HEADERS){
-  const present=headers.has(h)||(h==="x-frame-options"&&(headers.get("content-security-policy")||"").includes("frame-ancestors"));
-  rows.push([h,present?(english?"present":"موجود"):(english?"missing or hidden from browser":"مفقود أو مخفي عن المتصفح")]);
-  if(!present){score-=weights[h];findings.push({severity:weights[h]>=18?"high":weights[h]>=10?"medium":"low",issue:(english?"Missing ":"مفقود: ")+h,fix:english?"Add the "+h+" header.":"أضف ترويسة "+h+"."})}
+function ptGradeTarget(raw){
+ const u=ptUrl(raw);if(!u)return null;
+ if(u.username||u.password)return {error:english?"Remove any username/password from the URL; never send credentials.":"احذف أي اسم مستخدم أو كلمة مرور من الرابط، ولا تُرسل بيانات اعتماد أبدًا."};
+ const host=u.hostname.toLowerCase();
+ if(host==="localhost"||host.endsWith(".local")||/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.)/.test(host)||host==="::1")
+  return {error:english?"External services cannot check a local/private address; use the CLI grade for it.":"الخدمات الخارجية لا تستطيع فحص عنوان محلي أو خاص، فاستخدم درجة سطر الأوامر له."};
+ return {url:u,host,home:u.origin+u.pathname};
+}
+async function ptObservatory(host){
+ const r=await ptFetch("https://observatory-api.mdn.mozilla.net/api/v2/scan?host="+encodeURIComponent(host),
+  {method:"POST",headers:{accept:"application/json"}},30000);
+ let data=null;try{data=await r.json()}catch(e){}
+ if(!r.ok||!data||data.error||!data.grade)
+  throw new Error("Mozilla Observatory: HTTP "+r.status+((data&&data.error)?" — "+data.error:""));
+ return data;
+}
+async function ptHackerTarget(home){
+ const r=await ptFetch("https://api.hackertarget.com/httpheaders/?q="+encodeURIComponent(home),{},20000);
+ const text=await r.text();
+ if(!r.ok||!/^HTTP\//m.test(text)||/API count exceeded|error/i.test(text.slice(0,200)))
+  throw new Error("HackerTarget: HTTP "+r.status+" — "+text.trim().slice(0,140));
+ /* last response block in a redirect chain is the final page */
+ const blocks=text.split(/\r?\n\r?\n(?=HTTP\/)/);
+ const last=blocks[blocks.length-1];
+ const headers={};let status=null;
+ for(const line of last.split(/\r?\n/)){
+  const sm=line.match(/^HTTP\/[\d.]+\s+(\d{3})/);if(sm)status=Number(sm[1]);
+  const i=line.indexOf(":");if(i>0)headers[line.slice(0,i).trim().toLowerCase()]=line.slice(i+1).trim();
  }
- return {readable:true,status,rows,score:Math.max(0,score),findings};
+ return {headers,status,raw:last.trim()};
+}
+async function ptGrade(baseRaw){
+ const t=ptGradeTarget(baseRaw);if(!t)return null;
+ if(t.error)return {error:t.error,rows:[],findings:[]};
+ const [obs,ht]=await Promise.allSettled([ptObservatory(t.host),ptHackerTarget(t.home)]);
+ const rows=[];const findings=[];const failures=[];
+ let grade=null,score=null,tests=null,detailsUrl=null,localScore=null,status=null;
+ if(obs.status==="fulfilled"){
+  grade=obs.value.grade;score=obs.value.score;detailsUrl=obs.value.details_url||null;
+  tests={passed:obs.value.tests_passed,failed:obs.value.tests_failed,quantity:obs.value.tests_quantity};
+  rows.push([english?"Mozilla Observatory grade":"درجة Mozilla Observatory",
+   grade+" · "+score+"/100 · "+(english?"tests passed ":"اختبارات ناجحة ")+tests.passed+"/"+tests.quantity]);
+ }else failures.push(String(obs.reason&&obs.reason.message||obs.reason));
+ if(ht.status==="fulfilled"){
+  status=ht.value.status;const headers=ht.value.headers;localScore=100;
+  const weights={"strict-transport-security":18,"content-security-policy":18,"x-content-type-options":10,"x-frame-options":10,"referrer-policy":5,"permissions-policy":5};
+  for(const h of PT_HEADERS){
+   const present=h in headers||(h==="x-frame-options"&&(headers["content-security-policy"]||"").includes("frame-ancestors"));
+   rows.push([h,present?(english?"present":"موجود"):(english?"missing":"مفقود")]);
+   if(!present){localScore-=weights[h];
+    findings.push({severity:weights[h]>=18?"high":weights[h]>=10?"medium":"low",
+     issue:(english?"Missing ":"مفقود: ")+h,
+     fix:english?"Add the "+h+" header.":"أضف ترويسة "+h+"."})}
+  }
+  localScore=Math.max(0,localScore);
+  rows.push([english?"Local header detail score":"درجة تفاصيل الترويسات المحلية",localScore+"/100 · HTTP "+status]);
+ }else failures.push(String(ht.reason&&ht.reason.message||ht.reason));
+ return {readable:obs.status==="fulfilled"||ht.status==="fulfilled",
+  grade,score,tests,detailsUrl,localScore,status,rows,findings,failures,host:t.host};
 }
 async function runPtGrade(){
  const out=document.getElementById("ptGradeResult");if(!ptGuard(out))return;
+ const consent=document.getElementById("ptGradeConsent");
+ if(!consent||!consent.checked){
+  out.innerHTML=`<p class="warn">${english?"Agree to the disclosure and ownership declaration above first; nothing was sent.":"وافق على الإفصاح وإقرار الملكية أعلاه أولًا، ولم يُرسل شيء."}</p>`;return}
+ out.innerHTML=`<p>${english?"Checking with Mozilla Observatory and HackerTarget…":"جارٍ الفحص عند Mozilla Observatory وHackerTarget…"}</p>`;
  const res=await ptGrade(document.getElementById("ptGradeUrl").value);
  if(!res){out.innerHTML=`<p class="warn">${english?"Enter your site URL.":"أدخل رابط موقعك."}</p>`;return}
- if(!res.readable){out.innerHTML=`<p class="warn">${english?"The browser could not read your site's headers (cross-origin limits). Full grade: nexus --site-grade URL --i-own-this-target":"لم يستطع المتصفح قراءة ترويسات موقعك (قيود النطاقات). الدرجة الكاملة: nexus --site-grade URL --i-own-this-target"}</p>`;return}
- out.innerHTML=`<p class="ok">${english?"Partial browser score":"درجة متصفح جزئية"}: ${res.score}/100 · HTTP ${res.status}</p>`+ptRows(res.rows)
-  +`<p><small>${english?"Browsers hide some headers cross-origin; certificate and cookies are CLI-only.":"المتصفح يخفي بعض الترويسات عبر النطاقات، والشهادة والكوكيز في سطر الأوامر فقط."}</small></p>`;
+ if(res.error){out.innerHTML=`<p class="warn">${esc(res.error)}</p>`;return}
+ if(!res.readable){
+  out.innerHTML=`<p class="warn">${english?"Both services failed; no result was invented.":"فشلت الخدمتان معًا، ولم تُختلق نتيجة."}</p>`
+   +ptRows(res.failures.map(f=>[english?"Failure reason":"سبب الفشل",f]))
+   +`<p><small>${english?"Wait a minute (service limits) and retry, or use the CLI: nexus --site-grade URL --i-own-this-target":"انتظر دقيقة لحدود الخدمتين وأعد المحاولة، أو استخدم سطر الأوامر: nexus --site-grade URL --i-own-this-target"}</small></p>`;return}
+ out.innerHTML=(res.grade?`<p class="ok">${english?"Mozilla Observatory grade":"درجة Mozilla Observatory"}: ${esc(res.grade)} · ${res.score}/100</p>`:"")
+  +ptRows(res.rows)
+  +(res.failures.length?`<p class="warn">${english?"One service failed; showing the other result honestly.":"فشلت خدمة واحدة، وتظهر نتيجة الأخرى بصدق."}</p>`
+    +ptRows(res.failures.map(f=>[english?"Failure reason":"سبب الفشل",f])):"")
+  +(res.detailsUrl?`<p><a href="${esc(res.detailsUrl)}" target="_blank" rel="noopener noreferrer">${english?"Full Mozilla Observatory details":"تفاصيل Mozilla Observatory الكاملة"}</a></p>`:"")
+  +`<p><small>${english?"Mozilla grades the host; HackerTarget fetched the home-page headers and details were scored locally. Certificate and cookies in full are CLI-only.":"موزيلا تدرّج المضيف، وHackerTarget جلب ترويسات الصفحة الرئيسة وحُسبت التفاصيل محليًا. الشهادة والكوكيز كاملة في سطر الأوامر فقط."}</small></p>`;
 }
 /* 4) subdomain takeover alert via DoH */
 const PT_TAKEOVER={"github.io":"GitHub Pages","herokuapp.com":"Heroku","s3.amazonaws.com":"Amazon S3","azurewebsites.net":"Azure","cloudfront.net":"CloudFront","fastly.net":"Fastly","pantheonsite.io":"Pantheon","wpengine.com":"WP Engine","ghost.io":"Ghost","surge.sh":"Surge","bitbucket.io":"Bitbucket","gitlab.io":"GitLab Pages","netlify.app":"Netlify","vercel.app":"Vercel","readthedocs.io":"Read the Docs"};
@@ -4186,6 +4248,9 @@ async function runPtSecret(){
 /* 10) combined report with Markdown export */
 async function runPtReport(){
  const out=document.getElementById("ptReportResult");if(!ptGuard(out))return;
+ const consent=document.getElementById("ptReportConsent");
+ if(!consent||!consent.checked){
+  out.innerHTML=`<p class="warn">${english?"Agree to the disclosure and ownership declaration above first; nothing was sent.":"وافق على الإفصاح وإقرار الملكية أعلاه أولًا، ولم يُرسل شيء."}</p>`;return}
  const raw=document.getElementById("ptReportUrl").value;
  const u=ptUrl(raw);
  if(!u){out.innerHTML=`<p class="warn">${english?"Enter your site URL.":"أدخل رابط موقعك."}</p>`;return}
@@ -4202,7 +4267,9 @@ async function runPtReport(){
  const order={critical:0,high:1,medium:2,low:3};
  findings.sort((a,b)=>order[a.severity]-order[b.severity]);
  const lines=[`# ${english?"Self-test report":"تقرير اختبار موقعك"} — ${u.hostname}`,"",
-  grade&&grade.readable?`${english?"Partial browser score":"درجة متصفح جزئية"}: ${grade.score}/100`:(english?"Headers unreadable in browser; CLI grade required.":"الترويسات غير مقروءة في المتصفح، ودرجة سطر الأوامر لازمة."),
+  grade&&grade.grade?`Mozilla Observatory: ${grade.grade} · ${grade.score}/100`:(english?"Mozilla Observatory grade unavailable.":"درجة Mozilla Observatory غير متاحة."),
+  grade&&grade.localScore!==null&&grade.localScore!==undefined?`${english?"Local header detail score (HackerTarget headers)":"درجة تفاصيل الترويسات المحلية (ترويسات HackerTarget)"}: ${grade.localScore}/100`:(english?"HackerTarget headers unavailable.":"ترويسات HackerTarget غير متاحة."),
+  ...(grade&&grade.failures?grade.failures.map(f=>"- "+(english?"Service failure: ":"فشل خدمة: ")+f):[]),
   "","## "+(english?"Findings":"النتائج"),""];
  if(findings.length)for(const f of findings){lines.push(`- **${f.severity.toUpperCase()}** ${f.issue}`);lines.push(`  - ${english?"Fix":"الإصلاح"}: ${f.fix}`)}
  else lines.push("- "+(english?"No findings from these browser checks. This is not a guarantee of security.":"لا نتائج من فحوص المتصفح هذه. وهذا ليس ضمان أمان."));
@@ -4210,7 +4277,9 @@ async function runPtReport(){
  for(const r of ports||[])lines.push(`- ${r[0]}: ${r[1]}`);
  lines.push("",english?"Generated by EXUS-NET authorised self-testing. Test only systems you own or have written permission to test.":"أُنشئ بأدوات EXUS-NET لاختبار أنظمتك. اختبر فقط أنظمة تملكها أو لديك إذن مكتوب باختبارها.");
  const md=lines.join("\n");
- out.innerHTML=(findings.length?ptRows(findings.map(f=>[f.severity.toUpperCase(),f.issue+" — "+f.fix]))
+ out.innerHTML=((grade&&grade.grade)?`<p class="ok">Mozilla Observatory: ${esc(grade.grade)} · ${grade.score}/100</p>`:"")
+  +((grade&&grade.failures&&grade.failures.length)?ptRows(grade.failures.map(f=>[english?"Service failure":"فشل خدمة",f])):"")
+  +(findings.length?ptRows(findings.map(f=>[f.severity.toUpperCase(),f.issue+" — "+f.fix]))
    :`<p class="ok">${english?"No findings from these browser checks. This is not a guarantee of security.":"لا نتائج من فحوص المتصفح هذه. وهذا ليس ضمان أمان."}</p>`)
   +`<div class="actions"><button type="button" id="ptReportDl">${english?"Export report (Markdown)":"تصدير التقرير (Markdown)"}</button></div>`
   +`<p><small>${english?"Full report: nexus --pentest-report URL --i-own-this-target":"التقرير الكامل: nexus --pentest-report URL --i-own-this-target"}</small></p>`;
@@ -4222,6 +4291,11 @@ async function runPtReport(){
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
  });
 }
+/* explicit per-tool consent enables the external-send buttons */
+[["ptGradeConsent","ptGradeBtn"],["ptReportConsent","ptReportBtn"]].forEach(([cid,bid])=>{
+ const c=document.getElementById(cid),b=document.getElementById(bid);
+ if(c&&b){b.disabled=!c.checked;c.addEventListener("change",()=>{b.disabled=!c.checked})}
+});
 /* gate: ownership declaration AND terms, both required */
 const ptOwn=document.getElementById("ptOwn");
 const ptAgree=document.getElementById("ptAgree");
@@ -4317,7 +4391,7 @@ const TOOLS=[
  ["media-convert","newtools","newtools:9","تحويل صوت وفيديو محليًا، وffmpeg.wasm بموافقة منفصلة وإفصاح.","Convert audio and video locally; ffmpeg.wasm only with separate disclosed consent.","تحويل صوت فيديو ffmpeg convert mp3 mp4 wav webm"],
  ["own-port-scan","pentest","pentest:0","منافذ ويب موقعك من المتصفح، والفحص الفعلي مع البانرات في سطر الأوامر.","Your site's web ports from the browser; real scan with banners in the CLI.","منافذ فحص port scan banner nmap"],
  ["exposed-files","pentest","pentest:1","وجود .env و.git ونسخ احتياطية في موقعك، تنبيه فقط دون تنزيل محتوى.","Existence of .env, .git and backups on your site; alerts only, no contents downloaded.","ملفات مكشوفة env git backup exposed"],
- ["site-grade","pentest","pentest:2","درجة أمان موقعك من الترويسات، والكاملة مع الشهادة والكوكيز في سطر الأوامر.","Your site's header security grade; full grade with certificate and cookies in the CLI.","درجة أمان ترويسات شهادة كوكيز grade headers tls cookies"],
+ ["site-grade","pentest","pentest:2","درجة أمان موقعك من Mozilla Observatory وترويسات HackerTarget بإفصاح وموافقة، والشهادة والكوكيز كاملة في سطر الأوامر.","Your site grade from Mozilla Observatory and HackerTarget headers with disclosure and consent; full certificate and cookies in the CLI.","درجة أمان ترويسات شهادة كوكيز موزيلا grade headers tls cookies observatory hackertarget"],
  ["subdomain-takeover","pentest","pentest:3","تنبيه إن كان نطاقك الفرعي يشير لخدمة معلقة قابلة للمطالبة.","Alert if your subdomain points to a dangling claimable service.","استيلاء نطاق فرعي takeover dangling cname"],
  ["password-audit","pentest","pentest:4","تدقيق كلمتك أنت محليًا ضد الشائعة والأنماط والتسريبات ببصمة جزئية.","Audit your own password locally against common lists, patterns and breaches by partial hash.","تدقيق كلمة مرور audit password breach"],
  ["account-exposure","pentest","pentest:5","قائمة فحص حساباتك: اسم مستخدم وبريد وكلمات وأسرار.","Your account checklist: username, email, passwords and secrets.","حسابات مكشوف exposure accounts osint"],
@@ -4805,13 +4879,13 @@ function loadLib(src,isCss){if(loadedLibs[src])return loadedLibs[src];
   document.head.appendChild(el)});
  return loadedLibs[src]}
 const LIB_FOR={
- "image-info":["vendor/exifr/full.umd.js?v=3.3.0"],
- "strip-exif":["vendor/exifr/full.umd.js?v=3.3.0"],
- "edit-hints":["vendor/exifr/full.umd.js?v=3.3.0"],
- "photo-map":["vendor/leaflet/leaflet.css?v=3.3.0|css","vendor/leaflet/leaflet.js?v=3.3.0","vendor/exifr/full.umd.js?v=3.3.0"],
- "sun-shadow":["vendor/suncalc/suncalc.js?v=3.3.0","vendor/exifr/full.umd.js?v=3.3.0"],
- "deep-metadata":["vendor/exifr/full.umd.js?v=3.3.0"],
- "ai-image-hints":["vendor/exifr/full.umd.js?v=3.3.0"]
+ "image-info":["vendor/exifr/full.umd.js?v=3.4.0"],
+ "strip-exif":["vendor/exifr/full.umd.js?v=3.4.0"],
+ "edit-hints":["vendor/exifr/full.umd.js?v=3.4.0"],
+ "photo-map":["vendor/leaflet/leaflet.css?v=3.4.0|css","vendor/leaflet/leaflet.js?v=3.4.0","vendor/exifr/full.umd.js?v=3.4.0"],
+ "sun-shadow":["vendor/suncalc/suncalc.js?v=3.4.0","vendor/exifr/full.umd.js?v=3.4.0"],
+ "deep-metadata":["vendor/exifr/full.umd.js?v=3.4.0"],
+ "ai-image-hints":["vendor/exifr/full.umd.js?v=3.4.0"]
 };
 function lazyFor(slug){(LIB_FOR[slug]||[]).forEach(s=>{const css=s.endsWith("|css");
  loadLib(css?s.slice(0,-4):s,css).catch(()=>{})})}
@@ -4893,10 +4967,10 @@ function renderExtraPages(){
   "<li>Losing an encryption key or password means losing the encrypted file forever; keep them somewhere safe.</li></ul>");
  privacyPage.innerHTML=pageShell(L().privacy,ar?
   "<p><strong>ما يبقى في جهازك:</strong> صورك وملفاتك وفيديوهاتك ومستنداتك وكلمات مرورك ومفاتيحك تُعالج محليًا في متصفحك ولا تُرفع إلى أي خادم. المفضلة والأخيرة والإعدادات والسجل الاختياري محفوظة في متصفحك فقط ويمكن مسحها من الإعدادات.</p>"+
-  "<p><strong>ما يُرسل وبضغطك وإفصاح فقط:</strong> اسم المستخدم أو البريد أو النطاق أو عنوان الإنترنت أو الإحداثيات إلى الخدمات المعلنة عند كل أداة، وأول 5 خانات من بصمة كلمة المرور إلى خدمة التسريبات، وبلاطات الخريطة من OpenStreetMap، وتنزيل محركات ثقيلة عند موافقتك دون إرسال ملفك. البحث العكسي رفعٌ تقوم به بنفسك في موقع الخدمة إن قررت.</p>"+
+  "<p><strong>ما يُرسل وبضغطك وإفصاح فقط:</strong> اسم المستخدم أو البريد أو النطاق أو عنوان الإنترنت أو الإحداثيات إلى الخدمات المعلنة عند كل أداة، وأول 5 خانات من بصمة كلمة المرور إلى خدمة التسريبات، واسم مضيف موقعك إلى Mozilla Observatory ورابط صفحته الرئيسة دون استعلام إلى HackerTarget لدرجة أمانه بعد إقرار ملكية وموافقة صريحة ويصل عنوان IP جهازك إليهما كأي طلب ويب دون ملفات أو أسرار، وبلاطات الخريطة من OpenStreetMap، وتنزيل محركات ثقيلة عند موافقتك دون إرسال ملفك. البحث العكسي رفعٌ تقوم به بنفسك في موقع الخدمة إن قررت.</p>"+
   "<p><strong>ما يراه أي موقع تزوره:</strong> عنوان IP ونوع الجهاز والمتصفح، ومنه استضافة GitHub Pages لهذا الموقع. لا متتبعات ولا إعلانات ولا تحليلات في هذا الموقع.</p>":
   "<p><strong>What stays on your device:</strong> your photos, files, videos, documents, passwords, and keys are processed locally in your browser and never uploaded. Favorites, recent tools, settings, and optional history live only in your browser and can be cleared in Settings.</p>"+
-  "<p><strong>What is sent, only on your disclosed tap:</strong> a username, email, domain, IP address, or coordinates to the services each tool names; the first 5 characters of a password hash to the breach service; map tiles from OpenStreetMap; and heavy-engine downloads with your consent, without sending your file. Reverse image search is an upload you make yourself on that service, if you decide.</p>"+
+  "<p><strong>What is sent, only on your disclosed tap:</strong> a username, email, domain, IP address, or coordinates to the services each tool names; the first 5 characters of a password hash to the breach service; your hostname to Mozilla Observatory and its home-page URL with no query string to HackerTarget for its security grade, after an ownership declaration and explicit consent, with your device IP reaching both like any web request and no files or secrets; map tiles from OpenStreetMap; and heavy-engine downloads with your consent, without sending your file. Reverse image search is an upload you make yourself on that service, if you decide.</p>"+
   "<p><strong>What any site you visit sees:</strong> your IP address and device/browser type, including GitHub Pages hosting this site. This site has no trackers, ads, or analytics.</p>");
  const rows=cards.map(a=>{const s=slugOf(a);const kind=STATUS_KIND[s]||"local";
   return "<tr><td><a href=\"#/tool/"+s+"\"></a></td><td><span class=\"ex-badge\">"+(ar?KIND_AR:KIND_EN)[kind]+"</span></td></tr>"}).join("");
@@ -4945,7 +5019,7 @@ addEventListener("hashchange",()=>setTimeout(exRoute,0));
 exRoute();
 /* PWA service worker (idea 13) */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.3.0").catch(()=>{})});
+ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.4.0").catch(()=>{})});
 }
 })();
 </script>
@@ -5247,7 +5321,7 @@ $("#lang").addEventListener("click",()=>setTimeout(applyLabels,80));
 addEventListener("hashchange",()=>setTimeout(()=>{applyVisibility();expandCurrent();},0));
 })();
 </script>
-<!-- ===== 3.3.0 trust layer: about/contact/changelog/faq/guide pages,
+<!-- ===== 3.4.0 trust layer: about/contact/changelog/faq/guide pages,
      footer with version + terms/privacy + GitHub source/licenses, update
      notice, status last-checked, friendly errors with retry, confirmation
      before sensitive actions, accessibility. Additive only: no tool,
@@ -5294,7 +5368,7 @@ input::placeholder,textarea::placeholder{color:#a8a8a8}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION="3.3.0",UPDATED="2026-12-30";
+const VERSION="3.4.0",UPDATED="2026-12-30";
 const REPO="https://github.com/Ns8nwu6w/EXUS-NET";
 const ar=()=>!english;
 const T={
@@ -5359,6 +5433,8 @@ function shell(title,body){
   '<div class="tool-page-card"><h2>'+title+"</h2>"+body+"</div>";
 }
 const CHANGELOG=[
+ ["3.4.0","2026-12-30","درجة أمان موقعك من الجوال: درجة واختبارات Mozilla Observatory وترويسات HackerTarget الخام بحساب محلي، بإفصاح صريح وإقرار ملكية وموافقة قبل أي إرسال، وحدود خدمتين، وعرض نتيجة الأخرى وسبب الفشل عند تعطل إحداهما، في أداة الدرجة وتقرير الاختبار وصفحة الخصوصية والدليل والأسئلة الشائعة.",
+  "Site security grade from your phone: Mozilla Observatory grade and tests plus HackerTarget raw headers scored locally, with explicit disclosure, ownership declaration and consent before any send, both service limits, and honest fallback showing the other result and failure reason, in the grade tool, test report, Privacy page, guide and FAQ."],
  ["3.3.0","2026-12-30","طبقة الثقة: من نحن وتواصل عبر GitHub وسجل تغييرات وأسئلة شائعة ودليل استخدام وتذييل بالإصدار والشروط والخصوصية والمصدر والتراخيص، وتنبيه تحديث، ووقت آخر فحص في صفحة الحالة، ورسائل خطأ واضحة مع إعادة محاولة، وتأكيد قبل الأفعال الحساسة، وإمكانية وصول أوسع، وصورة مشاركة ووصف بحث.",
   "Trust layer: about, contact via GitHub, changelog, FAQ, user guide, footer with version/terms/privacy/source/licenses, update notice, status last-checked time, friendly errors with retry, confirmation before sensitive actions, wider accessibility, share image and search description."],
  ["3.2.0","2026-12-30","التبسيط: أقسام منطوية مدمجة وأسماء قصيرة وأيقونة لكل أداة وأزرار «ماذا تريد أن تفعل؟» ووضع بسيط بأهم 12 أداة ومتقدم بالكل.",
@@ -5402,7 +5478,7 @@ function renderPages(){
   CHANGELOG.map(c=>'<div class="cl-item"><b>'+L().version+" "+c[0]+"</b> · <time datetime=\""+c[1]+'">'+c[1]+"</time><p>"+(a?c[2]:c[3])+"</p></div>").join(""));
  const faq=a?[
   ["هل تُرفع ملفاتي أو صوري إلى خادم؟","لا. المعالجة محلية في متصفحك قدر الإمكان: الصور والملفات والفيديو والمستندات وكلمات المرور والمفاتيح لا تُرفع. الاستثناءات المعلنة عند كل أداة وبضغطك فقط مذكورة في صفحة الخصوصية."],
-  ["ما الذي يُرسل إلى مواقع أخرى؟","فقط ما تكتبه وتضغط لإرساله، مثل اسم مستخدم أو بريد أو نطاق أو إحداثيات، إلى الخدمات المعلنة عند الأداة نفسها. فحص كلمة المرور المسربة يرسل أول 5 خانات من بصمتها فقط، لا الكلمة."],
+  ["ما الذي يُرسل إلى مواقع أخرى؟","فقط ما تكتبه وتضغط لإرساله، مثل اسم مستخدم أو بريد أو نطاق أو إحداثيات، إلى الخدمات المعلنة عند الأداة نفسها. فحص كلمة المرور المسربة يرسل أول 5 خانات من بصمتها فقط، لا الكلمة. ودرجة أمان موقعك ترسل اسم مضيفه إلى Mozilla ورابطه إلى HackerTarget بعد موافقتك الصريحة."],
   ["لماذا بعض الأدوات مقفلة بالشروط؟","لأنها قد تكشف موقع صورة أو معلومات حسابات، فلا تعمل إلا بعد قراءة الشروط والمسؤولية القانونية والموافقة الصريحة. الأدوات الحساسة لاختبار الأنظمة تتطلب أيضًا إقرار أن الهدف ملكك أو لديك إذن مكتوب."],
   ["كيف أثبّت الموقع كتطبيق؟","على آيفون: افتح الموقع في Safari، ثم زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». على أندرويد وكروم قد يظهر زر التثبيت في الموقع أو في قائمة المتصفح."],
   ["هل يعمل دون إنترنت؟","الأدوات المحلية تعمل دون إنترنت بعد أول تحميل. الأدوات التي تحتاج خدمة خارجية، مثل بحث اسم المستخدم، تبقى تحتاج إنترنت، وصفحة الحالة تبيّن ذلك لكل أداة."],
@@ -5411,7 +5487,7 @@ function renderPages(){
   ["أين المصدر والتراخيص؟","المصدر كامل في مستودع GitHub العام، وروابطه في أسفل كل صفحة، مع تراخيص المكتبات المضمّنة محليًا."]
  ]:[
   ["Are my files or photos uploaded to a server?","No. Processing is local in your browser wherever possible: photos, files, video, documents, passwords and keys are not uploaded. Disclosed exceptions, only on your tap, are listed on the Privacy page."],
-  ["What is sent to other sites?","Only what you type and tap to send, such as a username, email, domain or coordinates, to the services each tool names. The breached-password check sends only the first 5 characters of its hash, never the password."],
+  ["What is sent to other sites?","Only what you type and tap to send, such as a username, email, domain or coordinates, to the services each tool names. The breached-password check sends only the first 5 characters of its hash, never the password. Your site grade sends its hostname to Mozilla and its URL to HackerTarget after your explicit consent."],
   ["Why are some tools locked behind terms?","Because they can reveal a photo location or account information, so they run only after you read the terms and legal responsibility and explicitly agree. Self-testing tools also require declaring the target is yours or you have written permission."],
   ["How do I install the site as an app?","On iPhone: open the site in Safari, tap Share, then “Add to Home Screen”. On Android and Chrome an install button may appear on the site or in the browser menu."],
   ["Does it work offline?","Local tools work offline after first load. Tools that need an external service, such as username search, still need internet; the Status page says so per tool."],
@@ -5426,14 +5502,14 @@ function renderPages(){
   "<h3>الأدوات المقفلة</h3><ol><li>اقرأ الشروط والمسؤولية القانونية.</li><li>وافق صراحة إن كان الاستخدام على ما تملكه أو لديك إذن بفحصه.</li><li>شغّل الأداة، وانتبه لما يُرسل وبضغطك فقط كما هو معلن عندها.</li></ol>"+
   "<h3>صورة وموقعها</h3><p>اختر الصورة في «معلومات الصورة»، وستظهر الكاميرا والتاريخ والبيانات، ويبقى الموقع مخفيًا حتى توافق على شروطه وتضغط إظهاره وتؤكد. لتنظيف صورة قبل مشاركتها استخدم «تنظيف الصورة».</p>"+
   "<h3>تشفير ملف</h3><p>استخدم «تشفير ما بعد الكم» أو «تشفير ملف»، واحفظ المفتاح الخاص أو كلمة المرور في مكان آمن؛ ضياعهما يعني ضياع الملف.</p>"+
-  "<h3>فحص موقعك</h3><p>من قسم «اختبار أنظمتك» وبعد إقرار الملكية، شغّل «تقرير اختبار موقعي» لتحصل على درجات خطورة وإصلاحات.</p>"+
+  "<h3>فحص موقعك</h3><p>من قسم «اختبار أنظمتك» وبعد إقرار الملكية، شغّل «درجة أمان موقعي» أو «تقرير اختبار موقعي». ستُرسل درجة الأمان اسم مضيف موقعك إلى Mozilla Observatory ورابطه إلى HackerTarget بعد موافقتك الصريحة على الإفصاح، فتحصل على درجة واختبارات وترويسات حقيقية من جوالك.</p>"+
   "<h3>تثبيت كتطبيق</h3><p>على آيفون من Safari: مشاركة ثم «إضافة إلى الشاشة الرئيسية». الأدوات المحلية تعمل بعدها دون إنترنت بعد أول فتح.</p>":
   "<h3>Start from your goal</h3><p>On the home page tap a “What do you want to do?” button such as Check a photo, Encrypt a file or Check my site, or search a word like photo, encryption or ports, or pick a category from the menu.</p>"+
   "<h3>Simple and Advanced</h3><p>Simple shows the 12 most useful tools so nothing is confusing; Advanced shows all. Search always searches every tool, and favorites and recent tools stay on top.</p>"+
   "<h3>Locked tools</h3><ol><li>Read the terms and legal responsibility.</li><li>Agree explicitly if the use is on what you own or have permission to check.</li><li>Run the tool, noting what is sent only on your tap, as disclosed on it.</li></ol>"+
   "<h3>A photo and its location</h3><p>Pick the photo in “Photo info” to see camera, date and metadata; the location stays hidden until you agree to its terms, tap reveal, and confirm. To clean a photo before sharing, use “Clean photo”.</p>"+
   "<h3>Encrypting a file</h3><p>Use “Post-quantum encryption” or “Encrypt a file”, and keep the private key or password somewhere safe; losing them loses the file.</p>"+
-  "<h3>Checking your site</h3><p>From “Test your own systems”, after the ownership declaration, run “My site test report” for severities and fixes.</p>"+
+  "<h3>Checking your site</h3><p>From “Test your own systems”, after the ownership declaration, run “My site grade” or “My site test report”. The grade sends your hostname to Mozilla Observatory and its URL to HackerTarget after your explicit consent to the disclosure, giving a real grade, tests, and headers from your phone.</p>"+
   "<h3>Install as an app</h3><p>On iPhone from Safari: Share, then “Add to Home Screen”. Local tools then work offline after first open.</p>");
  /* enrich the existing About page (honest, no personal data) */
  const aboutCard=document.getElementById("sec-about");

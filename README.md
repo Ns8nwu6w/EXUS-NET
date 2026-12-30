@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 3.3.0.
+بفحصها. الإصدار 3.4.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 3.3.0.
+private networks. Version 3.4.0.
 
 ## Live web version / نسخة الويب
 
@@ -526,7 +526,7 @@ pytest
 
 عشر أدوات شبه هجومية دفاعية لموقعك وشبكتك وحساباتك أنت فقط، خلف
 شروط قوية وإقرار ملكية إلزامي قبل أي فحص: فحص منافذ موقعك وبانراتها،
-كشف ملفات مكشوفة بطلبات HEAD فقط دون تنزيل محتوى، درجة أمان الترويسات
+كشف ملفات مكشوفة بطلبات HEAD فقط دون تنزيل محتوى، درجة أمان موقعك من Mozilla Observatory وترويسات HackerTarget بإفصاح وموافقة صريحة وإقرار ملكية
 والشهادة والكوكيز، تنبيه نطاق فرعي مهدد بالاستيلاء، تدقيق كلمات
 مرورك محليًا، قائمة قوة حساباتك، محاكاة تصيد تدريبية لنفسك، فحص
 أسرار مقوّى، تحليل شبكتك المحلية الخاصة، وتقرير اختبار بدرجات خطورة
@@ -553,6 +553,11 @@ the declaration flag:
 
 ## Changelog
 
+- 3.4.0 — Site security grade from the phone: Mozilla Observatory grade/tests
+  plus HackerTarget raw headers scored locally, only after explicit disclosure,
+  ownership declaration and consent (hostname to Mozilla, home-page URL with no
+  query to HackerTarget, device IP reaches both, no files or secrets); either
+  service failing shows the other result and the failure reason.
 - 3.3.0 — Trust layer so the site reads like a trusted app/site:
   honest About page, Contact via the public GitHub repository only
   (no personal email published), in-app Changelog with release dates,
