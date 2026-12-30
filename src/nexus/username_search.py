@@ -1,4 +1,4 @@
-"""Username lookup across well-known sites for NEXUS-NET (2.6.0).
+"""Username lookup across well-known sites for NEXUS-NET (2.7.0).
 
 Checks whether a public profile URL for a username exists on a built-in
 list of well-known sites, so you can audit your *own* username (or one
@@ -49,7 +49,7 @@ LEGAL_WARNING = (
 )
 
 USER_AGENT = (
-    "NEXUS-NET/2.6.0 username-check "
+    "NEXUS-NET/2.7.0 username-check "
     "(own-username lookup; +https://github.com/Ns8nwu6w/EXUS-NET)"
 )
 

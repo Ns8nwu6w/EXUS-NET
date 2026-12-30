@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101827">
 <meta name="description" content="NEXUS-NET: حاسبة وأداة تشخيص للشبكات الخاصة المصرح بفحصها.">
 <title>NEXUS-NET</title>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.6.0">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.7.0">
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:24px;background:#101827;color:#edf4ff;font-family:system-ui,Arial,sans-serif}
@@ -58,7 +58,8 @@ input[type=file]{min-height:52px}
  .actions{flex-direction:column}
  .photo-map{height:320px}}
 
-/* ===== 2.6.0 app shell: sidebar / bottom nav / one page per tool ===== */
+pre{max-width:100%}canvas,video{max-width:100%}
+/* ===== app shell: sidebar / bottom nav / one page per tool ===== */
 :root{--bg:#0d1420;--panel:#16202f;--panel2:#1c293b;--line:#27374d;--text:#edf4ff;--muted:#9db2c8;--accent:#55d6be;--accent-dim:#14302a}
 body{padding:0;background:var(--bg)}
 .app{display:flex;min-height:100vh;align-items:stretch}
@@ -145,6 +146,7 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
 <a href="#sec-extra" data-nav="extra">الخصوصية والأمان</a>
 <a href="#sec-advanced" data-nav="advanced">الصورة والموقع المتقدمة</a>
 <a href="#sec-username" data-nav="username">بحث اسم المستخدم</a>
+<a href="#sec-newtools" data-nav="newtools">أدوات جديدة</a>
 <a href="#sec-risk" data-nav="risk">مخاطر المنافذ</a>
 <a href="#sec-about" data-nav="about">عن المشروع</a>
 </nav>
@@ -440,6 +442,157 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
 </div>
 </section>
 
+
+<section class="card" id="sec-newtools">
+<h3 data-nt="title">أدوات جديدة: الأسرار وفك الترميز والبريد والنطاقات والتشفير وQR والأرشيف والوسائط (10 أدوات)</h3>
+<p data-nt="desc">فحص أسرار مسربة، وفك ترميز، وأين بريدك مسجل، ونطاقات فرعية سلبية، وبصمة متصفح، وتشفير ملفات، ومولد كلمات مرور، وإنشاء QR وقراءته بأمان، وتاريخ موقع في أرشيف Wayback، وتحويل صوت وفيديو محليًا. المعالجة محلية قدر الإمكان، وكل إرسال أو تحميل خارجي مُفصح عنه عند أداته ولا يحدث إلا بضغطك وموافقتك.</p>
+<div class="warn" id="newGate">
+<strong data-nt="termsTitle">شروط الاستخدام والمسؤولية القانونية — اقرأها قبل الموافقة:</strong>
+<ul class="terms" id="newTerms"></ul>
+<label class="agree"><input type="checkbox" id="newAgree"><span data-nt="agree">أوافق على هذه الشروط وأتحمل المسؤولية القانونية كاملة.</span></label>
+<div class="actions"><button id="newUnlock" disabled data-nt="unlock">تفعيل الأدوات الجديدة</button></div>
+</div>
+
+<div id="newTools" hidden>
+
+<div class="tool" id="nt-secret">
+<h4 data-nt="s1">1) فحص أسرار مسربة في نص أو ملفات</h4>
+<p data-nt="s1d">على طريقة Gitleaks بأنماط مكتوبة هنا: مفاتيح API وتوكنات وكلمات مرور ومفاتيح خاصة، في نص تلصقه أو ملفات تختارها، محليًا في متصفحك دون إرسال أي شيء. النتائج مخفية جزئيًا (أول الأحرف وآخرها فقط). حدّ صريح: الأنماط قد تفوت أسرارًا وقد تنذر كذبًا، وغياب النتائج لا يضمن النظافة. في CLI لملف أو مجلد كامل: nexus --secret-scan PATH</p>
+<textarea id="ntSecretText" dir="ltr" spellcheck="false" placeholder="paste code or config here…"></textarea>
+<label data-nt="s1file" for="ntSecretFiles">أو اختر ملفات نصية لفحصها محليًا</label>
+<input type="file" id="ntSecretFiles" multiple>
+<div class="actions"><button id="ntSecretBtn" data-nt="s1btn">فحص الأسرار محليًا</button></div>
+<div id="ntSecretResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="nt-decode">
+<h4 data-nt="s2">2) فك ترميز مصغر</h4>
+<p data-nt="s2d">Base64 وHex وJWT وXOR بمفتاح وURL وROT13، محليًا في متصفحك. تحذير JWT: الفك دون التحقق من التوقيع، فالادعاءات قابلة للتزوير ولا تثق بها. XOR بمفتاح مكرر إخفاء لا تشفير حقيقي. في CLI: nexus --decode base64</p>
+<label data-nt="s2op" for="ntDecodeOp">العملية</label>
+<select id="ntDecodeOp">
+<option value="base64">Base64</option>
+<option value="hex">Hex</option>
+<option value="jwt">JWT (دون تحقق من التوقيع)</option>
+<option value="xor">XOR</option>
+<option value="url">URL</option>
+<option value="rot13">ROT13</option>
+</select>
+<textarea id="ntDecodeText" dir="ltr" spellcheck="false" placeholder="…"></textarea>
+<label data-nt="s2key" for="ntDecodeKey">مفتاح XOR (عند الحاجة فقط)</label>
+<input id="ntDecodeKey" dir="ltr" autocomplete="off" spellcheck="false">
+<div class="actions"><button id="ntDecodeBtn" data-nt="s2btn">فك الترميز محليًا</button></div>
+<div id="ntDecodeResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="nt-email">
+<h4 data-nt="s3">3) أين بريدك مسجل؟</h4>
+<p class="warn" data-nt="s3d">لبريدك أنت فقط، أو بريد لديك إذن صريح من صاحبه، وممنوع تتبع الأشخاص. إفصاح قبل الإرسال: عند ضغط الزر فقط يُرسل بريدك إلى واجهة بحث GitHub العامة، وبصمة MD5 لبريدك إلى Gravatar، للفحص الفعلي هناك. بقية المواقع روابط يدوية تفتحها بنفسك ولا يُرسل بريدك إليها ولا يوجد فيها، لأن المتصفح لا يستطيع فحصها (قيود النطاقات وجدران تسجيل الدخول) ولا نتجاوز حظرًا أو كابتشا أبدًا. «غير موجود» قد يعني حسابًا ببريد خاص لا يظهر. الفحص نفسه في CLI: nexus --email-check EMAIL</p>
+<label data-nt="s3label" for="ntEmailInput">بريدك الإلكتروني</label>
+<input id="ntEmailInput" type="email" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="you@example.com">
+<div class="actions"><button id="ntEmailBtn" data-nt="s3btn">فحص (يرسل إلى GitHub وGravatar كما أُفصح)</button></div>
+<div id="ntEmailResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="nt-subdomains">
+<h4 data-nt="s4">4) نطاقات فرعية سلبية</h4>
+<p class="warn" data-nt="s4d">لنطاقك أو بحث مشروع مصرح به فقط. إفصاح: عند ضغط الزر يُرسل النطاق إلى سجلات الشهادات العامة crt.sh وCert Spotter، ولا يُتصل بالنطاق نفسه ولا يُفحص. النتيجة تاريخ سلبي: اسم مدرج قد لا يعمل اليوم، وأسماء بلا شهادات عامة لا تظهر. في CLI: nexus --subdomains example.com</p>
+<label data-nt="s4label" for="ntSubInput">النطاق</label>
+<input id="ntSubInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com">
+<div class="actions"><button id="ntSubBtn" data-nt="s4btn">بحث سلبي (يرسل النطاق إلى crt.sh وCert Spotter)</button></div>
+<div id="ntSubResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="nt-fingerprint">
+<h4 data-nt="s5">5) بصمة متصفحك وخصوصيتك</h4>
+<p data-nt="s5d">يعرض ما تستطيع المواقع رؤيته عن متصفحك وجهازك: الشاشة والخطوط وWebGL والمنطقة الزمنية واللغة ونواة المعالج وغيرها، بإشارات منفذة هنا ذاتيًا. محلي تمامًا: لا يُحفظ شيء ولا يُرسل شيء، ولا تُحسب بصمة لتتبعك. اجتماع هذه الإشارات قد يميّز متصفحك عن غيره حتى دون ملفات تعريف ارتباط.</p>
+<div class="actions"><button id="ntFpBtn" data-nt="s5btn">عرض ما تراه المواقع (محليًا)</button></div>
+<div id="ntFpResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="nt-encrypt">
+<h4 data-nt="s6">6) تشفير ملف محليًا وفك تشفيره</h4>
+<p class="warn" data-nt="s6d">تشفير AES-256-GCM بمفتاح مشتق من كلمة مرورك بـPBKDF2 (600 ألف تكرار) داخل متصفحك؛ الملف وكلمة المرور لا يغادران جهازك. تحذير واضح: ضياع كلمة المرور يعني ضياع الملف نهائيًا، ولا يوجد أي استرداد. حدّ صريح: صيغة الويب هذه لا تُفك في CLI وصيغة CLI ‏(ChaCha20) لا تُفك هنا، وكل ملف موسوم بصيغته. في CLI: nexus --encrypt-file PATH</p>
+<label data-nt="s6mode" for="ntEncMode">الوضع</label>
+<select id="ntEncMode">
+<option value="encrypt" data-nt-opt="s6enc">تشفير ملف</option>
+<option value="decrypt" data-nt-opt="s6dec">فك تشفير ملف ويب (.nexenc)</option>
+</select>
+<input type="file" id="ntEncFile">
+<label data-nt="s6pw" for="ntEncPassword">كلمة المرور</label>
+<input type="password" id="ntEncPassword" dir="ltr" autocomplete="off">
+<div class="actions"><button id="ntEncBtn" data-nt="s6btn">تنفيذ محليًا</button></div>
+<div id="ntEncResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="nt-password">
+<h4 data-nt="s7">7) مولد كلمات مرور وعبارات وقوتها</h4>
+<p data-nt="s7d">توليد عشوائي آمن محليًا بمولد المتصفح التشفيري، وتقدير قوة وزمن كسر تقريبيان على طريقة zxcvbn في التفكير لا نسخًا منه. لا يُحفظ شيء ولا يُرسل شيء. التقدير تقريبي، وإعادة استخدام كلمة المرور في مواقع عدة أخطر من أي درجة. في CLI: nexus --gen-password وnexus --gen-passphrase</p>
+<label data-nt="s7len" for="ntPwLength">طول كلمة المرور</label>
+<input id="ntPwLength" type="number" min="8" max="128" value="20" dir="ltr">
+<div class="actions">
+<button id="ntGenPwBtn" data-nt="s7gen">توليد كلمة مرور</button>
+<button class="secondary" id="ntGenPhraseBtn" data-nt="s7phrase">توليد عبارة مرور (6 كلمات)</button>
+</div>
+<label data-nt="s7eval" for="ntPwEval">أو قيّم كلمة مرورك أنت (محليًا فقط)</label>
+<input type="password" id="ntPwEval" dir="ltr" autocomplete="off">
+<div class="actions"><button class="secondary" id="ntPwEvalBtn" data-nt="s7evalbtn">تقدير القوة محليًا</button></div>
+<div id="ntPwResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="nt-qr">
+<h4 data-nt="s8">8) إنشاء رمز QR وقراءته بأمان</h4>
+<p data-nt="s8d">إنشاء من نص أو رابط محليًا، وقراءة من صورة تختارها أو بالكاميرا بإذنك الصريح فقط، بمكتبتين مرخصتين مضمّنتين محليًا في هذا المستودع وتُحمّلان عند أول استعمال فقط: qrcode-generator ‏(MIT) للإنشاء وjsQR ‏(Apache-2.0) للقراءة. الرابط المقروء يُعرض ويُفحص بأداة فحص الروابط ولا يُفتح تلقائيًا أبدًا؛ فتحه قرارك بعد رؤية نتيجة الفحص.</p>
+<label data-nt="s8text" for="ntQrText">النص أو الرابط للإنشاء</label>
+<input id="ntQrText" dir="ltr" autocomplete="off" spellcheck="false" placeholder="https://example.com/">
+<div class="actions">
+<button id="ntQrMakeBtn" data-nt="s8make">إنشاء QR محليًا</button>
+<button class="secondary" id="ntQrDownloadBtn" data-nt="s8download" hidden>تنزيل صورة QR</button>
+</div>
+<div id="ntQrCanvasWrap" aria-live="polite"></div>
+<label data-nt="s8image" for="ntQrFile">قراءة QR من صورة</label>
+<input type="file" id="ntQrFile" accept="image/*">
+<div class="actions">
+<button class="secondary" id="ntQrReadBtn" data-nt="s8read">قراءة الصورة محليًا</button>
+<button class="secondary" id="ntQrCameraBtn" data-nt="s8camera">تشغيل الكاميرا بإذني للقراءة</button>
+<button class="secondary" id="ntQrStopBtn" data-nt="s8stop" hidden>إيقاف الكاميرا</button>
+</div>
+<video id="ntQrVideo" playsinline muted hidden style="width:100%;max-width:420px;border-radius:14px;margin-top:12px"></video>
+<div id="ntQrResult" aria-live="polite"></div>
+<p><small data-nt="s8credit">المكتبات: qrcode-generator 1.4.4 (MIT) وjsQR 1.4.0 (Apache-2.0)، مضمّنتان محليًا — نصا الترخيص في vendor/qrcode-generator/LICENSE وvendor/jsqr/LICENSE.</small></p>
+</div>
+
+<div class="tool" id="nt-wayback">
+<h4 data-nt="s9">9) تاريخ موقع وأرشيف Wayback</h4>
+<p class="warn" data-nt="s9d">بحث لقطات وروابط تاريخية لنطاق أو رابط في أرشيف الإنترنت العام. إفصاح: عند ضغط الزر يُرسل النطاق أو الرابط إلى web.archive.org. المحتوى عام، وغياب لقطة لا يثبت أن الصفحة لم توجد، والمحتوى المؤرشف قد يكون ناقصًا. في CLI: nexus --wayback example.com</p>
+<label data-nt="s9label" for="ntWaybackInput">نطاق أو رابط</label>
+<input id="ntWaybackInput" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.com">
+<div class="actions"><button id="ntWaybackBtn" data-nt="s9btn">بحث الأرشيف (يرسل إلى web.archive.org)</button></div>
+<div id="ntWaybackResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="nt-media">
+<h4 data-nt="s10">10) تحويل صوت وفيديو محليًا</h4>
+<p data-nt="s10d">تحويل فعلي داخل متصفحك دون رفع الملف: الصوت إلى WAV بفك ترميزه محليًا (Web Audio)، والفيديو إلى WebM بإعادة تسجيله محليًا (بزمنه الحقيقي، وقد يفقد بعض الجودة). حدّ صريح: صيغ مثل MP3 وMP4 تحتاج محرك ffmpeg.wasm الثقيل؛ لا يُحمَّل إلا بموافقتك المنفصلة أدناه، وحينها يُنزَّل عدة عشرات من الميغابايتات من jsDelivr ثم يعمل محليًا ولا يُرفع ملفك. إن فشل تحميل المحرك أو تشغيله في متصفحك فسيُقال ذلك بصراحة وتبقى الصيغ المحلية متاحة.</p>
+<input type="file" id="ntMediaFile" accept="audio/*,video/*">
+<label data-nt="s10target" for="ntMediaTarget">صيغة ffmpeg.wasm (اختيارية، بموافقة منفصلة)</label>
+<select id="ntMediaTarget">
+<option value="mp3">MP3 (صوت)</option>
+<option value="mp4">MP4 (فيديو)</option>
+<option value="wav">WAV (صوت)</option>
+<option value="webm">WebM (فيديو)</option>
+<option value="gif">GIF (فيديو قصير)</option>
+</select>
+<label class="agree"><input type="checkbox" id="ntMediaConsent"><span data-nt="s10consent">أوافق على تحميل محرك ffmpeg.wasm الثقيل (عدة عشرات من الميغابايتات) من jsDelivr الآن، وأفهم أن ملفي نفسه لا يُرفع وأن التحويل بعدها محلي.</span></label>
+<div class="actions">
+<button id="ntMediaLocalBtn" data-nt="s10local">تحويل محلي خفيف (WAV أو WebM)</button>
+<button class="secondary" id="ntMediaFfmpegBtn" data-nt="s10ffmpeg" disabled>تحميل ffmpeg.wasm والتحويل</button>
+</div>
+<div id="ntMediaResult" aria-live="polite"></div>
+</div>
+
+</div>
+</section>
+
 <section class="card" id="sec-risk">
 <h3 id="riskTitle">مخاطر المنافذ الشائعة</h3>
 <p id="riskDesc">مرجع دفاعي سريع: إذا وجدت أحد هذه المنافذ مفتوحًا في شبكتك فاتبع التوصية. الفحص الفعلي من نسخة Python: ‏nexus --profile full --risk --report</p>
@@ -449,14 +602,14 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 2.6.0 · Signature: SHA-256</p>
+<p>Version 2.7.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<script src="vendor/exifr/full.umd.js?v=2.6.0"></script>
-<script src="vendor/leaflet/leaflet.js?v=2.6.0"></script>
-<script src="vendor/suncalc/suncalc.js?v=2.6.0"></script>
+<script src="vendor/exifr/full.umd.js?v=2.7.0"></script>
+<script src="vendor/leaflet/leaflet.js?v=2.7.0"></script>
+<script src="vendor/suncalc/suncalc.js?v=2.7.0"></script>
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -524,8 +677,9 @@ function toggleLanguage(){
  if(typeof renderExtraLabels==="function")renderExtraLabels();
  if(typeof renderAdvLabels==="function")renderAdvLabels();
  if(typeof renderUserLabels==="function")renderUserLabels();
- const NAV=english?{network:"Network",image:"Photo & location",extra:"Privacy & security",advanced:"Advanced photo & location",username:"Username search",risk:"Port risks",about:"About"}
-  :{network:"الشبكة",image:"الصورة وموقعها",extra:"الخصوصية والأمان",advanced:"الصورة والموقع المتقدمة",username:"بحث اسم المستخدم",risk:"مخاطر المنافذ",about:"عن المشروع"};
+ if(typeof renderNewLabels==="function")renderNewLabels();
+ const NAV=english?{network:"Network",image:"Photo & location",extra:"Privacy & security",advanced:"Advanced photo & location",username:"Username search",newtools:"New tools",risk:"Port risks",about:"About"}
+  :{network:"الشبكة",image:"الصورة وموقعها",extra:"الخصوصية والأمان",advanced:"الصورة والموقع المتقدمة",username:"بحث اسم المستخدم",newtools:"أدوات جديدة",risk:"مخاطر المنافذ",about:"عن المشروع"};
  document.querySelectorAll("[data-nav]").forEach(el=>{el.textContent=NAV[el.dataset.nav]||el.textContent});
  document.getElementById("searchTitle").textContent=english?"Find a tool":"البحث عن أداة";
  document.getElementById("searchDesc").textContent=english?"Type a word such as: map, text, location, link, password, network, to filter every tool below. Consent-gated tools stay locked until you agree to their terms on their page.":"اكتب كلمة مثل: خريطة، نص، موقع، رابط، كلمة مرور، شبكة، لتصفية كل الأدوات أدناه. الأدوات المقفلة بالشروط تبقى مقفلة حتى توافق عليها في صفحتها.";
@@ -2508,10 +2662,911 @@ if(usernameInput)usernameInput.addEventListener("keydown",event=>{if(event.key==
 renderUserLabels();
 /*USER-TOOLS-END*/
 
+/*NEW-TOOLS-START*/
+/* ---- Ten new tools (2.7.0), gated by explicit consent.  Local-first;
+   disclosed external sends/loads only on explicit action: GitHub+Gravatar
+   (email check), crt.sh+Cert Spotter (subdomains), web.archive.org
+   (Wayback), jsDelivr ffmpeg.wasm core (media, separate consent).
+   Inspired by Gitleaks/CyberChef/Holehe/Subfinder/hat.sh/zxcvbn/
+   ArchiveBox/ffmpeg.wasm; no code copied from any of them.  QR uses
+   vendored qrcode-generator (MIT) + jsQR (Apache-2.0), lazy-loaded
+   from this repository. ---- */
+let newUnlocked=false;
+const NT_EN={
+ title:"New tools: secrets, decoding, email, subdomains, encryption, QR, archive & media (10 tools)",
+ desc:"Leaked-secret scan, decoder, where your email is registered, passive subdomains, browser fingerprint, file encryption, password generator, safe QR create/read, Wayback site history, and local audio/video conversion. Local processing wherever possible; every external send or download is disclosed at its tool and happens only on your tap and consent.",
+ termsTitle:"Terms of use & legal liability — read before you agree:",
+ agree:"I agree to these terms and accept full legal responsibility.",
+ unlock:"Enable the new tools",
+ s1:"1) Leaked-secret scan of text or files",
+ s1d:"Gitleaks-style patterns written here: API keys, tokens, passwords and private keys, in pasted text or files you choose, locally in your browser with nothing sent. Results are partially masked (first/last characters only). Honest limit: patterns can miss secrets and can false-positive; no findings does not guarantee cleanliness. CLI for a file or whole folder: nexus --secret-scan PATH",
+ s1file:"Or choose text files to scan locally",s1btn:"Scan for secrets locally",
+ s2:"2) Mini decoder",
+ s2d:"Base64, Hex, JWT, XOR with a key, URL and ROT13, locally in your browser. JWT warning: decoded WITHOUT verifying the signature, so claims can be forged — do not trust them. Repeating-key XOR is obfuscation, not real encryption. CLI: nexus --decode base64",
+ s2op:"Operation",s2key:"XOR key (only when needed)",s2btn:"Decode locally",
+ s3:"3) Where is your email registered?",
+ s3d:"Your own email only, or one whose owner gave explicit permission; tracking people is prohibited. Disclosure before sending: only when you tap the button is your email sent to GitHub's public search API and its MD5 hash to Gravatar, for real checks there. Other sites are manual links you open yourself; your email is not sent to them and is not in the links, because the browser cannot check them (cross-origin limits and login walls) and we never bypass blocks or captchas. 'Not found' can mean a private-email account that does not show. Same check in CLI: nexus --email-check EMAIL",
+ s3label:"Your email address",s3btn:"Check (sends to GitHub & Gravatar as disclosed)",
+ s4:"4) Passive subdomain discovery",
+ s4d:"Your domain or authorised research only. Disclosure: when you tap the button the domain is sent to the public certificate logs crt.sh and Cert Spotter; the domain itself is not contacted or probed. Results are passive history: a listed name may not work today, and names without public certificates do not appear. CLI: nexus --subdomains example.com",
+ s4label:"Domain",s4btn:"Passive search (sends domain to crt.sh & Cert Spotter)",
+ s5:"5) Your browser fingerprint & privacy",
+ s5d:"Shows what sites can see about your browser and device: screen, fonts, WebGL, timezone, language, CPU cores and more, with signals implemented here from scratch. Fully local: nothing is stored or sent, and no fingerprint is computed to track you. Combined, these signals can distinguish your browser even without cookies.",
+ s5btn:"Show what sites see (locally)",
+ s6:"6) Encrypt / decrypt a file locally",
+ s6d:"AES-256-GCM with a key derived from your password via PBKDF2 (600,000 iterations) inside your browser; the file and password never leave your device. Clear warning: losing the password means losing the file forever; there is no recovery. Honest limit: this web format does not decrypt in the CLI and the CLI format (ChaCha20) does not decrypt here; each file is labelled with its format. CLI: nexus --encrypt-file PATH",
+ s6mode:"Mode",s6enc:"Encrypt a file",s6dec:"Decrypt a web file (.nexenc)",
+ s6pw:"Password",s6btn:"Run locally",
+ s7:"7) Password & passphrase generator and strength",
+ s7d:"Secure random generation locally with the browser's cryptographic generator, and a rough strength / crack-time estimate in the spirit of zxcvbn's reasoning, not copied from it. Nothing is stored or sent. The estimate is rough, and reusing a password across sites is more dangerous than any score. CLI: nexus --gen-password and nexus --gen-passphrase",
+ s7len:"Password length",s7gen:"Generate password",s7phrase:"Generate passphrase (6 words)",
+ s7eval:"Or evaluate your own password (locally only)",s7evalbtn:"Estimate strength locally",
+ s8:"8) Create and safely read QR codes",
+ s8d:"Create from text or a link locally; read from an image you choose or by camera only with your explicit permission, using two licensed libraries bundled locally in this repository and loaded only on first use: qrcode-generator (MIT) for creating and jsQR (Apache-2.0) for reading. A read link is shown and checked with the link-check tool and is NEVER opened automatically; opening it is your decision after seeing the check result.",
+ s8text:"Text or link to encode",s8make:"Create QR locally",s8download:"Download QR image",
+ s8image:"Read QR from an image",s8read:"Read image locally",
+ s8camera:"Turn on camera with my permission to read",s8stop:"Stop camera",
+ s8credit:"Libraries: qrcode-generator 1.4.4 (MIT) and jsQR 1.4.0 (Apache-2.0), bundled locally — license texts in vendor/qrcode-generator/LICENSE and vendor/jsqr/LICENSE.",
+ s9:"9) Site history & Wayback archive",
+ s9d:"Search historical snapshots and links for a domain or URL in the public Internet Archive. Disclosure: when you tap the button the domain/URL is sent to web.archive.org. Content is public; a missing snapshot does not prove a page never existed, and archived content may be incomplete. CLI: nexus --wayback example.com",
+ s9label:"Domain or URL",s9btn:"Search archive (sends to web.archive.org)",
+ s10:"10) Convert audio & video locally",
+ s10d:"Real conversion inside your browser without uploading the file: audio to WAV by local decoding (Web Audio), video to WebM by local re-recording (in real time, some quality may be lost). Honest limit: formats such as MP3 and MP4 need the heavy ffmpeg.wasm engine; it loads only with your separate consent below, downloading several tens of megabytes from jsDelivr, then runs locally and your file is not uploaded. If the engine fails to load or run in your browser that will be stated plainly and the local formats remain available.",
+ s10target:"ffmpeg.wasm format (optional, separate consent)",
+ s10consent:"I agree to download the heavy ffmpeg.wasm engine (several tens of megabytes) from jsDelivr now, and I understand my file itself is not uploaded and conversion is then local.",
+ s10local:"Light local conversion (WAV or WebM)",
+ s10ffmpeg:"Download ffmpeg.wasm and convert"
+};
+const NT_TERMS={
+ ar:["الاستخدام فقط على نصوص وملفات وبريد ونطاقات وروابط ووسائط تملكها، أو لديك إذن صريح من صاحبها. البريد المفحوص بريدك أنت، والنطاق نطاقك أو بحث مشروع مصرح به.",
+ "المسؤولية القانونية كاملة عليك وحدك عن كيفية استخدام النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.",
+ "ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص، بما في ذلك فحص بريد غيرك أو نطاقاته دون إذن.",
+ "المعالجة محلية في متصفحك قدر الإمكان ولا تُرفع ملفاتك. الاستثناءات المعلنة عند كل أداة وبضغطك وموافقتك فقط: فحص البريد يرسله إلى GitHub وبصمته إلى Gravatar، والنطاقات الفرعية ترسل النطاق إلى crt.sh وCert Spotter، والأرشيف يرسل النطاق أو الرابط إلى web.archive.org، وتحويل ffmpeg.wasm ينزّل المحرك الثقيل من jsDelivr بموافقة منفصلة دون رفع ملفك، والكاميرا لقراءة QR بإذنك الصريح فقط.",
+ "النتائج إرشادية دفاعية بحدود مكتوبة عند كل أداة: أنماط الأسرار قد تفوت وتنذر كذبًا، وفك JWT دون تحقق من التوقيع، و«غير موجود» في البريد أو الأرشيف ليس إثبات غياب، والنطاقات الفرعية تاريخ سلبي، وتقدير قوة كلمة المرور تقريبي، وضياع كلمة مرور التشفير يعني ضياع الملف."],
+ en:["Use only on text, files, email, domains, links and media you own, or with the owner's explicit permission. The checked email is your own; the domain is yours or authorised research.",
+ "You alone bear full legal responsibility for how you use the results; the tool's author is not responsible for misuse.",
+ "Tracking people or violating anyone's privacy is prohibited, including checking someone else's email or domains without permission.",
+ "Processing is local in your browser wherever possible and your files are not uploaded. Disclosed exceptions, on your tap and consent only: the email check sends it to GitHub and its hash to Gravatar; subdomains send the domain to crt.sh and Cert Spotter; the archive sends the domain/URL to web.archive.org; ffmpeg.wasm conversion downloads the heavy engine from jsDelivr with separate consent without uploading your file; the camera reads QR only with your explicit permission.",
+ "Results are defensive guidance with limits stated at each tool: secret patterns can miss and false-positive, JWT decoding does not verify the signature, 'not found' for email or archive is not proof of absence, subdomains are passive history, password-strength estimates are rough, and losing an encryption password loses the file."]
+};
+const NT_AR={};
+function renderNewLabels(){
+ document.querySelectorAll("[data-nt]").forEach(el=>{
+  const key=el.dataset.nt;
+  if(!(key in NT_AR))NT_AR[key]=el.textContent;
+  el.textContent=english?(NT_EN[key]||NT_AR[key]):NT_AR[key];
+ });
+ document.querySelectorAll("[data-nt-opt]").forEach(el=>{
+  const key=el.dataset.ntOpt;
+  if(!(key in NT_AR))NT_AR[key]=el.textContent;
+  el.textContent=english?(NT_EN[key]||NT_AR[key]):NT_AR[key];
+ });
+ const terms=document.getElementById("newTerms");
+ if(terms)terms.innerHTML=NT_TERMS[english?"en":"ar"].map(t=>`<li>${esc(t)}</li>`).join("");
+}
+function newGuard(out){
+ if(newUnlocked)return true;
+ if(out)out.innerHTML=`<p class="warn">${english?"Agree to the terms above first.":"وافق على الشروط أعلاه أولًا."}</p>`;
+ return false;
+}
+function ntDownload(blob,name){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
+/* 1) Leaked-secret scan (local) */
+const NT_SECRET_RULES=[
+ ["aws-access-key","مفتاح وصول AWS","AWS access key",/\b(AKIA[0-9A-Z]{16})\b/g],
+ ["github-token","توكن GitHub","GitHub token",/\b(gh[pousr]_[A-Za-z0-9]{36,255})\b/g],
+ ["github-pat","توكن GitHub دقيق الصلاحيات","GitHub fine-grained PAT",/\b(github_pat_[A-Za-z0-9_]{22,255})\b/g],
+ ["gitlab-token","توكن GitLab","GitLab token",/\b(glpat-[A-Za-z0-9_\-]{20,})\b/g],
+ ["openai-key","مفتاح OpenAI","OpenAI API key",/\b(sk-(?:proj-)?[A-Za-z0-9_\-]{20,})\b/g],
+ ["anthropic-key","مفتاح Anthropic","Anthropic API key",/\b(sk-ant-[A-Za-z0-9_\-]{20,})\b/g],
+ ["google-api-key","مفتاح Google API","Google API key",/\b(AIza[0-9A-Za-z_\-]{35})\b/g],
+ ["slack-token","توكن Slack","Slack token",/\b(xox[baprs]-[A-Za-z0-9\-]{10,})\b/g],
+ ["stripe-key","مفتاح Stripe","Stripe secret key",/\b([sr]k_(?:live|test)_[A-Za-z0-9]{16,})\b/g],
+ ["jwt","توكن JWT","JWT token",/\b(eyJ[A-Za-z0-9_\-]{8,}\.eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,})\b/g],
+ ["private-key","مفتاح خاص PEM","PEM private key",/(-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----)/g],
+ ["bearer","توكن Bearer","Bearer token",/\bBearer\s+([A-Za-z0-9_\-\.]{16,})/gi],
+ ["generic-assignment","إسناد سرّي (كلمة مرور/مفتاح/توكن)","Secret assignment (password/key/token)",/\b(?:password|passwd|pwd|api[_-]?key|secret|token|access[_-]?key|auth)\b\s*[:=]\s*["']?([^\s"',;]{8,})/gi],
+ ["basic-auth-url","رابط فيه كلمة مرور","URL with embedded password",/\b[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^\s\/:@]+:([^\s\/@]{4,})@/g]
+];
+function ntMask(secret){
+ if(secret.length<=8)return (secret[0]||"")+"…";
+ return secret.slice(0,4)+"…"+secret.slice(-3)+" (len "+secret.length+")";
+}
+function ntPlaceholder(value){
+ const low=value.trim().toLowerCase();
+ if(["example","changeme","your-password","your_password","password","placeholder","redacted","null","none","true","false","test","demo","sample","todo"].includes(low))return true;
+ if(/example|changeme|placeholder|your_|your-|<|\$\{|\{\{/.test(low))return true;
+ return new Set(low).size<=2;
+}
+function ntScanSecrets(text,source){
+ const findings=[],lines=text.split("\n");
+ for(const [rule,ar,en,pattern] of NT_SECRET_RULES){
+  pattern.lastIndex=0;
+  let match;
+  while((match=pattern.exec(text))!==null){
+   const secret=match[1]||match[0];
+   if(rule==="generic-assignment"&&ntPlaceholder(secret))continue;
+   const line=text.slice(0,match.index).split("\n").length;
+   findings.push({rule,label:english?en:ar,source,line,masked:ntMask(secret),
+    preview:(lines[line-1]||"").split(secret).join(ntMask(secret)).trim().slice(0,200)});
+  }
+ }
+ const seen=new Set(),unique=[];
+ for(const f of findings){
+  const key=f.source+"|"+f.line+"|"+f.masked;
+  if(!seen.has(key)){seen.add(key);unique.push(f)}
+ }
+ return unique.sort((a,b)=>a.source.localeCompare(b.source)||a.line-b.line);
+}
+async function runNtSecret(){
+ const out=document.getElementById("ntSecretResult");
+ if(!newGuard(out))return;
+ let findings=[];
+ const text=document.getElementById("ntSecretText").value;
+ if(text.trim())findings=findings.concat(ntScanSecrets(text,english?"<pasted text>":"<نص ملصق>"));
+ const files=[...(document.getElementById("ntSecretFiles").files||[])];
+ for(const file of files.slice(0,50)){
+  if(file.size>2000000)continue;
+  findings=findings.concat(ntScanSecrets(await file.text(),file.name));
+ }
+ if(!text.trim()&&!files.length){
+  out.innerHTML=`<p class="warn">${english?"Paste text or choose files first.":"الصق نصًا أو اختر ملفات أولًا."}</p>`;return;
+ }
+ if(!findings.length){
+  out.innerHTML=`<p class="ok">${english?"No known secret patterns found. That does not guarantee cleanliness — patterns can miss secrets. Nothing was sent anywhere.":"لم تُوجد أنماط أسرار معروفة. هذا لا يضمن النظافة؛ فالأنماط قد تفوت أسرارًا. لم يُرسل شيء إلى أي جهة."}</p>`;return;
+ }
+ out.innerHTML=`<p class="warn">${english?findings.length+" possible secret(s), masked. Rotate any real secret you find. Nothing was sent anywhere.":"وُجد "+findings.length+" سرًّا محتملًا، معروضًا مخفيًا جزئيًا. بدّل أي سر حقيقي تجده. لم يُرسل شيء إلى أي جهة."}</p>`
+  +rowsHtml(findings.map(f=>[f.label+" · "+f.source+":"+(f.line),f.masked+" — "+f.preview]));
+}
+
+/* 2) Mini decoder (local) */
+function ntB64Bytes(text){
+ let cleaned=text.replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/");
+ cleaned+="=".repeat((4-cleaned.length%4)%4);
+ const bin=atob(cleaned);
+ return Uint8Array.from(bin,c=>c.charCodeAt(0));
+}
+function runNtDecode(){
+ const out=document.getElementById("ntDecodeResult");
+ if(!newGuard(out))return;
+ const op=document.getElementById("ntDecodeOp").value;
+ const data=document.getElementById("ntDecodeText").value.trim();
+ const key=document.getElementById("ntDecodeKey").value;
+ let output="",warning="";
+ try{
+  if(!data)throw new Error("empty");
+  if(op==="base64")output=new TextDecoder().decode(ntB64Bytes(data));
+  else if(op==="hex"){
+   const cleaned=data.replace(/[\s:,]|0x/g,"");
+   if(!/^[0-9a-fA-F]+$/.test(cleaned)||cleaned.length%2)throw new Error("hex");
+   const bytes=new Uint8Array(cleaned.length/2);
+   for(let i=0;i<bytes.length;i++)bytes[i]=parseInt(cleaned.substr(i*2,2),16);
+   output=new TextDecoder().decode(bytes);
+  }
+  else if(op==="jwt"){
+   const parts=data.split(".");
+   if(parts.length!==3)throw new Error("jwt");
+   const header=JSON.parse(new TextDecoder().decode(ntB64Bytes(parts[0])));
+   const payload=JSON.parse(new TextDecoder().decode(ntB64Bytes(parts[1])));
+   output=JSON.stringify({header,payload},null,2);
+   warning=english?"Decoded WITHOUT verifying the signature. Anyone can forge these claims; never trust them until a server verifies the signature with its key.":"فُكّ دون التحقق من التوقيع؛ أي شخص يستطيع تزوير هذه الادعاءات فلا تثق بها حتى يتحقق خادم من التوقيع بمفتاحه.";
+  }
+  else if(op==="xor"){
+   if(!key)throw new Error("key");
+   let raw;
+   try{raw=/^[A-Za-z0-9+/=_\-\s]+$/.test(data)&&data.replace(/\s/g,"").length%4===0?ntB64Bytes(data):new TextEncoder().encode(data)}
+   catch{raw=new TextEncoder().encode(data)}
+   const keyBytes=new TextEncoder().encode(key);
+   output=new TextDecoder().decode(raw.map((b,i)=>b^keyBytes[i%keyBytes.length]));
+   warning=english?"XOR with a repeating key is obfuscation, not real encryption.":"XOR بمفتاح مكرر إخفاء لا تشفير حقيقي.";
+  }
+  else if(op==="url")output=decodeURIComponent(data.replace(/\+/g," "));
+  else if(op==="rot13")output=data.replace(/[a-zA-Z]/g,c=>{
+   const base=c<="Z"?65:97;return String.fromCharCode((c.charCodeAt(0)-base+13)%26+base)});
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Could not decode that input with this operation. Check the format (and the XOR key).":"تعذر فك هذا الإدخال بهذه العملية. تحقق من الصيغة (ومن مفتاح XOR)."}</p>`;return;
+ }
+ out.innerHTML=(warning?`<p class="warn">${esc(warning)}</p>`:"")
+  +`<pre dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#101827;border:1px solid #2b3d57;border-radius:12px;padding:13px 16px">${esc(output)}</pre>`
+  +`<p><small>${english?"Decoded locally; nothing was sent.":"فُكّ محليًا؛ لم يُرسل شيء."}</small></p>`;
+}
+
+/* 3) Email registration check (disclosed sends only) */
+const NT_EMAIL_MANUAL=[
+ ["Google","https://accounts.google.com/"],["Microsoft","https://account.microsoft.com/"],
+ ["Apple","https://appleid.apple.com/"],["Facebook","https://www.facebook.com/login/identify/"],
+ ["Instagram","https://www.instagram.com/accounts/password/reset/"],
+ ["X (Twitter)","https://x.com/account/begin_password_reset"],
+ ["LinkedIn","https://www.linkedin.com/uas/request-password-reset"],
+ ["Amazon","https://www.amazon.com/ap/forgotpassword"],["Netflix","https://www.netflix.com/LoginHelp"],
+ ["PayPal","https://www.paypal.com/authflow/password-recovery/"],["Adobe","https://account.adobe.com/"],
+ ["Dropbox","https://www.dropbox.com/forgot"],["Spotify","https://www.spotify.com/password-reset/"],
+ ["Discord","https://discord.com/login"],["Telegram","https://web.telegram.org/"],
+ ["Snapchat","https://accounts.snapchat.com/accounts/password_reset_options"],
+ ["TikTok","https://www.tiktok.com/login"],["Steam","https://help.steampowered.com/en/wizard/HelpWithLoginInfo"],
+ ["Epic Games","https://www.epicgames.com/id/login"]
+];
+async function ntMd5Hex(text){
+ /* MD5 is needed only as Gravatar's public identifier, not for security.
+    Small self-contained implementation. */
+ function rl(v,s){return (v<<s)|(v>>>(32-s))}
+ function add(x,y){return (x+y)|0}
+ const K=[];for(let i=0;i<64;i++)K.push(Math.floor(Math.abs(Math.sin(i+1))*4294967296)|0);
+ const S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+ const bytes=[...new TextEncoder().encode(text)];
+ const bitLen=bytes.length*8;
+ bytes.push(0x80);
+ while(bytes.length%64!==56)bytes.push(0);
+ for(let i=0;i<8;i++)bytes.push(Math.floor(bitLen/Math.pow(2,8*i))%256);
+ let a0=0x67452301|0,b0=0xefcdab89|0,c0=0x98badcfe|0,d0=0x10325476|0;
+ for(let chunk=0;chunk<bytes.length;chunk+=64){
+  const M=[];
+  for(let i=0;i<16;i++)M.push(bytes[chunk+i*4]|(bytes[chunk+i*4+1]<<8)|(bytes[chunk+i*4+2]<<16)|(bytes[chunk+i*4+3]<<24));
+  let A=a0,B=b0,C=c0,D=d0;
+  for(let i=0;i<64;i++){
+   let F,g;
+   if(i<16){F=(B&C)|(~B&D);g=i}
+   else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16}
+   else if(i<48){F=B^C^D;g=(3*i+5)%16}
+   else{F=C^(B|~D);g=(7*i)%16}
+   const tmp=D;D=C;C=B;
+   B=add(B,rl(add(add(A,F),add(K[i],M[g])),S[i]));
+   A=tmp;
+  }
+  a0=add(a0,A);b0=add(b0,B);c0=add(c0,C);d0=add(d0,D);
+ }
+ return [a0,b0,c0,d0].map(v=>[0,8,16,24].map(s=>((v>>s)&255).toString(16).padStart(2,"0")).join("")).join("");
+}
+function ntStatusLabel(status){
+ const labels=english?{found:"FOUND",not_found:"NOT FOUND",unknown:"UNKNOWN",manual:"MANUAL LINK"}
+  :{found:"موجود",not_found:"غير موجود",unknown:"غير مؤكد",manual:"رابط يدوي"};
+ return labels[status]||status;
+}
+async function runNtEmail(){
+ const out=document.getElementById("ntEmailResult");
+ if(!newGuard(out))return;
+ const email=document.getElementById("ntEmailInput").value.trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+  out.innerHTML=`<p class="warn">${english?"Enter your own valid email address.":"أدخل بريدك الإلكتروني الصحيح."}</p>`;return;
+ }
+ out.innerHTML=`<p>${english?"Checking GitHub and Gravatar as disclosed…":"جارٍ الفحص في GitHub وGravatar كما أُفصح…"}</p>`;
+ const rows=[];
+ const md5=await ntMd5Hex(email);
+ try{
+  const res=await fetch("https://www.gravatar.com/avatar/"+md5+"?d=404");
+  rows.push({site:"Gravatar",status:res.ok?"found":res.status===404?"not_found":"unknown",
+   url:"https://gravatar.com/"+md5,
+   detail:english?"Public avatar/profile for this email's MD5 hash (only the hash was sent).":"صورة/ملف عام لبصمة MD5 لبريدك (أُرسلت البصمة فقط)."});
+ }catch{
+  rows.push({site:"Gravatar",status:"unknown",url:"https://gravatar.com/"+md5,
+   detail:english?"Request failed (network/CORS); not bypassed.":"فشل الطلب (شبكة/قيود نطاقات)؛ لم يُتجاوز."});
+ }
+ try{
+  const res=await fetch("https://api.github.com/search/users?q="+encodeURIComponent(email+" in:email"),
+   {headers:{Accept:"application/vnd.github+json"}});
+  if(res.ok){
+   const data=await res.json();
+   rows.push({site:"GitHub",status:data.total_count?"found":"not_found",
+    url:"https://github.com/settings/emails",
+    detail:data.total_count?(english?"A GitHub account publicly lists this email.":"حساب GitHub يعلن هذا البريد.")
+     :(english?"No GitHub account publicly lists this email (a private-email account would not show).":"لا حساب GitHub يعلن هذا البريد (الحساب ببريد خاص لا يظهر).")});
+  }else{
+   rows.push({site:"GitHub",status:"unknown",url:"https://github.com/settings/emails",
+    detail:(english?"GitHub API answered HTTP ":"ردّت واجهة GitHub بـHTTP ")+res.status+(english?" (rate limit or block; not bypassed).":" (حد معدل أو حظر؛ لم يُتجاوز).")});
+  }
+ }catch{
+  rows.push({site:"GitHub",status:"unknown",url:"https://github.com/settings/emails",
+   detail:english?"Request failed; not bypassed.":"فشل الطلب؛ لم يُتجاوز."});
+ }
+ for(const [name,url] of NT_EMAIL_MANUAL)
+  rows.push({site:name,status:"manual",url,
+   detail:english?"Not checked automatically (login/reset flows and bot protection are never driven or bypassed). Open it yourself; your email is not in the link.":"لا يُفحص آليًا (لا نقود تدفقات تسجيل/استرداد ولا نتجاوز حماية الروبوتات). افتحه بنفسك؛ بريدك ليس في الرابط."});
+ out.innerHTML=`<p class="ok">${english?"Checked for real: Gravatar and GitHub. The rest are manual links — no result is claimed for them and nothing was sent to them.":"فُحص فعليًا: Gravatar وGitHub. والبقية روابط يدوية؛ لا تُدّعى لها نتيجة ولم يُرسل إليها شيء."}</p><div class="rows">`
+  +rows.map(r=>`<div class="row"><span class="key">${esc(r.site)}</span><span class="value">${esc(ntStatusLabel(r.status))} — ${esc(r.detail)} <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.url)}</a></span></div>`).join("")
+  +"</div>";
+}
+
+/* 4) Passive subdomains (disclosed) */
+function ntCleanDomain(raw){
+ let domain=(raw||"").trim().toLowerCase().replace(/^https?:\/\//,"").split("/")[0].split(":")[0];
+ domain=domain.replace(/^\*\./,"").replace(/^www\./,"");
+ return /^[a-z0-9.\-]+\.[a-z]{2,}$/.test(domain)?domain:null;
+}
+async function runNtSubdomains(){
+ const out=document.getElementById("ntSubResult");
+ if(!newGuard(out))return;
+ const domain=ntCleanDomain(document.getElementById("ntSubInput").value);
+ if(!domain){
+  out.innerHTML=`<p class="warn">${english?"Enter a valid domain, e.g. example.com":"أدخل نطاقًا صحيحًا، مثل example.com"}</p>`;return;
+ }
+ out.innerHTML=`<p>${english?"Querying crt.sh and Cert Spotter as disclosed…":"جارٍ الاستعلام من crt.sh وCert Spotter كما أُفصح…"}</p>`;
+ const found=new Set(),sources=[];
+ try{
+  const res=await fetch("https://crt.sh/?q="+encodeURIComponent("%."+domain)+"&output=json");
+  if(res.ok){
+   for(const entry of await res.json())
+    for(const name of String(entry.name_value||"").split("\n")){
+     const clean=name.trim().toLowerCase().replace(/^\*\./,"");
+     if(clean===domain||clean.endsWith("."+domain))found.add(clean);
+    }
+   sources.push("crt.sh: ok");
+  }else sources.push("crt.sh: HTTP "+res.status);
+ }catch{sources.push("crt.sh: "+(english?"failed/CORS":"فشل/قيود نطاقات"))}
+ try{
+  const res=await fetch("https://api.certspotter.com/v1/issuances?domain="+encodeURIComponent(domain)+"&include_subdomains=true&expand=dns_names");
+  if(res.ok){
+   for(const entry of await res.json())
+    for(const name of entry.dns_names||[]){
+     const clean=String(name).trim().toLowerCase().replace(/^\*\./,"");
+     if(clean===domain||clean.endsWith("."+domain))found.add(clean);
+    }
+   sources.push("Cert Spotter: ok");
+  }else sources.push("Cert Spotter: HTTP "+res.status);
+ }catch{sources.push("Cert Spotter: "+(english?"failed/CORS":"فشل/قيود نطاقات"))}
+ const list=[...found].sort();
+ if(!list.length){
+  out.innerHTML=`<p class="warn">${english?"No subdomains returned. Sources: ":"لم تُعد نطاقات فرعية. المصادر: "}${esc(sources.join(" · "))}. ${english?"Passive history only; names without public certificates are invisible, and the CLI check is: nexus --subdomains "+domain:"تاريخ سلبي فقط؛ الأسماء بلا شهادات عامة لا تظهر، وفحص CLI: nexus --subdomains "+domain}</p>`;return;
+ }
+ out.innerHTML=`<p class="ok">${english?list.length+" name(s) from public certificate logs ("+sources.join(" · ")+"). Passive history: a listed name may no longer resolve. The target itself was not contacted.":"وُجد "+list.length+" اسمًا من سجلات الشهادات العامة ("+sources.join(" · ")+"). تاريخ سلبي: الاسم المدرج قد لا يعمل اليوم. لم يُتصل بالنطاق نفسه."}</p>`
+  +`<pre dir="ltr" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#101827;border:1px solid #2b3d57;border-radius:12px;padding:13px 16px">${esc(list.slice(0,1000).join("\n"))}</pre>`;
+}
+
+/* 5) Browser fingerprint signals (local, self-implemented) */
+function ntFontAvailable(font){
+ try{
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  const text="mmmmmmmmmmlliWQ@123";
+  ctx.font="72px monospace";const base=ctx.measureText(text).width;
+  ctx.font='72px "'+font+'", monospace';
+  return Math.abs(ctx.measureText(text).width-base)>0.5;
+ }catch{return false}
+}
+function runNtFingerprint(){
+ const out=document.getElementById("ntFpResult");
+ if(!newGuard(out))return;
+ const nav=navigator,scr=screen;
+ let webgl="—";
+ try{
+  const gl=document.createElement("canvas").getContext("webgl");
+  if(gl){
+   const ext=gl.getExtension("WEBGL_debug_renderer_info");
+   webgl=(ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))||"WebGL";
+  }
+ }catch{}
+ const fonts=["Arial","Helvetica","Times New Roman","Courier New","Georgia","Verdana","Tahoma","Segoe UI","Roboto","Noto Sans Arabic","Geeza Pro","PingFang SC","Microsoft YaHei"]
+  .filter(ntFontAvailable);
+ let canvasHash="—";
+ try{
+  const canvas=document.createElement("canvas");canvas.width=240;canvas.height=60;
+  const ctx=canvas.getContext("2d");
+  ctx.textBaseline="top";ctx.font="16px Arial";ctx.fillStyle="#f60";
+  ctx.fillRect(10,10,120,30);ctx.fillStyle="#069";
+  ctx.fillText("NEXUS-NET fingerprint",12,16);
+  const data=canvas.toDataURL();
+  let hash=0;for(let i=0;i<data.length;i++)hash=((hash<<5)-hash+data.charCodeAt(i))|0;
+  canvasHash=(hash>>>0).toString(16);
+ }catch{}
+ const rows=english?[
+  ["User agent",nav.userAgent],["Platform",nav.platform||"—"],
+  ["Languages",(nav.languages||[nav.language]).join(", ")],
+  ["Timezone",Intl.DateTimeFormat().resolvedOptions().timeZone||"—"],
+  ["Timezone offset (minutes)",String(new Date().getTimezoneOffset())],
+  ["Screen",scr.width+"×"+scr.height+" @"+(window.devicePixelRatio||1)+"x, color depth "+scr.colorDepth],
+  ["Window",window.innerWidth+"×"+window.innerHeight],
+  ["CPU cores (hardwareConcurrency)",String(nav.hardwareConcurrency||"—")],
+  ["Device memory (GB, if exposed)",String(nav.deviceMemory||"—")],
+  ["Touch points",String(nav.maxTouchPoints||0)],
+  ["WebGL renderer",String(webgl)],
+  ["Canvas rendering hash (local demo)",canvasHash],
+  ["Detected fonts (sample)",fonts.join(", ")||"none of the sample"],
+  ["Cookies enabled",String(nav.cookieEnabled)],
+  ["Do Not Track",String(nav.doNotTrack||"—")],
+  ["Online",String(nav.onLine)]
+ ]:[
+  ["وكيل المستخدم (User agent)",nav.userAgent],["المنصة",nav.platform||"—"],
+  ["اللغات",(nav.languages||[nav.language]).join(", ")],
+  ["المنطقة الزمنية",Intl.DateTimeFormat().resolvedOptions().timeZone||"—"],
+  ["فرق المنطقة الزمنية (دقائق)",String(new Date().getTimezoneOffset())],
+  ["الشاشة",scr.width+"×"+scr.height+" @"+(window.devicePixelRatio||1)+"x، عمق اللون "+scr.colorDepth],
+  ["النافذة",window.innerWidth+"×"+window.innerHeight],
+  ["نواة المعالج (hardwareConcurrency)",String(nav.hardwareConcurrency||"—")],
+  ["ذاكرة الجهاز (GB إن أُتيحت)",String(nav.deviceMemory||"—")],
+  ["نقاط اللمس",String(nav.maxTouchPoints||0)],
+  ["عارض WebGL",String(webgl)],
+  ["بصمة رسم Canvas (عرض محلي)",canvasHash],
+  ["خطوط مكتشفة (عينة)",fonts.join(", ")||"لا شيء من العينة"],
+  ["ملفات تعريف الارتباط مفعلة",String(nav.cookieEnabled)],
+  ["عدم التتبع (Do Not Track)",String(nav.doNotTrack||"—")],
+  ["متصل بالشبكة",String(nav.onLine)]
+ ];
+ out.innerHTML=`<p class="ok">${english?"Computed locally just now; nothing was stored or sent. Any site you visit can read signals like these, and combined they can distinguish your browser even without cookies.":"حُسبت محليًا الآن؛ لم يُحفظ شيء ولم يُرسل شيء. أي موقع تزوره يستطيع قراءة إشارات كهذه، واجتماعها قد يميّز متصفحك حتى دون ملفات تعريف ارتباط."}</p>`+rowsHtml(rows);
+}
+
+/* 6) File encryption (WebCrypto AES-256-GCM + PBKDF2) */
+const NT_ENC_MAGIC="NEXENC-WEB1\n";
+async function ntDeriveKey(password,salt){
+ const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey(
+  {name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},material,
+  {name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function runNtEncrypt(){
+ const out=document.getElementById("ntEncResult");
+ if(!newGuard(out))return;
+ const file=pickFile("ntEncFile");
+ const password=document.getElementById("ntEncPassword").value;
+ const mode=document.getElementById("ntEncMode").value;
+ if(!file){needFile(out);return}
+ if(!password){
+  out.innerHTML=`<p class="warn">${english?"Enter a password. Losing it loses the file forever.":"أدخل كلمة مرور. ضياعها يعني ضياع الملف نهائيًا."}</p>`;return;
+ }
+ out.innerHTML=`<p>${english?"Working locally…":"جارٍ العمل محليًا…"}</p>`;
+ try{
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  const magic=new TextEncoder().encode(NT_ENC_MAGIC);
+  if(mode==="encrypt"){
+   const salt=crypto.getRandomValues(new Uint8Array(16));
+   const iv=crypto.getRandomValues(new Uint8Array(12));
+   const key=await ntDeriveKey(password,salt);
+   const cipher=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,bytes));
+   const blob=new Blob([magic,salt,iv,cipher],{type:"application/octet-stream"});
+   ntDownload(blob,file.name+".nexenc");
+   out.innerHTML=`<p class="ok">${english?"Encrypted locally (AES-256-GCM, PBKDF2 600,000 iterations) and downloaded as "+esc(file.name)+".nexenc. Keep the password safe: losing it loses the file forever, with no recovery.":"شُفّر محليًا (AES-256-GCM وPBKDF2 بـ600 ألف تكرار) ونُزّل باسم "+esc(file.name)+".nexenc. احفظ كلمة المرور: ضياعها يعني ضياع الملف نهائيًا دون أي استرداد."}</p>`;
+  }else{
+   const headerLen=magic.length+16+12;
+   const head=new TextDecoder().decode(bytes.slice(0,magic.length));
+   if(head!==NT_ENC_MAGIC||bytes.length<headerLen+16)
+    throw new Error("format");
+   const salt=bytes.slice(magic.length,magic.length+16);
+   const iv=bytes.slice(magic.length+16,headerLen);
+   const key=await ntDeriveKey(password,salt);
+   const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,bytes.slice(headerLen));
+   const name=file.name.endsWith(".nexenc")?file.name.slice(0,-7):file.name+".decrypted";
+   ntDownload(new Blob([plain]),name);
+   out.innerHTML=`<p class="ok">${english?"Decrypted locally and downloaded as "+esc(name)+".":"فُكّ التشفير محليًا ونُزّل باسم "+esc(name)+"."}</p>`;
+  }
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Failed: wrong password, corrupted file, or not a web-format .nexenc file (CLI ChaCha20 files decrypt only in the CLI). Nothing was written.":"فشل: كلمة مرور خاطئة أو ملف تالف أو ليس ملف .nexenc بصيغة الويب (ملفات CLI ‏ChaCha20 تُفك في CLI فقط). لم يُكتب شيء."}</p>`;
+ }
+}
+
+/* 7) Password generator + strength (local) */
+const NT_WORDS=("amber anchor apple arch arrow atlas autumn baker bamboo beacon birch breeze bridge brook canyon cedar cipher cliff clover cobalt comet copper coral creek crystal dawn delta desert dolphin dragon dune eagle ember emerald falcon feather fern flint forest frost galaxy garden garnet glacier harbor harvest hazel heron horizon island ivory jasper juniper karma lagoon lantern laurel lemon lighthouse lilac linen lotus magnet mango maple marble meadow meteor mint mirror monarch moonstone mosaic moss nectar nightingale oasis obsidian ocean olive onyx opal orchard osprey otter pearl pebble pepper pine pioneer planet plume polar pond prairie quartz quill rain raven reed ridge river robin rocket rowan ruby saddle sage sahara salmon sandstone sapphire satin savanna scarlet sequoia shadow shell sienna silver sky slate snow solar sparrow spice spruce star stone storm stream summit sun surf swallow talon tamarind tangerine temple thistle thunder tide timber topaz trail tulip tundra turtle twilight umber valley vanilla velvet verdant violet viper volcano walnut wander wave whisper willow wind winter wisteria wolf wonder woodland yarrow yellow zephyr zenith zinc zircon").split(" ");
+function ntRandomInt(max){
+ const limit=Math.floor(4294967296/max)*max;
+ const buf=new Uint32Array(1);
+ do{crypto.getRandomValues(buf)}while(buf[0]>=limit);
+ return buf[0]%max;
+}
+function ntStrength(password){
+ let pool=0;
+ if(/[a-z]/.test(password))pool+=26;
+ if(/[A-Z]/.test(password))pool+=26;
+ if(/[0-9]/.test(password))pool+=10;
+ if(/[^A-Za-z0-9]/.test(password))pool+=32;
+ pool=Math.max(pool,2);
+ let bits=password.length*Math.log2(pool);
+ const notes=[],lowered=password.toLowerCase();
+ const common=["password","123456","qwerty","abc123","letmein","admin","welcome","monkey","dragon","football","iloveyou","sunshine","master","shadow","superman","passw0rd"];
+ if(common.some(w=>lowered.includes(w))){bits=Math.min(bits,12);notes.push(english?"Contains a very common password/word.":"يحتوي كلمة مرور/كلمة شائعة جدًا.")}
+ if(/(.)\1{2,}/.test(password)){bits*=0.8;notes.push(english?"Repeated characters weaken it.":"الأحرف المكررة تضعفه.")}
+ for(const seq of ["abcdefghijklmnopqrstuvwxyz","0123456789","qwertyuiop","asdfghjkl","zxcvbnm"]){
+  let hit=false;
+  for(let i=0;i+4<=seq.length;i++){
+   const part=seq.substr(i,4);
+   if(lowered.includes(part)||lowered.includes([...part].reverse().join(""))){hit=true;break}
+  }
+  if(hit){bits*=0.75;notes.push(english?"Contains a keyboard/alphabet sequence.":"يحتوي تسلسل لوحة مفاتيح/أبجدية.");break}
+ }
+ if(/(19|20)\d\d/.test(password)){bits*=0.9;notes.push(english?"Contains a year-like number.":"يحتوي رقمًا يشبه سنة.")}
+ bits=Math.max(1,bits);
+ const seconds=Math.pow(2,bits)/1e10;
+ const crack=seconds<60?(english?"seconds":"ثوانٍ"):seconds<3600?(english?"minutes":"دقائق")
+  :seconds<86400?(english?"hours":"ساعات"):seconds<86400*365?(english?"days to months":"أيام إلى أشهر")
+  :seconds<86400*365*1000?(english?"years to centuries":"سنوات إلى قرون")
+  :(english?"far beyond a human lifetime":"أبعد بكثير من عمر إنسان");
+ const score=bits<28?0:bits<36?1:bits<60?2:bits<90?3:4;
+ return{bits:Math.round(bits*10)/10,score,crack,notes};
+}
+function ntShowPassword(value,entropyBits){
+ const out=document.getElementById("ntPwResult");
+ const strength=ntStrength(value);
+ out.innerHTML=rowsHtml([
+  [english?"Generated (local, not stored/sent)":"المولّدة (محليًا، لا تُحفظ ولا تُرسل)",value],
+  [english?"Entropy (bits)":"الإنتروبيا (بت)",String(Math.round(entropyBits*10)/10)],
+  [english?"Strength score (0–4, rough)":"درجة القوة (0–4، تقريبية)",String(strength.score)],
+  [english?"Offline crack time (rough)":"زمن الكسر دون اتصال (تقريبي)",strength.crack]
+ ])+`<p><small>${english?"Store it in a password manager. The estimate is rough; reuse across sites matters more than any score.":"احفظها في مدير كلمات مرور. التقدير تقريبي؛ وإعادة الاستخدام في مواقع عدة أهم من أي درجة."}</small></p>`;
+}
+function runNtGenPassword(){
+ const out=document.getElementById("ntPwResult");
+ if(!newGuard(out))return;
+ const length=Math.max(8,Math.min(128,Number(document.getElementById("ntPwLength").value)||20));
+ const alphabet="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[]{}";
+ let value="";
+ do{
+  value=Array.from({length},()=>alphabet[ntRandomInt(alphabet.length)]).join("");
+ }while(!(/[a-z]/.test(value)&&/[A-Z]/.test(value)&&/[0-9]/.test(value)&&/[^A-Za-z0-9]/.test(value)));
+ ntShowPassword(value,length*Math.log2(alphabet.length));
+}
+function runNtGenPhrase(){
+ const out=document.getElementById("ntPwResult");
+ if(!newGuard(out))return;
+ const words=Array.from({length:6},()=>NT_WORDS[ntRandomInt(NT_WORDS.length)]);
+ ntShowPassword(words.join("-"),6*Math.log2(NT_WORDS.length));
+}
+function runNtEvalPassword(){
+ const out=document.getElementById("ntPwResult");
+ if(!newGuard(out))return;
+ const value=document.getElementById("ntPwEval").value;
+ if(!value){
+  out.innerHTML=`<p class="warn">${english?"Type your own password to evaluate it locally.":"اكتب كلمة مرورك أنت لتقييمها محليًا."}</p>`;return;
+ }
+ const strength=ntStrength(value);
+ out.innerHTML=rowsHtml([
+  [english?"Entropy estimate (bits)":"الإنتروبيا التقديرية (بت)",String(strength.bits)],
+  [english?"Strength score (0–4, rough)":"درجة القوة (0–4، تقريبية)",String(strength.score)],
+  [english?"Offline crack time (rough)":"زمن الكسر دون اتصال (تقريبي)",strength.crack],
+  [english?"Notes":"ملاحظات",strength.notes.join(" ")||(english?"No obvious pattern found.":"لا نمط واضح.")]
+ ])+`<p><small>${english?"Evaluated locally; not stored or sent. Rough estimate only — reuse across sites matters more.":"قُيّمت محليًا؛ لم تُحفظ ولم تُرسل. تقدير تقريبي فقط؛ وإعادة الاستخدام أهم."}</small></p>`;
+}
+
+/* 8) QR create/read (vendored libraries, lazy-loaded locally) */
+let ntQrLibsPromise=null,ntQrStream=null,ntQrTimer=null,ntQrCanvas=null;
+function ntLoadScript(src){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src=src;script.onload=resolve;script.onerror=reject;
+  document.head.appendChild(script);
+ });
+}
+function ntLoadQrLibs(){
+ if(!ntQrLibsPromise){
+  ntQrLibsPromise=(async()=>{
+   if(typeof qrcode==="undefined"){
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=2.7.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=2.7.0");
+   }
+   if(typeof jsQR==="undefined")
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=2.7.0");
+  })();
+ }
+ return ntQrLibsPromise;
+}
+async function runNtQrMake(){
+ const out=document.getElementById("ntQrResult");
+ const wrap=document.getElementById("ntQrCanvasWrap");
+ if(!newGuard(out))return;
+ const text=document.getElementById("ntQrText").value.trim();
+ if(!text){
+  out.innerHTML=`<p class="warn">${english?"Enter text or a link first.":"أدخل نصًا أو رابطًا أولًا."}</p>`;return;
+ }
+ try{
+  await ntLoadQrLibs();
+  let qr=null;
+  for(let type=1;type<=40;type++){
+   try{
+    const candidate=qrcode(type,"M");
+    candidate.addData(text,"Byte");candidate.make();
+    qr=candidate;break;
+   }catch{}
+  }
+  if(!qr)throw new Error("too long");
+  const count=qr.getModuleCount(),scale=8,quiet=4;
+  const size=(count+quiet*2)*scale;
+  ntQrCanvas=document.createElement("canvas");
+  ntQrCanvas.width=size;ntQrCanvas.height=size;
+  ntQrCanvas.style.cssText="width:min(320px,100%);height:auto;border-radius:12px;background:#fff;margin-top:12px";
+  const ctx=ntQrCanvas.getContext("2d");
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,size,size);
+  ctx.fillStyle="#000";
+  for(let r=0;r<count;r++)for(let c=0;c<count;c++)
+   if(qr.isDark(r,c))ctx.fillRect((c+quiet)*scale,(r+quiet)*scale,scale,scale);
+  wrap.innerHTML="";wrap.appendChild(ntQrCanvas);
+  document.getElementById("ntQrDownloadBtn").hidden=false;
+  out.innerHTML=`<p class="ok">${english?"Created locally. Nothing was sent.":"أُنشئ محليًا. لم يُرسل شيء."}</p>`;
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Could not create that QR (text too long, or the local library failed to load).":"تعذر إنشاء QR هذا (النص طويل جدًا، أو فشل تحميل المكتبة المحلية)."}</p>`;
+ }
+}
+function ntShowQrDecoded(text){
+ const out=document.getElementById("ntQrResult");
+ let html=`<p class="ok">${english?"Decoded locally. The content was NOT opened automatically:":"فُكّ محليًا. لم يُفتح المحتوى تلقائيًا:"}</p>`
+  +rowsHtml([[english?"QR content":"محتوى QR",text]]);
+ if(/^https?:\/\//i.test(text.trim())||/^[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(text.trim())){
+  try{
+   const result=checkUrlData(text.trim());
+   html+=rowsHtml([
+    [english?"Real host (link check)":"المضيف الحقيقي (فحص الرابط)",result.host],
+    [english?"Clean link (not opened)":"الرابط النظيف (لم يُفتح)",result.cleanUrl]
+   ])+warnHtml(result.warnings)
+   +`<p><small>${english?"Opening it is your decision after this check. A clean result does not guarantee the destination is safe.":"فتحه قرارك بعد هذا الفحص. نتيجة نظيفة لا تضمن سلامة الوجهة."}</small></p>`;
+  }catch{
+   html+=`<p class="warn">${english?"That does not parse as a valid http(s) link; do not open it blindly.":"لا يُقرأ كرابط http(s) صحيح؛ لا تفتحه دون تحقق."}</p>`;
+  }
+ }
+ out.innerHTML=html;
+}
+async function ntDecodeQrFromCanvas(canvas){
+ await ntLoadQrLibs();
+ const ctx=canvas.getContext("2d",{willReadFrequently:true});
+ const image=ctx.getImageData(0,0,canvas.width,canvas.height);
+ const code=jsQR(image.data,canvas.width,canvas.height,{inversionAttempts:"attemptBoth"});
+ return code?code.data:null;
+}
+async function runNtQrRead(){
+ const out=document.getElementById("ntQrResult");
+ if(!newGuard(out))return;
+ const file=pickFile("ntQrFile");
+ if(!file){needFile(out);return}
+ try{
+  const bitmap=await createImageBitmap(file);
+  const canvas=document.createElement("canvas");
+  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+  canvas.width=Math.round(bitmap.width*scale);
+  canvas.height=Math.round(bitmap.height*scale);
+  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const text=await ntDecodeQrFromCanvas(canvas);
+  if(text)ntShowQrDecoded(text);
+  else out.innerHTML=`<p class="warn">${english?"No QR code found in that image. Try a sharper, straighter photo.":"لم يُوجد رمز QR في تلك الصورة. جرّب صورة أوضح وأقوم."}</p>`;
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Could not read that image locally.":"تعذر قراءة تلك الصورة محليًا."}</p>`;
+ }
+}
+function ntStopCamera(){
+ if(ntQrTimer){clearInterval(ntQrTimer);ntQrTimer=null}
+ if(ntQrStream){ntQrStream.getTracks().forEach(t=>t.stop());ntQrStream=null}
+ const video=document.getElementById("ntQrVideo");
+ video.hidden=true;video.srcObject=null;
+ document.getElementById("ntQrStopBtn").hidden=true;
+}
+async function runNtQrCamera(){
+ const out=document.getElementById("ntQrResult");
+ if(!newGuard(out))return;
+ const video=document.getElementById("ntQrVideo");
+ try{
+  await ntLoadQrLibs();
+  ntQrStream=await navigator.mediaDevices.getUserMedia(
+   {video:{facingMode:"environment"},audio:false});
+  video.srcObject=ntQrStream;video.hidden=false;
+  await video.play();
+  document.getElementById("ntQrStopBtn").hidden=false;
+  out.innerHTML=`<p>${english?"Camera on with your permission, reading locally. Point it at a QR code; nothing is recorded or sent.":"الكاميرا تعمل بإذنك وتقرأ محليًا. وجّهها إلى رمز QR؛ لا يُسجل شيء ولا يُرسل شيء."}</p>`;
+  const canvas=document.createElement("canvas");
+  ntQrTimer=setInterval(async()=>{
+   if(!video.videoWidth)return;
+   canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+   canvas.getContext("2d").drawImage(video,0,0);
+   const text=await ntDecodeQrFromCanvas(canvas).catch(()=>null);
+   if(text){ntStopCamera();ntShowQrDecoded(text)}
+  },350);
+ }catch(e){
+  ntStopCamera();
+  out.innerHTML=`<p class="warn">${english?"Camera unavailable or permission denied. You can still read QR from an image file.":"الكاميرا غير متاحة أو رُفض الإذن. ما زال بإمكانك قراءة QR من ملف صورة."}</p>`;
+ }
+}
+
+/* 9) Wayback history (disclosed) */
+async function runNtWayback(){
+ const out=document.getElementById("ntWaybackResult");
+ if(!newGuard(out))return;
+ const target=document.getElementById("ntWaybackInput").value.trim();
+ let query,matchType="";
+ if(target.includes("://")){
+  try{
+   const url=new URL(target);
+   if(url.protocol!=="http:"&&url.protocol!=="https:")throw new Error("scheme");
+   query=target;
+  }catch{
+   out.innerHTML=`<p class="warn">${english?"Enter a valid http(s) URL or a domain.":"أدخل رابط http(s) صحيحًا أو نطاقًا."}</p>`;return;
+  }
+ }else{
+  const domain=ntCleanDomain(target);
+  if(!domain){
+   out.innerHTML=`<p class="warn">${english?"Enter a valid domain or URL.":"أدخل نطاقًا أو رابطًا صحيحًا."}</p>`;return;
+  }
+  query=domain+"/*";matchType="&matchType=domain";
+ }
+ out.innerHTML=`<p>${english?"Querying web.archive.org as disclosed…":"جارٍ الاستعلام من web.archive.org كما أُفصح…"}</p>`;
+ try{
+  const res=await fetch("https://web.archive.org/cdx/search/cdx?url="
+   +encodeURIComponent(query)
+   +"&output=json&fl=timestamp,original,statuscode,mimetype&filter=statuscode:200&collapse=timestamp:8&limit=200"+matchType);
+  if(!res.ok){
+   /* CDX can be very slow for large domains: fall back to the
+      availability API (closest snapshot) and say so honestly. */
+   const fb=await fetch("https://archive.org/wayback/available?url="+encodeURIComponent(target));
+   const closest=fb.ok?((await fb.json()).archived_snapshots||{}).closest:null;
+   if(closest&&closest.available){
+    const ts=closest.timestamp||"";
+    const date=ts.slice(0,4)+"-"+ts.slice(4,6)+"-"+ts.slice(6,8);
+    out.innerHTML=`<p class="warn">${english?"The full archive index failed or timed out, so this is only the closest snapshot, not the full history. Try again later for the full list.":"فشل فهرس الأرشيف الكامل أو انتهت مهلته، فهذه أقرب لقطة فقط لا التاريخ الكامل. حاول لاحقًا للقائمة الكاملة."}</p><div class="rows"><div class="row"><span class="key">${esc(date)}</span><span class="value">${esc(target)} — <a href="${esc(closest.url)}" target="_blank" rel="noopener noreferrer">${english?"closest snapshot":"أقرب لقطة"}</a></span></div></div>`;
+    return;
+   }
+   throw new Error("http "+res.status);
+  }
+  const rows=await res.json();
+  const snapshots=(rows||[]).slice(1);
+  if(!snapshots.length){
+   out.innerHTML=`<p class="warn">${english?"No snapshots in the public archive index for that target. That does not prove a page never existed.":"لا لقطات في فهرس الأرشيف العام لذلك الهدف. هذا لا يثبت أن الصفحة لم توجد."}</p>`;return;
+  }
+  out.innerHTML=`<p class="ok">${english?snapshots.length+" snapshot(s) from the public archive index. Archived content may be incomplete.":"وُجدت "+snapshots.length+" لقطة من فهرس الأرشيف العام. المحتوى المؤرشف قد يكون ناقصًا."}</p><div class="rows">`
+   +snapshots.map(row=>{
+     const ts=row[0],original=row[1];
+     const date=ts.slice(0,4)+"-"+ts.slice(4,6)+"-"+ts.slice(6,8);
+     const snap="https://web.archive.org/web/"+ts+"/"+original;
+     return `<div class="row"><span class="key">${esc(date)}</span><span class="value">${esc(original)} — <a href="${esc(snap)}" target="_blank" rel="noopener noreferrer">${english?"snapshot":"اللقطة"}</a></span></div>`;
+    }).join("")+"</div>";
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Archive request failed (network, CORS or service limit). The CLI check is: nexus --wayback "+esc(target):"فشل طلب الأرشيف (شبكة أو قيود نطاقات أو حد خدمة). فحص CLI: nexus --wayback "+esc(target)}</p>`;
+ }
+}
+
+/* 10) Media conversion: light local (Web Audio / MediaRecorder) +
+       optional ffmpeg.wasm after separate consent (disclosed download) */
+function ntWavBlob(audioBuffer){
+ const channels=Math.min(2,audioBuffer.numberOfChannels);
+ const length=audioBuffer.length,rate=audioBuffer.sampleRate;
+ const bytesPerSample=2,blockAlign=channels*bytesPerSample;
+ const buffer=new ArrayBuffer(44+length*blockAlign);
+ const view=new DataView(buffer);
+ const writeStr=(offset,str)=>{for(let i=0;i<str.length;i++)view.setUint8(offset+i,str.charCodeAt(i))};
+ writeStr(0,"RIFF");view.setUint32(4,36+length*blockAlign,true);
+ writeStr(8,"WAVE");writeStr(12,"fmt ");
+ view.setUint32(16,16,true);view.setUint16(20,1,true);
+ view.setUint16(22,channels,true);view.setUint32(24,rate,true);
+ view.setUint32(28,rate*blockAlign,true);view.setUint16(32,blockAlign,true);
+ view.setUint16(34,16,true);writeStr(36,"data");
+ view.setUint32(40,length*blockAlign,true);
+ const channelData=[];
+ for(let c=0;c<channels;c++)channelData.push(audioBuffer.getChannelData(c));
+ let offset=44;
+ for(let i=0;i<length;i++)for(let c=0;c<channels;c++){
+  const sample=Math.max(-1,Math.min(1,channelData[c][i]));
+  view.setInt16(offset,sample<0?sample*0x8000:sample*0x7FFF,true);
+  offset+=2;
+ }
+ return new Blob([buffer],{type:"audio/wav"});
+}
+async function runNtMediaLocal(){
+ const out=document.getElementById("ntMediaResult");
+ if(!newGuard(out))return;
+ const file=pickFile("ntMediaFile");
+ if(!file){needFile(out);return}
+ const isVideo=file.type.startsWith("video/");
+ out.innerHTML=`<p>${english?"Converting locally; the file is not uploaded…":"جارٍ التحويل محليًا؛ الملف لا يُرفع…"}</p>`;
+ try{
+  if(!isVideo){
+   const context=new (window.AudioContext||window.webkitAudioContext)();
+   const decoded=await context.decodeAudioData(await file.arrayBuffer());
+   const name=file.name.replace(/\.[^.]+$/,"")+".wav";
+   ntDownload(ntWavBlob(decoded),name);
+   await context.close();
+   out.innerHTML=`<p class="ok">${english?"Converted locally to WAV and downloaded as "+esc(name)+".":"حُوّل محليًا إلى WAV ونُزّل باسم "+esc(name)+"."}</p>`;
+   return;
+  }
+  if(typeof MediaRecorder==="undefined")throw new Error("recorder");
+  const video=document.createElement("video");
+  video.src=URL.createObjectURL(file);video.muted=true;video.playsInline=true;
+  await new Promise((resolve,reject)=>{
+   video.onloadedmetadata=resolve;video.onerror=reject;
+  });
+  if(video.duration>180)
+   throw new Error(english?"long":"طويل");
+  const stream=video.captureStream?video.captureStream():video.mozCaptureStream();
+  const recorder=new MediaRecorder(stream,{mimeType:"video/webm"});
+  const chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const done=new Promise(resolve=>{recorder.onstop=resolve});
+  recorder.start(250);
+  await video.play();
+  await new Promise(resolve=>{video.onended=resolve});
+  recorder.stop();await done;
+  URL.revokeObjectURL(video.src);
+  const name=file.name.replace(/\.[^.]+$/,"")+".webm";
+  ntDownload(new Blob(chunks,{type:"video/webm"}),name);
+  out.innerHTML=`<p class="ok">${english?"Re-recorded locally to WebM (real time) and downloaded as "+esc(name)+". Some quality may be lost; for MP4 use the consented ffmpeg.wasm option.":"أُعيد تسجيله محليًا إلى WebM (بزمنه الحقيقي) ونُزّل باسم "+esc(name)+". قد تُفقد بعض الجودة؛ ولصيغة MP4 استخدم خيار ffmpeg.wasm بموافقته."}</p>`;
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"Local conversion failed in this browser (unsupported format/codec, file too long for real-time video re-recording, or no MediaRecorder). Nothing was uploaded. The consented ffmpeg.wasm option below may handle more formats.":"فشل التحويل المحلي في هذا المتصفح (صيغة/ترميز غير مدعوم، أو ملف أطول من حد إعادة التسجيل بالزمن الحقيقي، أو لا MediaRecorder). لم يُرفع شيء. خيار ffmpeg.wasm بموافقته أدناه قد يعالج صيغًا أكثر."}</p>`;
+ }
+}
+let ntFfmpegPromise=null;
+async function ntLoadFfmpeg(out){
+ if(!ntFfmpegPromise){
+  ntFfmpegPromise=(async()=>{
+   out.innerHTML=`<p>${english?"Downloading the ffmpeg.wasm engine from jsDelivr as consented (several tens of MB)…":"جارٍ تنزيل محرك ffmpeg.wasm من jsDelivr كما وافقت (عدة عشرات من الميغابايتات)…"}</p>`;
+   await ntLoadScript("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js");
+   const ffmpeg=new FFmpegWASM.FFmpeg();
+   const base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
+   await Promise.race([
+    ffmpeg.load({
+     coreURL:base+"/ffmpeg-core.js",
+     wasmURL:base+"/ffmpeg-core.wasm",
+     classWorkerURL:"https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js"
+    }),
+    new Promise((_,reject)=>setTimeout(
+     ()=>reject(new Error("ffmpeg.wasm load timeout")),180000))
+   ]);
+   return ffmpeg;
+  })();
+ }
+ return ntFfmpegPromise;
+}
+async function runNtMediaFfmpeg(){
+ const out=document.getElementById("ntMediaResult");
+ if(!newGuard(out))return;
+ if(!document.getElementById("ntMediaConsent").checked){
+  out.innerHTML=`<p class="warn">${english?"Tick the separate ffmpeg.wasm download consent first.":"علّم موافقة تحميل ffmpeg.wasm المنفصلة أولًا."}</p>`;return;
+ }
+ const file=pickFile("ntMediaFile");
+ if(!file){needFile(out);return}
+ const target=document.getElementById("ntMediaTarget").value;
+ try{
+  const ffmpeg=await ntLoadFfmpeg(out);
+  out.innerHTML=`<p>${english?"Engine loaded; converting locally (file not uploaded)…":"حُمّل المحرك؛ جارٍ التحويل محليًا (الملف لا يُرفع)…"}</p>`;
+  const inputName="input"+(file.name.match(/\.[^.]+$/)||[""])[0];
+  const outputName="output."+target;
+  await ffmpeg.writeFile(inputName,new Uint8Array(await file.arrayBuffer()));
+  const args=target==="mp3"?["-i",inputName,"-vn","-codec:a","libmp3lame","-q:a","2",outputName]
+   :target==="gif"?["-i",inputName,"-vf","fps=10,scale=480:-1:flags=lanczos",outputName]
+   :["-i",inputName,outputName];
+  const code=await ffmpeg.exec(args);
+  if(code!==0)throw new Error("ffmpeg exit "+code);
+  const data=await ffmpeg.readFile(outputName);
+  const mime={mp3:"audio/mpeg",mp4:"video/mp4",wav:"audio/wav",webm:"video/webm",gif:"image/gif"}[target];
+  const name=file.name.replace(/\.[^.]+$/,"")+"."+target;
+  ntDownload(new Blob([data.buffer],{type:mime}),name);
+  out.innerHTML=`<p class="ok">${english?"Converted locally with ffmpeg.wasm and downloaded as "+esc(name)+". Your file was not uploaded.":"حُوّل محليًا بـffmpeg.wasm ونُزّل باسم "+esc(name)+". لم يُرفع ملفك."}</p>`;
+ }catch(e){
+  ntFfmpegPromise=null;
+  out.innerHTML=`<p class="warn">${english?"ffmpeg.wasm could not load or convert in this browser (network, memory, worker or codec limits) — stated plainly, no fake result. The light local conversion (WAV/WebM) above remains available, and nothing was uploaded.":"تعذر تحميل ffmpeg.wasm أو التحويل به في هذا المتصفح (شبكة أو ذاكرة أو عامل أو ترميز) — يُقال بصراحة دون نتيجة وهمية. التحويل المحلي الخفيف (WAV/WebM) أعلاه ما زال متاحًا، ولم يُرفع شيء."}</p>`;
+ }
+}
+
+/* Gate + wiring */
+const newAgree=document.getElementById("newAgree");
+const newUnlock=document.getElementById("newUnlock");
+if(newAgree&&newUnlock){
+ newAgree.addEventListener("change",()=>{newUnlock.disabled=!newAgree.checked});
+ newUnlock.addEventListener("click",()=>{
+  if(!newAgree.checked)return;
+  newUnlocked=true;
+  document.getElementById("newGate").hidden=true;
+  document.getElementById("newTools").hidden=false;
+ });
+}
+const ntMediaConsent=document.getElementById("ntMediaConsent");
+if(ntMediaConsent)ntMediaConsent.addEventListener("change",()=>{
+ document.getElementById("ntMediaFfmpegBtn").disabled=!ntMediaConsent.checked;
+});
+[["ntSecretBtn",runNtSecret],["ntDecodeBtn",runNtDecode],
+ ["ntEmailBtn",runNtEmail],["ntSubBtn",runNtSubdomains],
+ ["ntFpBtn",runNtFingerprint],["ntEncBtn",runNtEncrypt],
+ ["ntGenPwBtn",runNtGenPassword],["ntGenPhraseBtn",runNtGenPhrase],
+ ["ntPwEvalBtn",runNtEvalPassword],["ntQrMakeBtn",runNtQrMake],
+ ["ntQrReadBtn",runNtQrRead],["ntQrCameraBtn",runNtQrCamera],
+ ["ntQrStopBtn",ntStopCamera],["ntWaybackBtn",runNtWayback],
+ ["ntMediaLocalBtn",runNtMediaLocal],["ntMediaFfmpegBtn",runNtMediaFfmpeg]
+].forEach(([id,handler])=>{
+ const el=document.getElementById(id);
+ if(el)el.addEventListener("click",handler);
+});
+const ntQrDownloadBtn=document.getElementById("ntQrDownloadBtn");
+if(ntQrDownloadBtn)ntQrDownloadBtn.addEventListener("click",()=>{
+ if(ntQrCanvas)ntQrCanvas.toBlob(blob=>ntDownload(blob,"nexus-qr.png"),"image/png");
+});
+renderNewLabels();
+/*NEW-TOOLS-END*/
+
 </script>
 <script>
 
-/* ===== 2.6.0 app shell: sidebar + bottom nav + one hash page per tool.
+/* ===== 2.7.0 app shell: sidebar + bottom nav + one hash page per tool.
    Reorganizes the existing DOM only; every tool, gate, consent checkbox,
    hidden-location rule and local-processing handler stays exactly as built. */
 (function(){
@@ -2523,6 +3578,7 @@ const ICONS={
  extra:'<path d="M12 3.5 5 6v5.5c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6Z"/><path d="m9 11.8 2.2 2.2L15.4 9.6"/>',
  advanced:'<path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/>',
  username:'<circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.6a2.4 2.4 0 0 0 4.8 0V12a8.4 8.4 0 1 0-3.4 6.7"/>',
+ newtools:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.6"/>',
  risk:'<path d="M12 4 3.8 19.5h16.4Z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/>',
  about:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor"/>',
  menu:'<path d="M4.5 7h15M4.5 12h15M4.5 17h15"/>',
@@ -2537,6 +3593,7 @@ const CATS=[
  {id:"extra",ar:"الخصوصية والأمان",en:"Privacy & security",icon:"extra",gate:"extraGate",box:"extraTools",unlock:"extraUnlock",introSel:'[data-xt="title"],[data-xt="desc"]',arD:"عشر أدوات للملفات والروابط وكلمات المرور والبريد، بعد الموافقة على الشروط.",enD:"Ten tools for files, links, passwords, and email, after agreeing to the terms."},
  {id:"advanced",ar:"الصورة والموقع المتقدمة",en:"Advanced photo & location",icon:"advanced",gate:"advGate",box:"advTools",unlock:"advUnlock",introSel:'[data-at="title"],[data-at="desc"]',arD:"ثماني أدوات متقدمة للخريطة والشمس والنص والأصالة، بعد الموافقة على الشروط.",enD:"Eight advanced tools for maps, sun, text, and authenticity, after agreeing to the terms."},
  {id:"username",ar:"بحث اسم المستخدم",en:"Username search",icon:"username",gate:"userGate",box:"usernameTools",unlock:"userUnlock",introSel:'[data-ut="title"],[data-ut="desc"]',arD:"بحث اسمك أنت في 99 موقعًا معروفًا، بعد الموافقة على الشروط.",enD:"Search your own username across 99 well-known sites, after agreeing to the terms."},
+ {id:"newtools",ar:"أدوات جديدة",en:"New tools",icon:"newtools",gate:"newGate",box:"newTools",unlock:"newUnlock",introSel:'[data-nt="title"],[data-nt="desc"]',arD:"عشر أدوات جديدة: أسرار وفك ترميز وبريد ونطاقات وتشفير وQR وأرشيف ووسائط، بعد الموافقة على الشروط.",enD:"Ten new tools: secrets, decoding, email, subdomains, encryption, QR, archive and media, after agreeing to the terms."},
  {id:"risk",ar:"مخاطر المنافذ",en:"Port risks",icon:"risk",arD:"مرجع دفاعي سريع لمخاطر المنافذ الشائعة وتوصياتها.",enD:"A quick defensive reference for common port risks and advice."}
 ];
 /* slug, category, element finder, Arabic card text, English card text, search keywords */
@@ -2566,9 +3623,19 @@ const TOOLS=[
  ["ai-image-hints","advanced","#adv-ai","مؤشرات احتمال على صورة مولّدة، لا إثبات أبدًا.","Probability indicators of a generated image, never proof.","مولدة ذكاء اصطناعي ai generated"],
  ["reverse-image-search","advanced","#adv-reverse","روابط بحث عكسي تفتحها وترفع فيها بنفسك إن قررت.","Reverse-search links you open and upload to yourself, if you decide.","بحث عكسي reverse lens yandex tineye"],
  ["username-search","username","#user-search","فحص اسمك في مواقع تسمح واجهاتها، وروابط يدوية للباقي.","Check your username where public APIs allow, manual links for the rest.","اسم مستخدم حسابات username accounts sherlock"],
+ ["secret-scan","newtools","newtools:0","فحص نص أو ملفات عن مفاتيح وتوكنات مسربة، محليًا وبنتائج مخفية جزئيًا.","Scan text or files for leaked keys and tokens, locally, with masked results.","أسرار مسربة مفاتيح توكن gitleaks secret leak api key"],
+ ["decoder","newtools","newtools:1","فك Base64 وHex وJWT وXOR وURL وROT13 محليًا، مع تحذير توقيع JWT.","Decode Base64, Hex, JWT, XOR, URL and ROT13 locally, with a JWT signature warning.","فك ترميز base64 hex jwt xor rot13 cyberchef decode"],
+ ["email-registration","newtools","newtools:2","أين بريدك أنت مسجل: فحص فعلي معلن وروابط يدوية للباقي، دون تتبع.","Where your own email is registered: disclosed real checks, manual links for the rest, no tracking.","بريد مسجل حسابات holehe email registered"],
+ ["subdomains","newtools","newtools:3","نطاقات فرعية سلبية من سجلات الشهادات العامة، بإفصاح.","Passive subdomains from public certificate logs, disclosed.","نطاقات فرعية subfinder subdomain crt"],
+ ["browser-fingerprint","newtools","newtools:4","ما تراه المواقع عن متصفحك وجهازك، محليًا دون حفظ أو إرسال.","What sites see about your browser and device, locally, nothing stored or sent.","بصمة متصفح خصوصية fingerprint privacy webgl"],
+ ["file-encryption","newtools","newtools:5","تشفير ملف AES-256-GCM بكلمة مرور محليًا وفك تشفيره.","Encrypt and decrypt a file locally with AES-256-GCM and a password.","تشفير ملف كلمة مرور hat encrypt file aes"],
+ ["password-generator","newtools","newtools:6","مولد كلمات مرور وعبارات آمن محليًا وتقدير قوة تقريبي.","Secure local password and passphrase generator with a rough strength estimate.","مولد كلمة مرور عبارة قوة password generator zxcvbn"],
+ ["qr-tools","newtools","newtools:7","إنشاء QR محليًا وقراءته من صورة أو كاميرا بإذن، دون فتح تلقائي أبدًا.","Create QR locally and read it from an image or camera with permission, never auto-opening.","qr رمز قراءة كاميرا code scan"],
+ ["wayback-history","newtools","newtools:8","لقطات وروابط تاريخية لنطاق أو رابط من أرشيف Wayback العام.","Historical snapshots and links for a domain or URL from the public Wayback archive.","أرشيف تاريخ موقع wayback archive history"],
+ ["media-convert","newtools","newtools:9","تحويل صوت وفيديو محليًا، وffmpeg.wasm بموافقة منفصلة وإفصاح.","Convert audio and video locally; ffmpeg.wasm only with separate disclosed consent.","تحويل صوت فيديو ffmpeg convert mp3 mp4 wav webm"],
  ["port-risks","risk","#sec-risk","مخاطر المنافذ الشائعة وتوصية دفاعية لكل منفذ.","Common port risks with defensive advice for each port.","منافذ مخاطر ports risk"]
 ];
-const LEGACY={"sec-network":"subnet-calculator","sec-image":"image-info","sec-extra":"strip-exif","sec-advanced":"photo-map","sec-username":"username-search","sec-risk":"port-risks","sec-about":"about","sec-search":"","adv-map":"photo-map","adv-sun":"sun-shadow","adv-ocr":"ocr","adv-c2pa":"c2pa","adv-deep":"deep-metadata","adv-geoclip":"geoclip","adv-ai":"ai-image-hints","adv-reverse":"reverse-image-search","user-search":"username-search"};
+const LEGACY={"sec-network":"subnet-calculator","sec-image":"image-info","sec-extra":"strip-exif","sec-advanced":"photo-map","sec-username":"username-search","sec-newtools":"secret-scan","sec-risk":"port-risks","sec-about":"about","sec-search":"","adv-map":"photo-map","adv-sun":"sun-shadow","adv-ocr":"ocr","adv-c2pa":"c2pa","adv-deep":"deep-metadata","adv-geoclip":"geoclip","adv-ai":"ai-image-hints","adv-reverse":"reverse-image-search","user-search":"username-search"};
 const UI={
  ar:{home:"الرئيسة",menu:"القائمة",about:"عن المشروع",brandSub:"أدوات الشبكة والصورة والخصوصية",heroT:"كل أداة في صفحتها",heroD:"اختر أداة من القائمة أو البطاقات، أو ابحث عنها. لكل أداة رابط مباشر يمكنك حفظه ومشاركته، والمعالجة المحلية والشروط والموافقات كما هي دون تغيير.",locked:"تُفتح بعد الموافقة على الشروط",copy:"نسخ رابط الصفحة",copied:"نُسخ الرابط",noResults:"لا توجد أداة مطابقة لبحثك. جرّب كلمة أخرى أو امسح البحث.",match:n=>n+" أداة مطابقة، وامسح البحث لإظهار الكل.",net:"الشبكة",photo:"الصورة",privacy:"الخصوصية"},
  en:{home:"Home",menu:"Menu",about:"About",brandSub:"Network, photo & privacy tools",heroT:"Every tool on its own page",heroD:"Pick a tool from the menu or the cards, or search for one. Every tool has a direct link you can bookmark and share, and local processing, terms, and consent work exactly as before.",locked:"Opens after agreeing to the terms",copy:"Copy page link",copied:"Link copied",noResults:"No tool matches your search. Try another word or clear the search.",match:n=>n+" tool(s) match. Clear the search to show all.",net:"Network",photo:"Photo",privacy:"Privacy"}
@@ -2596,7 +3663,7 @@ scrim.addEventListener("click",()=>setDrawer(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
 
 function findEl(finder){
- if(finder.indexOf(":")>0){const p=finder.split(":");const box={extra:"extraTools",advanced:"advTools",username:"usernameTools"}[p[0]];
+ if(finder.indexOf(":")>0){const p=finder.split(":");const box={extra:"extraTools",advanced:"advTools",username:"usernameTools",newtools:"newTools"}[p[0]];
   return document.querySelectorAll("#"+box+" > .tool")[Number(p[1])];}
  const el=document.querySelector(finder);
  if(!el)return el;
@@ -2654,7 +3721,7 @@ const aboutPage=makePage("about");
 aboutPage.innerHTML='<div class="page-bar"><nav class="crumb"><a href="#/" data-ui="home"></a><span aria-hidden="true">/</span><span data-ui="about"></span></nav></div>';
 aboutCard.classList.add("tool-page-card");aboutCard.classList.remove("card");aboutPage.appendChild(aboutCard);
 /* leftover empty gated sections hold only gate/intro state; keep them out of view */
-["sec-extra","sec-advanced","sec-username"].forEach(id=>{const s=document.getElementById(id);if(s)s.hidden=true});
+["sec-extra","sec-advanced","sec-username","sec-newtools"].forEach(id=>{const s=document.getElementById(id);if(s)s.hidden=true});
 if(oldNav)oldNav.hidden=true;
 /* shared network-address field for split/VLSM pages (same node, value preserved) */
 const subnetLabel=document.getElementById("label"),subnetInput=document.getElementById("subnet");

@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.6.0.
+بفحصها. الإصدار 2.7.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.6.0.
+private networks. Version 2.7.0.
 
 ## Live web version / نسخة الويب
 
@@ -12,7 +12,7 @@ https://ns8nwu6w.github.io/EXUS-NET/
 
 نسخة الويب (عربية فصحى/إنجليزية) منظمة مثل تطبيق بقائمة جانبية على
 الشاشات الواسعة وقائمة سفلية ودرج قابل للطي على الجوال، وصفحة رئيسة
-ببطاقات الأدوات وبحث عن أداة، ولكل أداة من الأدوات الست والعشرين صفحتها
+ببطاقات الأدوات وبحث عن أداة، ولكل أداة من الأدوات الست والثلاثين صفحتها
 الخاصة برابط مباشر قابل للحفظ والمشاركة (مثل
 `#/tool/subnet-calculator` و`#/tool/photo-map`) مع زر لنسخ رابط الصفحة
 وتنقل دون إعادة تحميل، والروابط القديمة للأقسام (مثل `#sec-network`
@@ -29,6 +29,10 @@ CSV/JSON، دمج الشبكات في شبكة جامعة، حاسبة عناو�
 Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكان عبر Nominatim. وتضم
 نسخة الويب أيضًا أدوات الخصوصية والأمان العشر وأدوات الصورة والموقع
 المتقدمة الثماني وأداة البحث عن اسم المستخدم في 99 موقعًا معروفًا
+والأدوات الجديدة العشر (فحص أسرار مسربة، وفك ترميز، وأين بريدك مسجل،
+ونطاقات فرعية سلبية، وبصمة متصفح، وتشفير ملفات، ومولد كلمات مرور،
+وإنشاء QR وقراءته بأمان، وتاريخ موقع في أرشيف Wayback، وتحويل صوت
+وفيديو محليًا)
 (انظر المميزات والشروط أدناه)، مخفية خلف موافقة صريحة. في الويب يفحص
 المتصفح فعليًا 11 موقعًا عبر واجهاتها العامة التي تسمح بقيود النطاقات
 (CORS)، ويجهّز لبقية المواقع روابط حسابات للفحص اليدوي بضغطة واحدة،
@@ -145,6 +149,38 @@ Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكا�
   (sherlock-project/sherlock, ~124.7k stars, MIT) and Maigret
   (soxoj/maigret, ~42.4k stars, MIT); no code or site data was copied
   from either project
+- Ten new tools (web + CLI where stated, 2.7.0), hidden behind explicit
+  consent to bilingual legal terms, local-first with disclosed external
+  actions only, inspired by well-known open-source projects with no code
+  copied from any of them: (1) leaked-secret scan of pasted text/files
+  (web) or a file/folder tree (CLI `--secret-scan`), Gitleaks-style
+  patterns written here, masked results, honest miss/false-positive
+  limits; (2) mini decoder (Base64/Hex/JWT/XOR/URL/ROT13), JWT decoded
+  WITHOUT signature verification with a clear warning; (3) where your
+  own email is registered — real checks via Gravatar (MD5 hash only)
+  and GitHub public search (email sent, disclosed), manual links for
+  other sites, no login/reset flow driven and no block/captcha ever
+  bypassed, found/not-found/unknown/manual reported honestly;
+  (4) passive subdomains from public certificate logs (crt.sh +
+  Cert Spotter, domain sent and disclosed; target never contacted);
+  (5) browser-fingerprint/privacy signals implemented from scratch
+  (screen, fonts, WebGL, timezone, language, cores), local only,
+  nothing stored or sent; (6) local file encryption — web
+  AES-256-GCM + PBKDF2 600k (WebCrypto), CLI ChaCha20 + HMAC-SHA256 +
+  PBKDF2 600k (stdlib, RFC 8439); the two formats are labelled and not
+  interchangeable, and losing the password loses the file;
+  (7) password/passphrase generator (CSPRNG) with a rough
+  zxcvbn-style strength/crack-time estimate; (8) QR create/read —
+  vendored qrcode-generator 1.4.4 (MIT) + jsQR 1.4.0 (Apache-2.0),
+  lazy-loaded locally, camera only with explicit permission, a read
+  link is shown and link-checked and never opened automatically;
+  (9) Wayback Machine history for a domain/URL (sent to
+  web.archive.org, disclosed; closest-snapshot fallback stated when
+  the full CDX index times out); (10) local audio/video conversion —
+  audio to WAV (Web Audio) and video to WebM (MediaRecorder,
+  real-time) with no upload, plus optional ffmpeg.wasm for
+  MP3/MP4/GIF etc. only after separate consent to download the heavy
+  engine (tens of MB) from jsDelivr, with plain failure reporting
 - Easier structure (2.4.0): sticky section navigation, tool search
   filter, clear Arabic (Fusha) headings with technical names explained,
   large touch-friendly buttons and a single-column mobile layout;
@@ -158,9 +194,11 @@ detection), Angry IP Scanner (export, vendor lookup), Fing (device naming),
 Advanced IP Scanner (Wake-on-LAN), and GitHub VLSM/IPv6 subnet planners.
 All code in this project is original, except the vendored libraries:
 exifr (`vendor/exifr/`, MIT), Leaflet 1.9.4 (`vendor/leaflet/`,
-BSD-2-Clause) and SunCalc (`vendor/suncalc/`, BSD-2-Clause), each with
-its license file. Tesseract.js is not vendored (heavy WASM + language
-data); the web OCR tool lazy-loads it from jsDelivr only after explicit
+BSD-2-Clause), SunCalc (`vendor/suncalc/`, BSD-2-Clause),
+qrcode-generator 1.4.4 (`vendor/qrcode-generator/`, MIT) and jsQR
+1.4.0 (`vendor/jsqr/`, Apache-2.0), each with its license file.
+Tesseract.js and ffmpeg.wasm are not vendored (heavy WASM); the web
+OCR and media tools lazy-load them from jsDelivr only after explicit
 consent, as disclosed in the UI.
 
 ## Requirements
@@ -252,6 +290,24 @@ terms below):
 ```bash
 nexus --username-search USERNAME              # 99 sites, found/not/unknown
 nexus --username-search USERNAME --search-workers 4 --search-timeout 8
+```
+
+New tools 2.7.0 (terms below; local unless a send is stated):
+
+```bash
+nexus --secret-scan ./my-project        # leaked secrets, masked, local
+nexus --secret-scan-text < config.txt   # scan stdin, local
+nexus --decode base64 --decode-text aGVsbG8=
+nexus --decode jwt --decode-text TOKEN  # signature NOT verified
+nexus --decode xor --decode-key KEY --decode-text BASE64
+nexus --email-check you@example.com     # your own email; sends to GitHub/Gravatar
+nexus --subdomains example.com          # sends domain to crt.sh/Cert Spotter
+nexus --encrypt-file secret.pdf         # hidden password prompt, local
+nexus --decrypt-file secret.pdf.nexenc  # CLI format only
+nexus --gen-password --password-length 24
+nexus --gen-passphrase --password-words 6
+nexus --password-strength               # hidden prompt, local estimate
+nexus --wayback example.com             # sends domain to web.archive.org
 ```
 
 Project signature:
@@ -395,6 +451,50 @@ nexus --signature
 - You alone bear full legal responsibility for how you use the
   results; the tool's author is not responsible for misuse.
 
+## شروط الأدوات الجديدة والمسؤولية / New-tools terms & liability
+
+- الاستخدام فقط على نصوص وملفات وبريد ونطاقات وروابط ووسائط تملكها، أو
+  لديك إذن صريح من صاحبها. البريد المفحوص بريدك أنت، والنطاق نطاقك أو
+  بحث مشروع مصرح به.
+- المسؤولية القانونية كاملة على المستخدم وحده عن كيفية استخدام
+  النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.
+- ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص، بما في ذلك فحص بريد
+  غيرك أو نطاقاته دون إذن.
+- المعالجة محلية قدر الإمكان ولا تُرفع ملفاتك. الاستثناءات المعلنة
+  وبضغطك وموافقتك فقط: فحص البريد يرسله إلى GitHub وبصمة MD5 إلى
+  Gravatar وبقية المواقع روابط يدوية لا يُرسل إليها شيء ولا نتجاوز
+  حظرًا أو كابتشا؛ النطاقات الفرعية ترسل النطاق إلى crt.sh وCert
+  Spotter ولا يُتصل بالنطاق نفسه؛ الأرشيف يرسل النطاق أو الرابط إلى
+  web.archive.org؛ تحويل ffmpeg.wasm ينزّل المحرك الثقيل من jsDelivr
+  بموافقة منفصلة دون رفع ملفك؛ والكاميرا لقراءة QR بإذنك الصريح فقط
+  والرابط المقروء لا يُفتح تلقائيًا أبدًا.
+- الحدود بصدق: أنماط الأسرار قد تفوت وتنذر كذبًا، وفك JWT دون تحقق من
+  التوقيع، و«غير موجود» في البريد أو الأرشيف ليس إثبات غياب،
+  والنطاقات الفرعية تاريخ سلبي قد لا يعمل اليوم، وتقدير قوة كلمة
+  المرور تقريبي، وصيغتا تشفير الويب وCLI غير قابلتين للتبادل، وضياع
+  كلمة مرور التشفير يعني ضياع الملف نهائيًا.
+
+- Use only on text, files, email, domains, links and media you own, or
+  with the owner's explicit permission. The checked email is your own;
+  the domain is yours or authorised research.
+- You alone bear full legal responsibility; the tool's author is not
+  responsible for misuse. Tracking people or violating privacy is
+  prohibited, including checking someone else's email/domains.
+- Local processing wherever possible; files are not uploaded.
+  Disclosed exceptions, on your tap and consent only: email check
+  sends it to GitHub and its MD5 hash to Gravatar (other sites are
+  manual links, nothing sent, no block/captcha bypass); subdomains
+  send the domain to crt.sh/Cert Spotter (target never contacted);
+  archive sends the domain/URL to web.archive.org; ffmpeg.wasm
+  downloads the heavy engine from jsDelivr with separate consent
+  without uploading your file; camera reads QR only with explicit
+  permission and a read link is never opened automatically.
+- Honest limits: secret patterns can miss and false-positive, JWT
+  decoding does not verify the signature, email/archive "not found"
+  is not proof of absence, subdomains are passive history, password
+  strength is a rough estimate, web/CLI encryption formats are not
+  interchangeable, and losing an encryption password loses the file.
+
 ## Safety
 
 Use this toolkit only on networks you own or have explicit permission to
@@ -413,6 +513,25 @@ pytest
 
 ## Changelog
 
+- 2.7.0 — Ten new tools (36 total), each on its own page behind
+  explicit consent to bilingual legal terms, local-first with
+  disclosed external sends/loads only: leaked-secret scan (masked,
+  web + CLI folder scan), mini decoder (Base64/Hex/JWT-no-verify/XOR/
+  URL/ROT13), where-your-email-is-registered (Gravatar + GitHub real
+  checks disclosed, manual links for the rest, no bypass), passive
+  subdomains (crt.sh + Cert Spotter), browser-fingerprint signals
+  (local, nothing stored/sent), file encryption (web AES-256-GCM +
+  PBKDF2 600k; CLI ChaCha20+HMAC+PBKDF2 600k; formats labelled, not
+  interchangeable), password/passphrase generator + rough strength
+  estimate, QR create/read (vendored qrcode-generator MIT + jsQR
+  Apache-2.0, lazy-loaded locally; camera by permission; read links
+  checked, never auto-opened), Wayback history (closest-snapshot
+  fallback stated on CDX timeout), and local media conversion
+  (WAV/WebM with no upload; ffmpeg.wasm only after separate consent
+  to download the heavy engine from jsDelivr). Inspired by Gitleaks,
+  CyberChef, Holehe, Subfinder, hat.sh, zxcvbn, ArchiveBox/waymore
+  and ffmpeg.wasm; no code copied from any of them (Holehe is GPL —
+  idea only). New CLI flags and tests included.
 - 2.6.0 — Web app restructure: sidebar on wide screens, bottom navigation
   plus a slide-in drawer on phones, a home page with tool cards and search
   across all 26 tools, and one shareable hash page per tool

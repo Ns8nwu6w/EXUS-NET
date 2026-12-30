@@ -45,6 +45,18 @@ from nexus.image_advanced import (
 from nexus.image_info import image_info
 from nexus.signature import get_signature
 from nexus.username_search import search_username
+from nexus.new_tools import (
+    check_email_registration,
+    decode_tool,
+    decrypt_file_cli,
+    encrypt_file_cli,
+    find_subdomains,
+    generate_password,
+    password_strength,
+    scan_secrets_path,
+    scan_secrets_text,
+    wayback_history,
+)
 
 
 def parse_ports(value: str) -> tuple[int, ...]:
@@ -244,11 +256,124 @@ def main(argv=None) -> int:
                         help="Parallel site checks for "
                              "--username-search (default 8, max 16; "
                              "keep it low to respect site limits)")
+    new_legal = (" Your own data only (or the owner's explicit "
+                 "permission); tracking people is prohibited; you accept "
+                 "full legal responsibility and the tool's author is not "
+                 "responsible for misuse.")
+    parser.add_argument("--secret-scan", metavar="PATH",
+                        help="Scan a file/directory locally for leaked "
+                             "secrets (API keys, tokens, passwords); "
+                             "results are masked." + new_legal)
+    parser.add_argument("--secret-scan-text", action="store_true",
+                        help="Read text from stdin and scan it locally "
+                             "for leaked secrets (masked results)."
+                             + new_legal)
+    parser.add_argument("--decode", metavar="OP",
+                        choices=["base64", "hex", "jwt", "xor", "url",
+                                 "rot13"],
+                        help="Decode text locally: base64, hex, jwt "
+                             "(signature NOT verified), xor, url, rot13. "
+                             "Text comes from --decode-text or stdin.")
+    parser.add_argument("--decode-text", metavar="TEXT",
+                        help="Text for --decode (default: read stdin)")
+    parser.add_argument("--decode-key", default="", metavar="KEY",
+                        help="Key for --decode xor")
+    parser.add_argument("--email-check", metavar="EMAIL",
+                        help="Check where YOUR OWN email appears "
+                             "registered: real checks via Gravatar (MD5 "
+                             "hash) and GitHub public search (email sent "
+                             "to GitHub), manual links for other sites; "
+                             "no login/reset flow is driven and no block "
+                             "or captcha is bypassed." + new_legal)
+    parser.add_argument("--subdomains", metavar="DOMAIN",
+                        help="Passive subdomains of your domain from "
+                             "public certificate logs (domain sent to "
+                             "crt.sh and Cert Spotter; target itself is "
+                             "not contacted)." + new_legal)
+    parser.add_argument("--encrypt-file", metavar="PATH",
+                        help="Encrypt a file locally (ChaCha20 + "
+                             "HMAC-SHA256, PBKDF2 600k; password asked "
+                             "hidden). Losing the password loses the "
+                             "file. Web AES-GCM files are a different "
+                             "format." + new_legal)
+    parser.add_argument("--decrypt-file", metavar="PATH",
+                        help="Decrypt a CLI .nexenc file locally "
+                             "(password asked hidden)." + new_legal)
+    parser.add_argument("--gen-password", action="store_true",
+                        help="Generate a random password locally "
+                             "(CSPRNG; not stored or sent)")
+    parser.add_argument("--gen-passphrase", action="store_true",
+                        help="Generate a random passphrase locally")
+    parser.add_argument("--password-length", type=int, default=20,
+                        metavar="N", help="Length for --gen-password")
+    parser.add_argument("--password-words", type=int, default=6,
+                        metavar="N", help="Words for --gen-passphrase")
+    parser.add_argument("--password-strength", action="store_true",
+                        help="Estimate strength of a password you type "
+                             "hidden (local only, rough estimate)")
+    parser.add_argument("--wayback", metavar="DOMAIN_OR_URL",
+                        help="List public Wayback Machine snapshots of "
+                             "a domain/URL (sent to web.archive.org)."
+                             + new_legal)
     parser.add_argument("--version", action="version",
                         version=f"NEXUS-NET {__version__}")
     parser.add_argument("--signature", action="store_true", help="Display the project signature digest")
     args = parser.parse_args(argv)
 
+    new_action = (args.secret_scan or args.secret_scan_text or args.decode
+                  or args.email_check or args.subdomains
+                  or args.encrypt_file or args.decrypt_file
+                  or args.gen_password or args.gen_passphrase
+                  or args.password_strength or args.wayback)
+    if new_action:
+        try:
+            if args.secret_scan:
+                _print(scan_secrets_path(args.secret_scan))
+            elif args.secret_scan_text:
+                import sys
+                from nexus.new_tools import LEGAL_WARNING as _lw
+                findings = scan_secrets_text(sys.stdin.read(), "<stdin>")
+                _print({"tool": "secret-scan", "findings_count": len(findings),
+                        "findings": findings, "legal_warning": _lw})
+            elif args.decode:
+                text = args.decode_text
+                if text is None:
+                    import sys
+                    text = sys.stdin.read()
+                _print(decode_tool(args.decode, text, key=args.decode_key))
+            elif args.email_check:
+                _print(check_email_registration(
+                    args.email_check, timeout=args.search_timeout))
+            elif args.subdomains:
+                _print(find_subdomains(args.subdomains))
+            elif args.encrypt_file:
+                import getpass
+                pw = getpass.getpass("Encryption password (hidden): ")
+                if pw != getpass.getpass("Repeat password: "):
+                    parser.error("Passwords do not match.")
+                _print(encrypt_file_cli(args.encrypt_file, pw,
+                                        output=args.output))
+            elif args.decrypt_file:
+                import getpass
+                pw = getpass.getpass("Decryption password (hidden): ")
+                _print(decrypt_file_cli(args.decrypt_file, pw,
+                                        output=args.output))
+            elif args.gen_password:
+                _print(generate_password(length=args.password_length))
+            elif args.gen_passphrase:
+                _print(generate_password(passphrase=True,
+                                         words=args.password_words))
+            elif args.password_strength:
+                import getpass
+                from nexus.new_tools import LEGAL_WARNING as _lw
+                pw = getpass.getpass("Your password (hidden, local only): ")
+                _print({"tool": "password-strength",
+                        **password_strength(pw), "legal_warning": _lw})
+            elif args.wayback:
+                _print(wayback_history(args.wayback))
+        except ValueError as error:
+            parser.error(str(error))
+        return 0
     if args.username_search:
         try:
             _print(search_username(
