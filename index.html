@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#050505">
 <meta name="description" content="NEXUS-NET: حاسبة وأداة تشخيص للشبكات الخاصة المصرح بفحصها.">
 <title>NEXUS-NET</title>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.9.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:24px;background:#101827;color:#edf4ff;font-family:system-ui,Arial,sans-serif}
@@ -671,14 +673,14 @@ input[type=checkbox]{accent-color:#fff}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 2.9.0 · Signature: SHA-256</p>
+<p>Version 3.0.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<script src="vendor/exifr/full.umd.js?v=2.9.0"></script>
-<script src="vendor/leaflet/leaflet.js?v=2.9.0"></script>
-<script src="vendor/suncalc/suncalc.js?v=2.9.0"></script>
+<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.0.0 -->
+<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.0.0 -->
+<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.0.0 -->
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -3313,11 +3315,11 @@ function ntLoadQrLibs(){
  if(!ntQrLibsPromise){
   ntQrLibsPromise=(async()=>{
    if(typeof qrcode==="undefined"){
-    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=2.9.0");
-    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=2.9.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.0.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.0.0");
    }
    if(typeof jsQR==="undefined")
-    await ntLoadScript("vendor/jsqr/jsQR.js?v=2.9.0");
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.0.0");
   })();
  }
  return ntQrLibsPromise;
@@ -3616,7 +3618,7 @@ async function runNtMediaFfmpeg(){
 /* 11) Post-quantum encryption (typage, bundled locally, lazy-loaded) */
 let ntPqPromise=null;
 function ntLoadPq(){
- if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=2.9.0").then(()=>window.age);
+ if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.0.0").then(()=>window.age);
  return ntPqPromise;
 }
 async function runNtPqGen(){
@@ -4040,6 +4042,411 @@ refreshLabels();
 route();
 })();
 
+</script>
+<!-- ===== 3.0.0 structural layer: favorites, recent, smart search, settings,
+     terms/privacy/status pages, PWA, lazy libraries. Additive only:
+     no tool, gate, consent, hidden-location or local-processing logic changes. ===== -->
+<style>
+:root{--fs:1;--lh:1.8}
+html{font-size:calc(16px*var(--fs))}
+body{line-height:var(--lh)}
+body.ex-compact .tool-card{padding:12px;min-height:0}
+body.ex-compact .card,body.ex-compact .tool-page-card{padding:14px}
+body.ex-reduced-motion *,body.ex-reduced-motion *::before,body.ex-reduced-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#exProgress{position:fixed;top:0;inset-inline:0;height:4px;z-index:2000;background:transparent;pointer-events:none}
+#exProgress i{display:block;height:100%;width:35%;background:#fff;border-radius:2px;opacity:0}
+#exProgress.on i{opacity:1;animation:exslide 1.1s ease-in-out infinite}
+@keyframes exslide{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+html[dir="rtl"] #exProgress i{animation-direction:reverse}
+.ex-topbtn{background:#1a1a1a;color:#fff;border:1px solid #3a3a3a;min-height:48px;min-width:48px;padding:10px 13px;display:inline-flex;align-items:center;gap:7px}
+.ex-star{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#1a1a1a;color:#fff;border:1px solid #3a3a3a;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;z-index:2}
+.ex-star[aria-pressed="true"]{background:#fff;color:#000}
+.tool-card{position:relative}
+.tool-card b{padding-inline-end:44px}
+.ex-count{background:#222;color:#fff;border:1px solid #3a3a3a;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700}
+.ex-mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+@media(max-width:900px){.ex-mini-grid{grid-template-columns:1fr}}
+.ex-empty{color:#bdbdbd;border:1px dashed #3a3a3a;border-radius:14px;padding:16px;line-height:1.8}
+.ex-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ex-actions button{flex:1 1 150px}
+.ex-related{margin-top:22px;border-top:1px solid #262626;padding-top:16px}
+.ex-related h3{margin:0 0 10px;font-size:17px}
+.ex-related .ex-mini-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+#exTop{position:fixed;bottom:96px;inset-inline-end:16px;z-index:870;width:52px;height:52px;min-height:52px;border-radius:50%;padding:0;background:#fff;color:#000;border:1px solid #fff;font-size:22px;display:none;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+#exTop.show{display:flex}
+@media(min-width:901px){#exTop{bottom:24px}}
+.ex-set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #262626;flex-wrap:wrap}
+.ex-set-row label{font-weight:700}
+.ex-set-row select{width:auto;min-width:170px;margin:0}
+.ex-table{width:100%;border-collapse:collapse;margin-top:14px}
+.ex-table th,.ex-table td{border:1px solid #262626;padding:10px 12px;text-align:start;line-height:1.7;vertical-align:top}
+.ex-table th{background:#161616;color:#fff}
+.ex-badge{display:inline-block;border:1px solid #4a4a4a;border-radius:999px;padding:1px 10px;font-size:12.5px;white-space:nowrap}
+.ex-hist{border:1px solid #262626;border-radius:12px;padding:12px 14px;margin-top:10px;background:#080808}
+.ex-hist pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ddd;font:inherit;font-size:14px;margin:8px 0 0}
+.ex-toast{position:fixed;bottom:170px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;z-index:2100;background:#fff;color:#000;border-radius:999px;padding:12px 20px;font-weight:700;display:none;text-align:center}
+.ex-toast.show{display:block}
+@media(min-width:901px){.ex-toast{bottom:36px}}
+@media(max-width:900px){.ex-topbtn [data-ex-label]{display:none}.ex-topbtn{min-width:48px;padding:10px}header.topbar h1{font-size:21px;white-space:nowrap}header.topbar{gap:8px}}
+</style>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const L=()=>english?EN:AR;
+const AR={fav:"المفضلة",recent:"استخدمتها أخيرًا",favEmpty:"لا أدوات مفضلة بعد. اضغط نجمة أي أداة لتثبيتها هنا.",recentEmpty:"ستظهر هنا آخر الأدوات التي تفتحها، محفوظة في جهازك فقط.",
+ search:"بحث سريع",settings:"الإعدادات",terms:"الشروط العامة",privacy:"الخصوصية",status:"حالة الأدوات",install:"تثبيت كتطبيق",
+ copyResult:"نسخ النتيجة",share:"مشاركة",exportTxt:"تصدير النتيجة نصًا",example:"مثال جاهز",related:"أدوات ذات صلة",
+ limits:"حدود هذه الأداة ومتطلباتها في صفحة الحالة",copied:"نُسخ",noResult:"لا نتيجة بعد لنسخها أو تصديرها. شغّل الأداة أولًا.",
+ fontSize:"حجم الخط",spacing:"التباعد",motion:"تقليل الحركة",history:"سجل محلي اختياري",clearHistory:"مسح السجل كاملًا",
+ clearAll:"مسح كل بيانات الموقع المحلية",normal:"عادي",large:"كبير",xlarge:"كبير جدًا",comfortable:"مريح",compact:"مدمج",
+ on:"مفعّل",off:"معطّل",shortcuts:"اختصارات لوحة المفاتيح",top:"الرجوع إلى الأعلى",toolsWord:"أداة",
+ histNote:"عند التفعيل يُحفظ في جهازك فقط اسم الأداة ووقتها، ونص النتيجة لأدوات شبكية آمنة محددة فقط. لا تُحفظ أبدًا أسرار أو مفاتيح أو كلمات مرور أو مواقع صور أو ملفات.",
+ histEmpty:"لا سجل محفوظ.",cleared:"مُسح",favAdd:"إضافة إلى المفضلة",favRemove:"إزالة من المفضلة"};
+const EN={fav:"Favorites",recent:"Recently used",favEmpty:"No favorites yet. Tap a tool's star to pin it here.",recentEmpty:"Tools you open will appear here, stored only on your device.",
+ search:"Quick search",settings:"Settings",terms:"General terms",privacy:"Privacy",status:"Tool status",install:"Install as app",
+ copyResult:"Copy result",share:"Share",exportTxt:"Export result as text",example:"Ready example",related:"Related tools",
+ limits:"This tool's limits and requirements on the status page",copied:"Copied",noResult:"No result yet to copy or export. Run the tool first.",
+ fontSize:"Font size",spacing:"Spacing",motion:"Reduce motion",history:"Optional local history",clearHistory:"Clear all history",
+ clearAll:"Clear all local site data",normal:"Normal",large:"Large",xlarge:"Extra large",comfortable:"Comfortable",compact:"Compact",
+ on:"On",off:"Off",shortcuts:"Keyboard shortcuts",top:"Back to top",toolsWord:"tools",
+ histNote:"When on, only the tool name and time are stored on your device, plus result text for specific safe network tools. Secrets, keys, passwords, photo locations and files are never stored.",
+ histEmpty:"No saved history.",cleared:"Cleared",favAdd:"Add to favorites",favRemove:"Remove from favorites"};
+function toast(msg){let t=$("#exToast");if(!t){t=document.createElement("div");t.id="exToast";t.className="ex-toast";t.setAttribute("role","status");document.body.appendChild(t)}
+ t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
+/* progress */
+const prog=document.createElement("div");prog.id="exProgress";prog.innerHTML="<i></i>";document.body.appendChild(prog);
+let progTimer=null;
+function progress(on){prog.classList.toggle("on",!!on);clearTimeout(progTimer);
+ if(on)progTimer=setTimeout(()=>prog.classList.remove("on"),120000)}
+/* settings apply */
+const prefs=Object.assign({fs:1,compact:false,motion:false,history:false},store.get("exus-prefs",{}));
+function applyPrefs(){document.documentElement.style.setProperty("--fs",prefs.fs);
+ document.body.classList.toggle("ex-compact",!!prefs.compact);
+ document.body.classList.toggle("ex-reduced-motion",!!prefs.motion);
+ store.set("exus-prefs",prefs)}
+applyPrefs();
+/* tool catalogue from cards */
+const cards=$$(".tool-card");
+const slugOf=a=>a.dataset.slug;
+const titleOfSlug=s=>{const c=cards.find(a=>slugOf(a)===s);const b=c&&c.querySelector("b");return b?b.textContent.trim():s};
+const catOfSlug=s=>{const c=cards.find(a=>slugOf(a)===s);const g=c&&c.closest(".home-group");return g?g.dataset.cat:""};
+/* counters (idea 2) */
+$$(".home-group").forEach(g=>{const n=g.querySelectorAll(".tool-card").length;
+ const h=g.querySelector("h3");if(h&&!h.querySelector(".ex-count")){const s=document.createElement("span");s.className="ex-count";s.textContent=n;h.appendChild(s)}});
+$$(".sidebar .side-group").forEach(g=>{const n=g.querySelectorAll(".side-link").length;const h=g.querySelector("h2");
+ if(h&&n&&!h.querySelector(".ex-count")){const s=document.createElement("span");s.className="ex-count";s.textContent=n;h.appendChild(s)}});
+/* favorites + recent (idea 1) */
+let favs=store.get("exus-fav",[]),recent=store.get("exus-recent",[]);
+const homeMain=$('[data-page="home"]');
+function miniCard(slug){const src=cards.find(a=>slugOf(a)===slug);if(!src)return null;
+ const a=src.cloneNode(true);a.hidden=false;a.querySelectorAll(".ex-star").forEach(x=>x.remove());return a}
+function renderHomeLists(){
+ [["exFav",favs,L().fav,L().favEmpty],["exRecent",recent,L().recent,L().recentEmpty]].forEach(([id,list,title,empty])=>{
+  let sec=document.getElementById(id);
+  if(!sec){sec=document.createElement("section");sec.id=id;sec.className="home-group";
+   const search=$("#sec-search");search.parentNode.insertBefore(sec,search.nextSibling)}
+  sec.innerHTML="<h3></h3>";sec.querySelector("h3").textContent=title;
+  const grid=document.createElement("div");grid.className="ex-mini-grid";
+  const items=list.map(miniCard).filter(Boolean);
+  if(items.length)items.forEach(a=>grid.appendChild(a));
+  else{const p=document.createElement("p");p.className="ex-empty";p.textContent=empty;grid.appendChild(p)}
+  sec.appendChild(grid);
+ });
+ /* keep order: search, favorites, recent */
+ const search=$("#sec-search"),fav=$("#exFav"),rec=$("#exRecent");
+ if(search&&fav&&rec){search.after(fav);fav.after(rec)}
+}
+function syncStars(){$$(".ex-star").forEach(b=>{const on=favs.includes(b.dataset.slug);
+ b.setAttribute("aria-pressed",String(on));b.textContent=on?"★":"☆";
+ b.setAttribute("aria-label",on?L().favRemove:L().favAdd);b.title=on?L().favRemove:L().favAdd})}
+function toggleFav(slug){favs=favs.includes(slug)?favs.filter(s=>s!==slug):[slug,...favs];
+ store.set("exus-fav",favs);syncStars();renderHomeLists()}
+cards.forEach(a=>{const b=document.createElement("button");b.type="button";b.className="ex-star";b.dataset.slug=slugOf(a);
+ b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleFav(slugOf(a))});a.appendChild(b)});
+$$(".page[data-page]").forEach(p=>{const slug=p.dataset.page;if(!cards.some(a=>slugOf(a)===slug))return;
+ const bar=p.querySelector(".page-bar");if(!bar)return;
+ const b=document.createElement("button");b.type="button";b.className="ex-topbtn ex-star-page";b.dataset.slug=slug;
+ b.innerHTML="<span aria-hidden=\"true\">☆</span>";b.addEventListener("click",()=>toggleFav(slug));bar.appendChild(b)});
+/* page stars share sync via class hook */
+const _sync=syncStars;syncStars=function(){_sync();$$(".ex-star-page").forEach(b=>{const on=favs.includes(b.dataset.slug);
+ b.querySelector("span").textContent=on?"★":"☆";b.setAttribute("aria-pressed",String(on));
+ b.setAttribute("aria-label",on?L().favRemove:L().favAdd)})};
+renderHomeLists();syncStars();
+/* smart search (idea 3): normalization + synonyms, overrides shell filter */
+const SYN={موقع:["gps","location","خريطة"],صورة:["photo","image","exif"],تشفير:["encrypt","age","كم"],
+ كلمة:["password"],مرور:["password"],شبكة:["network","subnet"],رابط:["url","link"],بريد:["email"],
+ حساب:["username","account"],ملف:["file"],فيديو:["video","media"],نص:["ocr","text"],سر:["secret","token"],
+ مفتاح:["key","secret"],ارشيف:["wayback","archive"],تاريخ:["history","wayback"],خصوصية:["privacy"],
+ منفذ:["port"],نطاق:["domain","subdomain"],بصمة:["hash","fingerprint"],كمي:["quantum","age"],
+ location:["gps","موقع"],photo:["image","صورة"],password:["كلمة"],encrypt:["تشفير"],network:["شبكة"]};
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")}
+window.__homeSearch=function(query,silent){
+ const raw=(query||"").trim();const toks=norm(raw).split(/\s+/).filter(Boolean);
+ const expanded=new Set();toks.forEach(t=>{expanded.add(t);(SYN[t]||[]).forEach(x=>expanded.add(norm(x)))});
+ let shown=0;
+ cards.forEach(a=>{const hay=norm(a.dataset.search||"");
+  const m=!toks.length||toks.every(t=>hay.includes(t)||(SYN[t]||[]).some(x=>hay.includes(norm(x))));
+  a.hidden=!m;if(m)shown++});
+ $$(".home-group[data-cat]").forEach(g=>{g.hidden=![...g.querySelectorAll(".tool-card")].some(a=>!a.hidden)});
+ const favSec=$("#exFav"),recSec=$("#exRecent");
+ if(favSec)favSec.hidden=!!toks.length;if(recSec)recSec.hidden=!!toks.length;
+ const nr=$$('[data-page="home"] .warn').find(p=>!p.id);
+ if(nr){nr.hidden=shown>0}
+ const status=$("#toolSearchStatus");
+ if(status)status.textContent=raw?(english?shown+" tool(s) match. Clear the search to show all.":shown+" أداة مطابقة، وامسح البحث لإظهار الكل."):"";
+ return shown;
+};
+/* topbar quick search + settings + install (ideas 3,9,13) */
+const topbar=$("header.topbar");
+function topBtn(id,label,iconTxt){const b=document.createElement("button");b.type="button";b.id=id;b.className="ex-topbtn";
+ b.innerHTML='<span aria-hidden="true">'+iconTxt+"</span><span data-ex-label></span>";b.querySelector("[data-ex-label]").textContent=label;
+ const lang=$("#lang");topbar.insertBefore(b,lang);return b}
+const searchBtn=topBtn("exSearchBtn",L().search,"⌕");
+searchBtn.addEventListener("click",()=>{location.hash="#/";setTimeout(()=>{const i=$("#toolSearch");if(i){i.focus();i.scrollIntoView({behavior:prefs.motion?"auto":"smooth",block:"center"})}},60)});
+const settingsBtn=topBtn("exSettingsBtn",L().settings,"⚙");
+settingsBtn.addEventListener("click",()=>{location.hash="#/settings"});
+let installPrompt=null;
+const installBtn=topBtn("exInstallBtn",L().install,"⤓");installBtn.hidden=true;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});
+installBtn.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();
+ try{await installPrompt.userChoice}catch(e){}installPrompt=null;installBtn.hidden=true});
+/* keyboard shortcuts (idea 4) */
+document.addEventListener("keydown",e=>{
+ const tag=(document.activeElement&&document.activeElement.tagName)||"";
+ const typing=/INPUT|TEXTAREA|SELECT/.test(tag);
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();searchBtn.click()}
+ else if(e.key==="/"&&!typing){e.preventDefault();searchBtn.click()}
+ else if(e.altKey&&e.key.toLowerCase()==="h"){e.preventDefault();location.hash="#/"}
+ else if(e.altKey&&e.key.toLowerCase()==="s"){e.preventDefault();location.hash="#/settings"}
+});
+/* back to top (idea 4) */
+const topBtnEl=document.createElement("button");topBtnEl.id="exTop";topBtnEl.type="button";topBtnEl.textContent="↑";
+topBtnEl.setAttribute("aria-label",L().top);document.body.appendChild(topBtnEl);
+addEventListener("scroll",()=>topBtnEl.classList.toggle("show",scrollY>700),{passive:true});
+topBtnEl.addEventListener("click",()=>scrollTo({top:0,behavior:prefs.motion?"auto":"smooth"}));
+/* examples (idea 7): fill only, never auto-send externally */
+const EXAMPLES={
+ "subnet-calculator":{subnet:"192.168.1.0/24",run:"check"},
+ "subnet-split":{subnet:"192.168.1.0/24",newPrefix:"26"},
+ "vlsm-planner":{subnet:"192.168.1.0/24",vlsmHosts:"50,20,10,2"},
+ "supernet-merge":{mergeInput:"192.168.1.0/25, 192.168.1.128/25"},
+ "ipv6-calculator":{ipv6Input:"fd00::/64",run:"ipv6Btn"},
+ "link-check":{urlInput:"https://example.com/page?utm_source=test&fbclid=abc123"},
+ "decoder":{ntDecodeText:"SGVsbG8gV29ybGQ="},
+ "email-headers":{emailInput:"From: sender@example.com\nReply-To: other@example.net\nAuthentication-Results: mx.example; spf=fail; dkim=none; dmarc=fail"},
+ "username-search":{usernameInput:"torvalds"},
+ "subdomains":{ntSubInput:"example.com"},
+ "wayback-history":{ntWaybackInput:"example.com"},
+ "qr-tools":{ntQrText:"https://ns8nwu6w.github.io/EXUS-NET/"},
+ "secret-scan":{ntSecretText:"example only, no real secret here\napi_key = \"EXAMPLE-NOT-A-REAL-KEY-0000\""}
+};
+/* result text + actions + related (ideas 5,6) */
+function resultText(page){
+ const els=[...page.querySelectorAll('[id$="Result"],[id$="result"],#result,#riskTable,.rows')];
+ let best="";
+ els.forEach(el=>{const t=(el.innerText||"").trim();if(t.length>best.length)best=t});
+ return best.trim();
+}
+const HIST_SAFE=new Set(["subnet-calculator","subnet-split","vlsm-planner","supernet-merge","ipv6-calculator","port-risks"]);
+function saveHistory(slug,text){
+ if(!prefs.history||!text)return;
+ let hist=store.get("exus-history",[]);
+ hist.unshift({slug:slug,time:new Date().toISOString(),text:HIST_SAFE.has(slug)?text.slice(0,600):""});
+ store.set("exus-history",hist.slice(0,50));
+}
+$$(".page[data-page]").forEach(page=>{
+ const slug=page.dataset.page;if(!cards.some(a=>slugOf(a)===slug))return;
+ const wrap=page.querySelector(".tool-page-card");if(!wrap)return;
+ const foot=document.createElement("div");foot.className="ex-related";
+ const actions=document.createElement("div");actions.className="ex-actions";
+ function act(label,fn){const b=document.createElement("button");b.type="button";b.className="secondary";
+  b.textContent=label;b.dataset.exAct=label;actions.appendChild(b);b.addEventListener("click",fn);return b}
+ act(L().copyResult,async()=>{const t=resultText(page);if(!t)return toast(L().noResult);
+  try{await navigator.clipboard.writeText(t);toast(L().copied)}catch(e){toast(t.slice(0,80))}});
+ act(L().share,async()=>{const url=location.href;
+  if(navigator.share){try{await navigator.share({title:document.title,url:url})}catch(e){}}
+  else{try{await navigator.clipboard.writeText(url);toast(L().copied)}catch(e){}}});
+ act(L().exportTxt,()=>{const t=resultText(page);if(!t)return toast(L().noResult);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));
+  a.download=slug+"-result.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
+ if(EXAMPLES[slug])act(L().example,()=>{const ex=EXAMPLES[slug];
+  Object.keys(ex).forEach(k=>{if(k==="run")return;const el=document.getElementById(k);
+   if(el){el.value=ex[k];el.dispatchEvent(new Event("input",{bubbles:true}))}});
+  if(ex.run){const r=document.getElementById(ex.run);if(r)r.click()}
+  toast(L().example)});
+ foot.appendChild(actions);
+ const lim=document.createElement("p");lim.innerHTML='<a href="#/status"></a>';
+ lim.querySelector("a").textContent=L().limits;foot.appendChild(lim);
+ const rel=cards.filter(a=>slugOf(a)!==slug&&catOfSlug(slugOf(a))===catOfSlug(slug)).slice(0,4);
+ if(rel.length){const h=document.createElement("h3");h.textContent=L().related;foot.appendChild(h);
+  const grid=document.createElement("div");grid.className="ex-mini-grid";
+  rel.forEach(a=>{const c=miniCard(slugOf(a));if(c)grid.appendChild(c)});foot.appendChild(grid)}
+ wrap.appendChild(foot);
+ /* history observer (idea 8) */
+ let last="";
+ const obs=new MutationObserver(()=>{const t=resultText(page);
+  if(t&&t!==last&&t.length>20){last=t;saveHistory(slug,t);progress(false)}});
+ obs.observe(wrap,{childList:true,subtree:true,characterData:true});
+});
+/* heavy-tool progress (idea 11) */
+["ocrBtn","ntMediaLocalBtn","ntMediaFfmpegBtn","ntPqEncBtn","ntPqDecBtn","mapBtn","usernameBtn","ntEmailBtn","ntSubBtn","ntWaybackBtn"]
+ .forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("click",()=>progress(true))});
+/* lazy libraries (idea 14) */
+const loadedLibs={};
+function loadLib(src,isCss){if(loadedLibs[src])return loadedLibs[src];
+ progress(true);
+ loadedLibs[src]=new Promise((res,rej)=>{const el=document.createElement(isCss?"link":"script");
+  if(isCss){el.rel="stylesheet";el.href=src}else{el.src=src}
+  el.onload=()=>{progress(false);res()};el.onerror=()=>{progress(false);rej(new Error(src))};
+  document.head.appendChild(el)});
+ return loadedLibs[src]}
+const LIB_FOR={
+ "image-info":["vendor/exifr/full.umd.js?v=3.0.0"],
+ "strip-exif":["vendor/exifr/full.umd.js?v=3.0.0"],
+ "edit-hints":["vendor/exifr/full.umd.js?v=3.0.0"],
+ "photo-map":["vendor/leaflet/leaflet.css?v=3.0.0|css","vendor/leaflet/leaflet.js?v=3.0.0","vendor/exifr/full.umd.js?v=3.0.0"],
+ "sun-shadow":["vendor/suncalc/suncalc.js?v=3.0.0","vendor/exifr/full.umd.js?v=3.0.0"],
+ "deep-metadata":["vendor/exifr/full.umd.js?v=3.0.0"],
+ "ai-image-hints":["vendor/exifr/full.umd.js?v=3.0.0"]
+};
+function lazyFor(slug){(LIB_FOR[slug]||[]).forEach(s=>{const css=s.endsWith("|css");
+ loadLib(css?s.slice(0,-4):s,css).catch(()=>{})})}
+/* extra pages: settings / terms / privacy / status (ideas 9,12,15) */
+const mainEl=document.querySelector("main");
+const extraPages={};
+function makeExtra(key){const d=document.createElement("div");d.className="page";d.dataset.page=key;d.hidden=true;
+ mainEl.appendChild(d);extraPages[key]=d;return d}
+const settingsPage=makeExtra("settings"),termsPage=makeExtra("terms"),
+ privacyPage=makeExtra("privacy"),statusPage=makeExtra("status");
+const STATUS_KIND={
+ "subnet-calculator":"local","subnet-split":"local","vlsm-planner":"local","supernet-merge":"local","ipv6-calculator":"local",
+ "image-info":"local","strip-exif":"local","edit-hints":"local","media-info":"local","document-info":"local","file-hash":"local",
+ "link-check":"local-cli","ip-info":"internet","password-check":"internet","site-check":"internet-cli","email-headers":"local",
+ "photo-map":"local-tiles","sun-shadow":"local","ocr":"download","c2pa":"local","deep-metadata":"local-cli",
+ "geoclip":"cli","ai-image-hints":"local","reverse-image-search":"external","username-search":"internet-cli",
+ "secret-scan":"local","decoder":"local","email-registration":"internet","subdomains":"internet",
+ "browser-fingerprint":"local","file-encryption":"local","password-generator":"local","qr-tools":"local",
+ "wayback-history":"internet","post-quantum-encryption":"local","media-convert":"local-download","port-risks":"local"};
+const KIND_AR={local:"يعمل محليًا ودون إنترنت بعد أول تحميل","internet":"يحتاج إنترنت ويُرسل ما أُفصح عنه عند أداته بضغطك فقط",
+ "local-cli":"محلي في المتصفح، وفحصه الكامل في سطر الأوامر","internet-cli":"جزئي في المتصفح، والكامل في سطر الأوامر",
+ "local-tiles":"محلي، وبلاطات الخريطة من الإنترنت بضغطك وإفصاح","download":"محلي بعد تنزيل محركه بموافقتك",
+ "cli":"سطر الأوامر فقط إن ثبّته بنفسك","external":"يفتح خدمة خارجية وترفع فيها بنفسك إن قررت",
+ "local-download":"محلي، وصيغ إضافية بتنزيل محرك ثقيل بموافقتك"};
+const KIND_EN={local:"Local, works offline after first load","internet":"Needs internet; sends only what its tool discloses, on your tap",
+ "local-cli":"Local in browser; full check in the CLI","internet-cli":"Partial in browser; full in the CLI",
+ "local-tiles":"Local; map tiles from the internet on your disclosed tap","download":"Local after downloading its engine with your consent",
+ "cli":"CLI only, if you install it yourself","external":"Opens an external service; you upload there yourself if you decide",
+ "local-download":"Local; extra formats via a heavy engine download with your consent"};
+function pageShell(title,bodyHtml){return '<div class="page-bar"><nav class="crumb"><a href="#/">'+(english?"Home":"الرئيسة")+
+ '</a><span aria-hidden="true">/</span><span>'+title+'</span></nav></div><div class="tool-page-card"><h2>'+title+"</h2>"+bodyHtml+"</div>"}
+function renderExtraPages(){
+ const ar=!english;
+ settingsPage.innerHTML=pageShell(L().settings,
+  '<div class="ex-set-row"><label for="exFs">'+L().fontSize+'</label><select id="exFs">'+
+  '<option value="1">'+L().normal+'</option><option value="1.12">'+L().large+'</option><option value="1.25">'+L().xlarge+'</option></select></div>'+
+  '<div class="ex-set-row"><label for="exDensity">'+L().spacing+'</label><select id="exDensity">'+
+  '<option value="comfortable">'+L().comfortable+'</option><option value="compact">'+L().compact+'</option></select></div>'+
+  '<div class="ex-set-row"><label for="exMotion">'+L().motion+'</label><select id="exMotion">'+
+  '<option value="off">'+L().off+'</option><option value="on">'+L().on+'</option></select></div>'+
+  '<div class="ex-set-row"><label for="exHistory">'+L().history+'</label><select id="exHistory">'+
+  '<option value="off">'+L().off+'</option><option value="on">'+L().on+'</option></select></div>'+
+  "<p>"+L().histNote+"</p><div id=\"exHistList\"></div>"+
+  '<div class="ex-actions"><button type="button" class="secondary" id="exClearHist">'+L().clearHistory+"</button>"+
+  '<button type="button" class="secondary" id="exClearAll">'+L().clearAll+"</button></div>"+
+  "<h3>"+L().shortcuts+"</h3><p>"+
+  (ar?"Ctrl/⌘ + K أو / للبحث السريع، وAlt + H للرئيسة، وAlt + S للإعدادات، وEsc لإغلاق القائمة، وEnter في البحث لفتح أول نتيجة."
+     :"Ctrl/⌘ + K or / for quick search, Alt + H for home, Alt + S for settings, Esc to close the menu, Enter in search to open the first result.")+"</p>");
+ $("#exFs").value=String(prefs.fs);$("#exDensity").value=prefs.compact?"compact":"comfortable";
+ $("#exMotion").value=prefs.motion?"on":"off";$("#exHistory").value=prefs.history?"on":"off";
+ $("#exFs").addEventListener("change",e=>{prefs.fs=Number(e.target.value);applyPrefs()});
+ $("#exDensity").addEventListener("change",e=>{prefs.compact=e.target.value==="compact";applyPrefs()});
+ $("#exMotion").addEventListener("change",e=>{prefs.motion=e.target.value==="on";applyPrefs()});
+ $("#exHistory").addEventListener("change",e=>{prefs.history=e.target.value==="on";applyPrefs()});
+ const hist=store.get("exus-history",[]);
+ $("#exHistList").innerHTML=hist.length?hist.map(h=>'<div class="ex-hist"><b></b> <small></small>'+
+  (h.text?"<pre></pre>":"")+"</div>").join(""):'<p class="ex-empty">'+L().histEmpty+"</p>";
+ [...$("#exHistList").querySelectorAll(".ex-hist")].forEach((el,i)=>{const h=hist[i];
+  el.querySelector("b").textContent=titleOfSlug(h.slug);
+  el.querySelector("small").textContent=new Date(h.time).toLocaleString(ar?"ar":"en");
+  const pre=el.querySelector("pre");if(pre)pre.textContent=h.text});
+ $("#exClearHist").addEventListener("click",()=>{store.del("exus-history");renderExtraPages();toast(L().cleared)});
+ $("#exClearAll").addEventListener("click",()=>{["exus-history","exus-fav","exus-recent","exus-prefs"].forEach(k=>store.del(k));
+  favs=[];recent=[];Object.assign(prefs,{fs:1,compact:false,motion:false,history:false});applyPrefs();
+  syncStars();renderHomeLists();renderExtraPages();toast(L().cleared)});
+ termsPage.innerHTML=pageShell(L().terms,ar?
+  "<p>هذه شروط عامة تكمّل شروط كل أداة وموافقتها الخاصة، ولا تلغيها.</p><ul class=\"terms\">"+
+  "<li>استخدم الأدوات فقط على شبكات وملفات وصور وحسابات وبريد ونطاقات تملكها أو لديك إذن صريح بفحصها.</li>"+
+  "<li>يُمنع تتبع الأشخاص أو التحرش بهم أو انتهاك خصوصية أي شخص أو جمع بيانات خاصة عنه.</li>"+
+  "<li>النتائج إرشادية دفاعية، وقد تخطئ، ولا تُعد إثباتًا قانونيًا أو فنيًا قاطعًا.</li>"+
+  "<li>المسؤولية القانونية كاملة عليك وحدك عن كيفية استخدام النتائج، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.</li>"+
+  "<li>ضياع مفتاح تشفير أو كلمة مرور يعني ضياع الملف المشفر نهائيًا، فاحفظهما في مكان آمن.</li></ul>":
+  "<p>These general terms complement each tool's own terms and consent; they do not replace them.</p><ul class=\"terms\">"+
+  "<li>Use the tools only on networks, files, photos, accounts, email, and domains you own or have explicit permission to check.</li>"+
+  "<li>Tracking or harassing people, violating anyone's privacy, and collecting private data are prohibited.</li>"+
+  "<li>Results are defensive guidance, can be wrong, and are not conclusive legal or technical proof.</li>"+
+  "<li>You alone bear full legal responsibility for how you use the results; the author is not responsible for misuse.</li>"+
+  "<li>Losing an encryption key or password means losing the encrypted file forever; keep them somewhere safe.</li></ul>");
+ privacyPage.innerHTML=pageShell(L().privacy,ar?
+  "<p><strong>ما يبقى في جهازك:</strong> صورك وملفاتك وفيديوهاتك ومستنداتك وكلمات مرورك ومفاتيحك تُعالج محليًا في متصفحك ولا تُرفع إلى أي خادم. المفضلة والأخيرة والإعدادات والسجل الاختياري محفوظة في متصفحك فقط ويمكن مسحها من الإعدادات.</p>"+
+  "<p><strong>ما يُرسل وبضغطك وإفصاح فقط:</strong> اسم المستخدم أو البريد أو النطاق أو عنوان الإنترنت أو الإحداثيات إلى الخدمات المعلنة عند كل أداة، وأول 5 خانات من بصمة كلمة المرور إلى خدمة التسريبات، وبلاطات الخريطة من OpenStreetMap، وتنزيل محركات ثقيلة عند موافقتك دون إرسال ملفك. البحث العكسي رفعٌ تقوم به بنفسك في موقع الخدمة إن قررت.</p>"+
+  "<p><strong>ما يراه أي موقع تزوره:</strong> عنوان IP ونوع الجهاز والمتصفح، ومنه استضافة GitHub Pages لهذا الموقع. لا متتبعات ولا إعلانات ولا تحليلات في هذا الموقع.</p>":
+  "<p><strong>What stays on your device:</strong> your photos, files, videos, documents, passwords, and keys are processed locally in your browser and never uploaded. Favorites, recent tools, settings, and optional history live only in your browser and can be cleared in Settings.</p>"+
+  "<p><strong>What is sent, only on your disclosed tap:</strong> a username, email, domain, IP address, or coordinates to the services each tool names; the first 5 characters of a password hash to the breach service; map tiles from OpenStreetMap; and heavy-engine downloads with your consent, without sending your file. Reverse image search is an upload you make yourself on that service, if you decide.</p>"+
+  "<p><strong>What any site you visit sees:</strong> your IP address and device/browser type, including GitHub Pages hosting this site. This site has no trackers, ads, or analytics.</p>");
+ const rows=cards.map(a=>{const s=slugOf(a);const kind=STATUS_KIND[s]||"local";
+  return "<tr><td><a href=\"#/tool/"+s+"\"></a></td><td><span class=\"ex-badge\">"+(ar?KIND_AR:KIND_EN)[kind]+"</span></td></tr>"}).join("");
+ statusPage.innerHTML=pageShell(L().status,
+  "<p>"+(ar?"حالة كل أداة بصدق: ما يعمل محليًا ودون إنترنت بعد أول تحميل، وما يحتاج إنترنت أو تنزيلًا أو سطر أوامر. التفاصيل والحدود الكاملة عند كل أداة نفسها."
+           :"Each tool's honest status: what runs locally and offline after first load, and what needs internet, a download, or the CLI. Full details and limits live on each tool itself.")+
+  '</p><table class="ex-table"><thead><tr><th>'+(ar?"الأداة":"Tool")+"</th><th>"+(ar?"الحالة":"Status")+"</th></tr></thead><tbody>"+rows+"</tbody></table>");
+ [...statusPage.querySelectorAll("tbody a")].forEach(a=>{a.textContent=titleOfSlug(a.getAttribute("href").slice(7))});
+}
+renderExtraPages();
+/* sidebar links to extra pages */
+const sideExtra=document.createElement("div");sideExtra.className="side-group";
+[["settings","⚙"],["terms","§"],["privacy","◉"],["status","✓"]].forEach(([key])=>{
+ const a=document.createElement("a");a.className="side-link";a.href="#/"+key;a.dataset.route=key;
+ a.innerHTML='<span aria-hidden="true">•</span><span data-ex-side="'+key+'"></span>';sideExtra.appendChild(a)});
+$(".sidebar").appendChild(sideExtra);
+function refreshExLabels(){
+ $("#exSearchBtn [data-ex-label]").textContent=L().search;
+ $("#exSettingsBtn [data-ex-label]").textContent=L().settings;
+ $("#exInstallBtn [data-ex-label]").textContent=L().install;
+ topBtnEl.setAttribute("aria-label",L().top);
+ $$("[data-ex-side]").forEach(el=>el.textContent=L()[el.dataset.exSide]);
+ renderHomeLists();syncStars();renderExtraPages();
+}
+$("#lang").addEventListener("click",()=>setTimeout(refreshExLabels,30));
+refreshExLabels();
+/* routing: recent tracking, lazy libs, extra pages */
+function exRoute(){
+ const hash=location.hash.replace(/^#/,"");
+ const extra=hash.slice(1);
+ if(extraPages[extra]){
+  $$(".page").forEach(p=>p.hidden=p!==extraPages[extra]);
+  $$(".sidebar [data-route]").forEach(a=>{if(a.dataset.route===extra)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.title=L()[extra]+" · NEXUS-NET";scrollTo(0,0);return;
+ }
+ Object.values(extraPages).forEach(p=>p.hidden=true);
+ if(hash.indexOf("/tool/")===0){
+  const slug=hash.slice(6);
+  if(cards.some(a=>slugOf(a)===slug)){
+   recent=[slug,...recent.filter(s=>s!==slug)].slice(0,8);store.set("exus-recent",recent);
+   renderHomeLists();lazyFor(slug);
+  }
+ }
+}
+addEventListener("hashchange",()=>setTimeout(exRoute,0));
+exRoute();
+/* PWA service worker (idea 13) */
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.0.0").catch(()=>{})});
+}
+})();
 </script>
 </body>
 </html>

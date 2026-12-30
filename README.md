@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.9.0.
+بفحصها. الإصدار 3.0.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.9.0.
+private networks. Version 3.0.0.
 
 ## Live web version / نسخة الويب
 
@@ -523,6 +523,26 @@ pytest
 ```
 
 ## Changelog
+
+- 3.0.0 — Structural layer over the black-and-white app shell:
+  favorites (star) and recently used tools on the home page, stored
+  only on the device; category counters; smart Arabic/English search
+  with synonyms and a quick-search button; keyboard shortcuts
+  (Ctrl/⌘+K, /, Alt+H, Alt+S) and a back-to-top button; a unified
+  tool-page footer with copy/share/export-result actions, ready
+  examples where suitable, related tools, and a limits link; an
+  optional local history (tool name/time, result text only for safe
+  network tools — never secrets, keys, passwords, photo locations or
+  files) with full clear; font-size, spacing and reduced-motion
+  settings stored on the device; unified white line icons and logo;
+  a loading progress bar for heavy tools; general terms, privacy and
+  honest tool-status pages in Modern Standard Arabic (and English);
+  installable PWA (`manifest.webmanifest` + `sw.js`, same-origin
+  cache only, disclosed external sends never intercepted) so local
+  tools work offline after first load; and lazy loading of the heavy
+  exifr/Leaflet/SunCalc libraries only when their tool page opens.
+  No tool, consent gate, hidden-location rule, or local-processing
+  behavior changed.
 
 - 2.9.0 — Calm black theme: black background and cards, white logos, icons and tool names, clearer structure on mobile and desktop.
 - 2.8.0 — Post-quantum encryption page (`#/tool/post-quantum-encryption`,
