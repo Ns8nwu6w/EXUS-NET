@@ -66,6 +66,23 @@ GPS_TAG_NAMES = {
     29: "GPSDateStamp", 30: "GPSDifferential", 31: "GPSHPositioningError",
 }
 
+LOCATION_LEGAL_WARNING = (
+    "Legal notice: use image-location lookup only on photos you own or "
+    "have explicit permission to inspect. You alone bear full legal "
+    "responsibility for how you use this information; tracking people or "
+    "violating anyone's privacy is prohibited. This tool only reads "
+    "metadata already stored in the file, locally on your machine; it "
+    "does not collect or send the photo anywhere. Opening a map link "
+    "sends only the coordinates to that map service, by your own action. "
+    "The tool's author is not responsible for misuse. / "
+    "تنبيه قانوني: استخدم البحث عن موقع الصورة فقط على صور تملكها أو "
+    "لديك إذن صريح بفحصها. المسؤولية القانونية كاملة عليك وحدك، "
+    "ويُمنع تتبع الأشخاص أو انتهاك خصوصية أي شخص. الأداة تقرأ فقط "
+    "بيانات موجودة أصلًا في الملف محليًا على جهازك، ولا تجمع الصورة "
+    "ولا ترسلها؛ وفتح رابط خريطة يرسل الإحداثيات فقط إلى خدمة "
+    "الخرائط بضغطتك. صاحب الأداة غير مسؤول عن أي إساءة استخدام."
+)
+
 _TYPE_SIZES = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4, 12: 8}
 _TYPE_FMT = {1: "B", 3: "H", 4: "I", 6: "b", 8: "h", 9: "i", 11: "f", 12: "d"}
 
@@ -220,10 +237,13 @@ def _dms_to_decimal(values, ref) -> float | None:
     return round(decimal, 8)
 
 
-def image_info(path: str) -> dict:
+def image_info(path: str, show_location: bool = False) -> dict:
     """Return file info + EXIF + GPS for one local image, as a dict.
 
-    The file is read locally only. Raises ValueError with a clear
+    The file is read locally only. GPS coordinates stay hidden unless
+    ``show_location`` is True (the caller's explicit consent to the
+    legal terms in LOCATION_LEGAL_WARNING); without it only the fact
+    that GPS data exists is reported. Raises ValueError with a clear
     message when the file is missing or is not a readable image.
     """
     file_path = Path(path).expanduser()
@@ -307,6 +327,47 @@ def image_info(path: str) -> dict:
     }
     summary = {k: v for k, v in summary.items() if v is not None}
 
+    if gps and show_location:
+        lat, lon = gps["latitude"], gps["longitude"]
+        gps = {
+            **gps,
+            "google_maps": (
+                f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
+            ),
+            "openstreetmap": (
+                f"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}"
+                f"#map=16/{lat}/{lon}"
+            ),
+            "legal_warning": LOCATION_LEGAL_WARNING,
+        }
+        shown_gps, shown_gps_tags = gps, gps_tags
+        privacy_note = (
+            "GPS coordinates reveal where this photo was taken. Strip EXIF "
+            "before sharing if that matters."
+        )
+    elif gps:
+        shown_gps = {
+            "present": True,
+            "hidden": True,
+            "note": (
+                "This image contains GPS location data, hidden by default. "
+                "Re-run with --show-location only if you own this photo or "
+                "have explicit permission to inspect it and accept full "
+                "legal responsibility (see legal_warning)."
+            ),
+            "legal_warning": LOCATION_LEGAL_WARNING,
+        }
+        shown_gps_tags = {"hidden": True}
+        privacy_note = (
+            "This image contains GPS location data (hidden). Anyone you "
+            "share the original file with could extract where it was "
+            "taken; strip EXIF before sharing if that matters."
+        )
+    else:
+        shown_gps = None
+        shown_gps_tags = {"hidden": True} if gps_tags and not show_location else gps_tags
+        privacy_note = "No GPS location found in this image."
+
     result = {
         "file": file_path.name,
         "format": fmt,
@@ -314,15 +375,10 @@ def image_info(path: str) -> dict:
         "width": size[0] if size else None,
         "height": size[1] if size else None,
         "summary": summary,
-        "gps": gps,
+        "gps": shown_gps,
         "exif": exif,
-        "gps_tags": gps_tags,
-        "privacy_note": (
-            "GPS coordinates, if present, reveal where this photo was taken. "
-            "Strip EXIF before sharing if that matters."
-            if gps else
-            "No GPS location found in this image."
-        ),
+        "gps_tags": shown_gps_tags,
+        "privacy_note": privacy_note,
     }
     if pillow_note:
         result["note"] = pillow_note

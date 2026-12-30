@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.1.0.
+بفحصها. الإصدار 2.2.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.1.0.
+private networks. Version 2.2.0.
 
 ## Live web version / نسخة الويب
 
@@ -13,9 +13,12 @@ https://ns8nwu6w.github.io/EXUS-NET/
 نسخة الويب (عربية/إنجليزية) تحسب وتخطط فورًا: حاسبة IPv4، تقسيم CIDR مع
 نسخ القائمة، مخطط VLSM مع تصدير CSV/JSON، دمج الشبكات (Supernet)، حاسبة
 IPv6 الخاصة (ULA/link-local)، ومرجع مخاطر المنافذ الشائعة، وأداة معلومات
-الصورة (EXIF/GPS): اختر صورة أو اسحبها لاكتشاف موقع GPS إن وجد والكاميرا
-والعدسة وتاريخ التصوير والأبعاد وإعدادات التصوير وكل البيانات الوصفية مع
-تصدير JSON — المعالجة في متصفحك فقط ولا تُرفع الصورة إلى أي خادم. اكتشاف الأجهزة
+الصورة (EXIF/GPS): اختر صورة أو اسحبها لاكتشاف الكاميرا والعدسة وتاريخ
+التصوير والأبعاد وإعدادات التصوير والبيانات الوصفية مع تصدير JSON —
+المعالجة في متصفحك فقط ولا تُرفع الصورة إلى أي خادم. موقع GPS إن وجد
+يبقى مخفيًا (ولا يدخل في التصدير) ولا يظهر إلا بعد الموافقة على الشروط
+والضغط على «إظهار موقع الصورة»، وعندها تظهر الإحداثيات وروابط خرائط
+Google وOpenStreetMap ونسخ الإحداثيات وبحث اسم المكان عبر Nominatim. اكتشاف الأجهزة
 فعليًا يحتاج نسخة Python المحلية، لأن المتصفح لا يستطيع الوصول إلى شبكتك
 الخاصة.
 
@@ -36,10 +39,14 @@ IPv6 الخاصة (ULA/link-local)، ومرجع مخاطر المنافذ الش
 - MAC vendor lookup from a built-in OUI table (+ local/multicast flags)
 - Full defensive report mode (subnet + hosts + banners + risks) as JSON
 - Optional reverse hostname lookup
-- Image info tool (EXIF/GPS) on web + CLI: GPS location with a privacy
-  warning, camera/lens, date & time, dimensions/size/format, shooting
-  settings (ISO/aperture/shutter/focal length), full metadata table,
-  JSON export. Web parsing is 100% local in your browser (vendored
+- Image info tool (EXIF/GPS) on web + CLI: camera/lens, date & time,
+  dimensions/size/format, shooting settings (ISO/aperture/shutter/focal
+  length), metadata table, JSON export. GPS location is hidden by
+  default (and excluded from exports) and is shown only after agreeing
+  to the legal terms below and explicitly revealing it (web button /
+  CLI `--show-location`), with Google Maps + OpenStreetMap links, copy
+  coordinates, and optional Nominatim place-name lookup. Web parsing is
+  100% local in your browser (vendored
   [exifr](https://github.com/MikeKovarik/exifr) 7.1.3, MIT, in
   `vendor/exifr/` — no CDN, no upload); the CLI reads the file locally
   with a built-in stdlib EXIF parser (Pillow optional for other formats)
@@ -97,7 +104,8 @@ nexus --mac b8:27:eb:12:34:56
 Image metadata (EXIF/GPS), read locally only:
 
 ```bash
-nexus --image-info photo.jpg
+nexus --image-info photo.jpg                  # GPS hidden by default
+nexus --image-info photo.jpg --show-location  # reveal GPS + map links (terms below)
 ```
 
 Project signature:
@@ -105,6 +113,32 @@ Project signature:
 ```bash
 nexus --signature
 ```
+
+## شروط إظهار موقع الصورة والمسؤولية / Image-location terms & liability
+
+- الاستخدام فقط على صور تملكها، أو لديك إذن صريح بفحصها.
+- المسؤولية القانونية كاملة على المستخدم وحده عن كيفية استخدام الموقع،
+  وصاحب الأداة غير مسؤول عن أي إساءة استخدام.
+- ممنوع تتبع الأشخاص أو انتهاك خصوصية أي شخص.
+- الأداة تقرأ فقط بيانات موجودة أصلًا في الملف، محليًا في متصفحك أو على
+  جهازك، ولا تجمع الصورة ولا ترسلها إلى أي جهة.
+- عند ضغطك رابط خريطة أو زر البحث عن اسم المكان فقط، تُرسل الإحداثيات
+  وحدها إلى خدمة الخرائط تلك (خرائط Google / OpenStreetMap / Nominatim).
+- إن لم يوجد GPS في الصورة، تقول الأداة ذلك صراحة ولا تخمّن أي موقع.
+
+- Use image-location lookup only on photos you own, or have explicit
+  permission to inspect.
+- You alone bear full legal responsibility for how you use the location;
+  the tool's author is not responsible for misuse.
+- Tracking people or violating anyone's privacy is prohibited.
+- The tool only reads metadata already stored in the file, locally in
+  your browser or on your machine; it does not collect the photo or send
+  it anywhere.
+- Only when you tap a map link or the place-name lookup are the
+  coordinates alone sent to that map service (Google Maps /
+  OpenStreetMap / Nominatim).
+- If the image has no GPS data, the tool says so plainly and never
+  guesses a location.
 
 ## Safety
 
@@ -124,6 +158,13 @@ pytest
 
 ## Changelog
 
+- 2.2.0 — Image GPS location now hidden by default behind explicit
+  consent to legal terms (web: agree + "Show photo location" button;
+  CLI: `--show-location`); coordinates excluded from display/export
+  before consent; after revealing: precise coordinates, Google Maps +
+  OpenStreetMap links, copy coordinates, Nominatim place-name lookup
+  (coordinates only, on tap, with clear network-failure message);
+  clear "no GPS in this image" message with no guessing.
 - 2.1.0 — Image info tool (EXIF/GPS) in web (vendored exifr, local-only)
   and CLI (`--image-info`); `--version` flag; fixed `__version__`
   (was still 1.0.0); IPv6 calculator now accepts only ULA/link-local

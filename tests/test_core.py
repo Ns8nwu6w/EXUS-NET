@@ -223,10 +223,10 @@ def test_cli_new_features(capsys):
     assert json.loads(capsys.readouterr().out)["supernet"] == "192.168.1.0/24"
 
 
-def test_version_is_2_1_0():
+def test_version_is_2_2_0():
     import nexus
 
-    assert nexus.__version__ == "2.1.0"
+    assert nexus.__version__ == "2.2.0"
 
 
 def test_ipv6_documentation_range_rejected():
@@ -276,7 +276,13 @@ def test_image_info_exif_and_gps(tmp_path):
     from nexus.image_info import image_info
 
     photo = _make_test_photo(tmp_path / "photo.jpg")
-    info = image_info(str(photo))
+    hidden = image_info(str(photo))
+    assert hidden["gps"] == {"present": True, "hidden": True,
+                             "note": hidden["gps"]["note"],
+                             "legal_warning": hidden["gps"]["legal_warning"]}
+    assert "24.7136" not in str(hidden) and "46.6753" not in str(hidden)
+    assert hidden["gps_tags"] == {"hidden": True}
+    info = image_info(str(photo), show_location=True)
     assert info["format"] == "JPEG"
     assert (info["width"], info["height"]) == (640, 480)
     assert info["summary"]["make"] == "TestCam"
@@ -287,6 +293,9 @@ def test_image_info_exif_and_gps(tmp_path):
     assert info["gps"]["latitude"] == pytest.approx(24.7136, abs=1e-6)
     assert info["gps"]["longitude"] == pytest.approx(46.6753, abs=1e-6)
     assert info["gps"]["altitude_m"] == 612.0
+    assert "google.com/maps" in info["gps"]["google_maps"]
+    assert "openstreetmap.org" in info["gps"]["openstreetmap"]
+    assert "legal" in info["gps"]["legal_warning"].lower()
 
 
 def test_cli_image_info(tmp_path, capsys):
@@ -296,9 +305,15 @@ def test_cli_image_info(tmp_path, capsys):
 
     photo = _make_test_photo(tmp_path / "photo.jpg")
     assert main(["--image-info", str(photo)]) == 0
-    info = json.loads(capsys.readouterr().out)
+    out = capsys.readouterr().out
+    info = json.loads(out)
     assert info["summary"]["model"] == "Model X100"
+    assert info["gps"]["hidden"] is True and "latitude" not in info["gps"]
+    assert "24.7136" not in out and "46.6753" not in out
+    assert main(["--image-info", str(photo), "--show-location"]) == 0
+    info = json.loads(capsys.readouterr().out)
     assert info["gps"]["latitude"] == pytest.approx(24.7136, abs=1e-6)
+    assert info["gps"]["longitude"] == pytest.approx(46.6753, abs=1e-6)
 
 
 def test_image_info_missing_file():
@@ -306,3 +321,17 @@ def test_image_info_missing_file():
 
     with pytest.raises(ValueError):
         image_info("/nonexistent/photo.jpg")
+
+
+def test_image_info_no_gps(tmp_path):
+    PIL = pytest.importorskip("PIL")
+    from PIL import Image
+
+    from nexus.image_info import image_info
+
+    path = tmp_path / "plain.jpg"
+    Image.new("RGB", (10, 10)).save(path)
+    for show in (False, True):
+        info = image_info(str(path), show_location=show)
+        assert info["gps"] is None
+        assert "No GPS location" in info["privacy_note"]

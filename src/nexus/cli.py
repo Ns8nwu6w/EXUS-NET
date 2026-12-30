@@ -83,7 +83,16 @@ def main(argv=None) -> int:
     parser.add_argument("--mac", metavar="MAC", help="Look up MAC vendor from built-in OUI table")
     parser.add_argument("--image-info", metavar="PATH",
                         help="Read a local photo's EXIF/GPS metadata as JSON "
-                             "(read on this machine only, nothing is uploaded)")
+                             "(read on this machine only, nothing is uploaded; "
+                             "GPS coordinates stay hidden unless --show-location)")
+    parser.add_argument("--show-location", action="store_true",
+                        help="With --image-info: reveal the photo's GPS "
+                             "coordinates and map links. By using this flag you "
+                             "confirm the photo is yours or you have explicit "
+                             "permission to inspect it, and you accept full "
+                             "legal responsibility; tracking people or violating "
+                             "privacy is prohibited. The tool only reads "
+                             "metadata already in the file, locally.")
     parser.add_argument("--version", action="version",
                         version=f"NEXUS-NET {__version__}")
     parser.add_argument("--signature", action="store_true", help="Display the project signature digest")
@@ -91,7 +100,7 @@ def main(argv=None) -> int:
 
     if args.image_info:
         try:
-            _print(image_info(args.image_info))
+            _print(image_info(args.image_info, show_location=args.show_location))
         except ValueError as error:
             parser.error(str(error))
         return 0
