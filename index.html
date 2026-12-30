@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#050505">
 <meta name="description" content="NEXUS-NET: حاسبة وأداة تشخيص للشبكات الخاصة المصرح بفحصها.">
 <title>NEXUS-NET</title>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.8.0">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=2.9.0">
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:24px;background:#101827;color:#edf4ff;font-family:system-ui,Arial,sans-serif}
@@ -132,6 +132,47 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
  .tool-card{min-height:0}
 }
 @media(max-width:560px){.content{padding-inline:14px}.card,.tool-page-card{padding:18px 16px}.copy-link{width:auto}}
+
+/* ===== 2.9.0 calm black theme: black background/cards, white logos, icons and names ===== */
+:root{--bg:#050505;--panel:#0b0b0b;--panel2:#101010;--line:#262626;--text:#ffffff;--muted:#bdbdbd;--accent:#ffffff;--accent-dim:#1c1c1c}
+html{background:#050505}
+body{background:#050505;color:#fff}
+.sidebar{background:#080808;border-inline-end:1px solid #222}
+.brand,.brand b,.side-home,.side-link,.bottom-nav a,.bottom-nav button{color:#fff}
+.brand small,.side-group>h2,.hero p,.home-group>p,.tool-card span.tc-desc,.crumb,small,p{color:#bdbdbd}
+.brand-mark,.tool-card .tc-icon{background:#1a1a1a;border:1px solid #333;color:#fff}
+.brand-mark svg,.tool-card .tc-icon svg,.side-link svg,.side-home svg,.home-group svg,.bottom-nav svg{color:#fff;stroke:#fff}
+.side-home{background:#101010;border-color:#262626}
+.side-home[aria-current="page"],.side-link[aria-current="page"],.bottom-nav a[aria-current="page"]{background:#222;color:#fff}
+.side-link:hover,.side-link:focus-visible{background:#161616}
+.lock,.tool-card .tc-lock{color:#d8d8d8}
+header.topbar{position:sticky;top:0;z-index:850;background:rgba(5,5,5,.94);backdrop-filter:blur(10px);border-bottom:1px solid #1f1f1f;padding:12px 2px}
+h1,h2,h3,h4,.hero h2,.home-group>h3,.tool-card b,.tool h4,.key{color:#fff}
+.card,.tool-page-card{background:#0d0d0d;border:1px solid #262626;box-shadow:none}
+.tool-card{background:#0d0d0d;border:1px solid #262626;box-shadow:none}
+.tool-card:hover,.tool-card:focus-visible{background:#141414;border-color:#4a4a4a}
+.row,.shared-net{background:#080808;border-color:#262626}
+input,textarea,select{background:#050505;color:#fff;border-color:#3a3a3a}
+input::placeholder,textarea::placeholder{color:#8f8f8f}
+button{background:#fff;color:#000;border:1px solid #fff}
+button.secondary,.btnlink,.copy-link,.menu-btn{background:#1a1a1a;color:#fff;border:1px solid #3a3a3a}
+button:hover,.btnlink:hover{filter:brightness(.92)}
+a,.crumb a{color:#fff;text-decoration-color:#777}
+.drop{border-color:#3a3a3a;background:#080808;color:#fff}
+.drop.over{border-color:#fff;background:#161616}
+.warn{background:#141414;border:1px solid #555;color:#fff}
+.ok{background:#111;border:1px solid #555;color:#fff}
+.agree{color:#fff}
+input[type=checkbox]{accent-color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bottom-nav{background:rgba(5,5,5,.97);border-top:1px solid #262626}
+.drawer-scrim{background:rgba(0,0,0,.72)}
+.photo-map{background:#0d0d0d;border-color:#262626}
+.map-pin{background:#fff;color:#000;border-color:#000}
+.hero{padding-top:18px}
+.home-group{margin-top:26px}
+.tool-grid{gap:14px}
+@media(max-width:900px){.tool-card{min-height:0;padding:16px}.content{padding-top:8px}}
 </style>
 </head>
 <body>
@@ -630,14 +671,14 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 2.8.0 · Signature: SHA-256</p>
+<p>Version 2.9.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<script src="vendor/exifr/full.umd.js?v=2.8.0"></script>
-<script src="vendor/leaflet/leaflet.js?v=2.8.0"></script>
-<script src="vendor/suncalc/suncalc.js?v=2.8.0"></script>
+<script src="vendor/exifr/full.umd.js?v=2.9.0"></script>
+<script src="vendor/leaflet/leaflet.js?v=2.9.0"></script>
+<script src="vendor/suncalc/suncalc.js?v=2.9.0"></script>
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -3272,11 +3313,11 @@ function ntLoadQrLibs(){
  if(!ntQrLibsPromise){
   ntQrLibsPromise=(async()=>{
    if(typeof qrcode==="undefined"){
-    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=2.8.0");
-    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=2.8.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=2.9.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=2.9.0");
    }
    if(typeof jsQR==="undefined")
-    await ntLoadScript("vendor/jsqr/jsQR.js?v=2.8.0");
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=2.9.0");
   })();
  }
  return ntQrLibsPromise;
@@ -3575,7 +3616,7 @@ async function runNtMediaFfmpeg(){
 /* 11) Post-quantum encryption (typage, bundled locally, lazy-loaded) */
 let ntPqPromise=null;
 function ntLoadPq(){
- if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=2.8.0").then(()=>window.age);
+ if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=2.9.0").then(()=>window.age);
  return ntPqPromise;
 }
 async function runNtPqGen(){

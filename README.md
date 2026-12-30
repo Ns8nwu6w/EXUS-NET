@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 2.8.0.
+بفحصها. الإصدار 2.9.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 2.8.0.
+private networks. Version 2.9.0.
 
 ## Live web version / نسخة الويب
 
@@ -524,6 +524,7 @@ pytest
 
 ## Changelog
 
+- 2.9.0 — Calm black theme: black background and cards, white logos, icons and tool names, clearer structure on mobile and desktop.
 - 2.8.0 — Post-quantum encryption page (`#/tool/post-quantum-encryption`,
   37 tools total): hybrid ML-KEM-768 + X25519 key generation, local
   file/video/PDF/text encryption and decryption plus passphrase mode

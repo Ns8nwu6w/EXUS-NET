@@ -226,7 +226,7 @@ def test_cli_new_features(capsys):
 def test_version_is_2_5_0():
     import nexus
 
-    assert nexus.__version__ == "2.8.0"
+    assert nexus.__version__ == "2.9.0"
 
 
 def test_ipv6_documentation_range_rejected():
