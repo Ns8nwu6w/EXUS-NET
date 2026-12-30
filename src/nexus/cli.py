@@ -45,6 +45,19 @@ from nexus.image_advanced import (
 from nexus.image_info import image_info
 from nexus.signature import get_signature
 from nexus.username_search import search_username
+from nexus.pentest import (
+    account_exposure,
+    exposed_files,
+    lan_analysis,
+    password_audit,
+    pentest_report,
+    phishing_training,
+    scan_ports,
+    secret_scan_plus_path,
+    secret_scan_plus_text,
+    site_grade,
+    subdomain_takeover,
+)
 from nexus.new_tools import (
     check_email_registration,
     decode_tool,
@@ -315,11 +328,95 @@ def main(argv=None) -> int:
                         help="List public Wayback Machine snapshots of "
                              "a domain/URL (sent to web.archive.org)."
                              + new_legal)
+    pentest_legal = (" STRONG TERMS: your own systems only, or written "
+                     "permission. Requires --i-own-this-target.")
+    parser.add_argument("--i-own-this-target", action="store_true",
+                        help="Ownership declaration required before any "
+                             "self-test network check: the target is "
+                             "yours or you have written permission.")
+    parser.add_argument("--port-scan", metavar="HOST",
+                        help="Connect-scan a small port list on YOUR "
+                             "host with banners (max 64 ports)."
+                             + pentest_legal)
+    parser.add_argument("--exposed-files", metavar="URL",
+                        help="HEAD-only existence probes for sensitive "
+                             "paths on YOUR site; contents are never "
+                             "downloaded." + pentest_legal)
+    parser.add_argument("--site-grade", metavar="URL",
+                        help="Headers/cookies/TLS grade for YOUR site."
+                             + pentest_legal)
+    parser.add_argument("--takeover-check", metavar="HOST",
+                        help="Warn if YOUR subdomain CNAMEs to a "
+                             "dangling claimable service. Alert only."
+                             + pentest_legal)
+    parser.add_argument("--password-audit", action="store_true",
+                        help="Audit YOUR password locally (hidden "
+                             "input); common list, patterns, entropy.")
+    parser.add_argument("--check-breach", action="store_true",
+                        help="With --password-audit, also check breaches "
+                             "via k-anonymity (5-char SHA-1 prefix only).")
+    parser.add_argument("--account-exposure", action="store_true",
+                        help="Self-exposure checklist linking username, "
+                             "email, password and secret tools.")
+    parser.add_argument("--phishing-training", action="store_true",
+                        help="Phishing-recognition training scenarios "
+                             "for yourself; nothing is sent to anyone.")
+    parser.add_argument("--secret-scan-plus", metavar="PATH",
+                        help="Strengthened local secret scan: extra "
+                             "providers plus high-entropy strings, "
+                             "masked results.")
+    parser.add_argument("--lan-analysis", metavar="SUBNET",
+                        help="Analyse YOUR private LAN (RFC1918, max "
+                             "/24): hosts, open ports, weak services."
+                             + pentest_legal)
+    parser.add_argument("--pentest-report", metavar="URL",
+                        help="Combined self-test report for YOUR site "
+                             "with severities, fixes and Markdown."
+                             + pentest_legal)
     parser.add_argument("--version", action="version",
                         version=f"NEXUS-NET {__version__}")
     parser.add_argument("--signature", action="store_true", help="Display the project signature digest")
     args = parser.parse_args(argv)
 
+    pentest_network = (args.port_scan or args.exposed_files
+                       or args.site_grade or args.takeover_check
+                       or args.lan_analysis or args.pentest_report)
+    pentest_local = (args.password_audit or args.account_exposure
+                     or args.phishing_training or args.secret_scan_plus)
+    if pentest_network or pentest_local:
+        if pentest_network and not args.i_own_this_target:
+            parser.error(
+                "Refusing: add --i-own-this-target to declare the "
+                "target is yours or you have written permission to "
+                "test it. Testing others' systems is prohibited.")
+        try:
+            if args.port_scan:
+                _print(scan_ports(args.port_scan, ports=args.ports,
+                                  timeout=max(0.2, args.timeout)))
+            elif args.exposed_files:
+                _print(exposed_files(args.exposed_files))
+            elif args.site_grade:
+                _print(site_grade(args.site_grade))
+            elif args.takeover_check:
+                _print(subdomain_takeover(args.takeover_check))
+            elif args.lan_analysis:
+                _print(lan_analysis(args.lan_analysis,
+                                    timeout=max(0.1, args.timeout)))
+            elif args.pentest_report:
+                _print(pentest_report(args.pentest_report))
+            elif args.password_audit:
+                import getpass
+                pw = getpass.getpass("Your password (hidden, local): ")
+                _print(password_audit(pw, check_breach=args.check_breach))
+            elif args.account_exposure:
+                _print(account_exposure())
+            elif args.phishing_training:
+                _print(phishing_training())
+            elif args.secret_scan_plus:
+                _print(secret_scan_plus_path(args.secret_scan_plus))
+        except ValueError as error:
+            parser.error(str(error))
+        return 0
     new_action = (args.secret_scan or args.secret_scan_text or args.decode
                   or args.email_check or args.subdomains
                   or args.encrypt_file or args.decrypt_file

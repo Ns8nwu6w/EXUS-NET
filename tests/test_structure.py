@@ -1,4 +1,4 @@
-"""Structural layer (3.0.0): favorites/recent, smart search, settings,
+"""Structural layer (3.1.0): favorites/recent, smart search, settings,
 terms/privacy/status pages, PWA, lazy libraries. Additive only."""
 import json
 from pathlib import Path
@@ -8,7 +8,7 @@ INDEX = (ROOT / "index.html").read_text(encoding="utf-8")
 
 
 def test_version_300():
-    assert "Version 3.0.0" in INDEX
+    assert "Version 3.1.0" in INDEX
 
 
 def test_favorites_recent_and_counters():
@@ -48,7 +48,7 @@ def test_pwa_manifest_and_service_worker():
     assert manifest["background_color"] == "#050505"
     assert (ROOT / "icon.svg").is_file()
     sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-    assert "nexus-net-3.0.0" in sw
+    assert "nexus-net-3.1.0" in sw
     # External disclosed sends are never intercepted.
     assert "url.origin !== self.location.origin" in sw
     assert 'rel="manifest"' in INDEX

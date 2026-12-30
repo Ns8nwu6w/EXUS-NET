@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 body{margin:0;padding:24px;background:#101827;color:#edf4ff;font-family:system-ui,Arial,sans-serif}
 main{max-width:860px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -112,7 +113,7 @@ header.topbar h1{font-size:clamp(24px,4vw,34px)}
 .tool-page-card .tool{border-top:0;padding-top:0;margin-top:0}
 .tool-page-card .tool h4{font-size:21px;color:var(--text);line-height:1.55}
 .tool-page-card>h2,.tool-page-card>h3{margin-top:2px;line-height:1.55}
-.gate-slot .warn{margin-top:14px}
+.gate-slot{padding:0 4px}.gate-slot .warn{margin-top:14px}
 .cat-intro{color:var(--muted)}
 .shared-net{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px;margin:14px 0}
 .bottom-nav{display:none}
@@ -664,6 +665,112 @@ input[type=checkbox]{accent-color:#fff}
 </div>
 </section>
 
+
+<section class="card" id="sec-pentest">
+<h3 data-pt="title">اختبار أنظمتك أنت: عشر أدوات شبه هجومية دفاعية</h3>
+<p data-pt="desc">تختبر موقعك وشبكتك وحساباتك أنت كما يراها مهاجم، لتسد الثغرات قبل غيرك. لا استغلال ثغرات فعلي، ولا تخمين كلمات مرور على حسابات، ولا تجاوز حماية أو كابتشا، ولا تنزيل محتوى ملفات مكشوفة، وحدود طلبات ومهلات حتى لا يتحول الفحص إلى إغراق.</p>
+<div class="warn" id="ptGate">
+<strong data-pt="termsTitle">شروط قوية وإقرار ملكية — اقرأها قبل الموافقة:</strong>
+<ul class="terms" id="ptTerms"></ul>
+<label class="agree"><input type="checkbox" id="ptOwn"><span data-pt="own">أقرّ أن كل هدف أفحصه ملكي أنا، أو لديّ إذن مكتوب باختباره.</span></label>
+<label class="agree"><input type="checkbox" id="ptAgree"><span data-pt="agree">أوافق على هذه الشروط وأتحمل المسؤولية القانونية كاملة.</span></label>
+<div class="actions"><button id="ptUnlock" disabled data-pt="unlock">تفعيل أدوات اختبار أنظمتي</button></div>
+</div>
+
+<div id="ptTools" hidden>
+
+<div class="tool" id="pt-ports">
+<h4 data-pt="t1">1) فحص منافذ موقعك وخدماتها</h4>
+<p class="warn" data-pt="t1d">لموقعك أنت فقط. حدّ المتصفح بصدق: المتصفح لا يستطيع فحص منافذ خام، فيجرّب منافذ الويب الشائعة فقط ونتيجته «قابل للوصول أو غير مؤكد». الفحص الفعلي مع البانرات في سطر الأوامر: nexus --port-scan HOST --i-own-this-target</p>
+<label data-pt="host" for="ptPortHost">مضيف موقعك أو رابطه</label>
+<input id="ptPortHost" dir="ltr" spellcheck="false" placeholder="example.com">
+<div class="actions"><button id="ptPortBtn" data-pt="t1btn">فحص منافذ الويب لموقعي</button></div>
+<div id="ptPortResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="pt-exposed">
+<h4 data-pt="t2">2) كشف ملفات مكشوفة في موقعك</h4>
+<p class="warn" data-pt="t2d">لموقعك أنت فقط. طلبات HEAD متتابعة بمهلات للتحقق من وجود مسارات حساسة مثل .env و.git ونسخ احتياطية، تنبيه وجود فقط ولا يُنزّل محتوى أي ملف أبدًا. إن منع المتصفح قراءة الحالة ظهرت النتيجة «غير مؤكد» والفحص الكامل في سطر الأوامر: nexus --exposed-files URL --i-own-this-target</p>
+<label data-pt="site" for="ptExposedUrl">رابط موقعك</label>
+<input id="ptExposedUrl" dir="ltr" spellcheck="false" placeholder="https://example.com">
+<div class="actions"><button id="ptExposedBtn" data-pt="t2btn">فحص وجود ملفات مكشوفة في موقعي</button></div>
+<div id="ptExposedResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="pt-grade">
+<h4 data-pt="t3">3) درجة أمان موقعك: ترويسات وشهادة وكوكيز</h4>
+<p class="warn" data-pt="t3d">لموقعك أنت فقط. المتصفح يقرأ جزءًا من الترويسات فقط عند سماح الموقع، فالنتيجة جزئية بصدق. الدرجة الكاملة مع الشهادة والكوكيز في سطر الأوامر: nexus --site-grade URL --i-own-this-target</p>
+<label data-pt="site2" for="ptGradeUrl">رابط موقعك</label>
+<input id="ptGradeUrl" dir="ltr" spellcheck="false" placeholder="https://example.com">
+<div class="actions"><button id="ptGradeBtn" data-pt="t3btn">حساب درجة أمان موقعي</button></div>
+<div id="ptGradeResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="pt-takeover">
+<h4 data-pt="t4">4) نطاق فرعي مهدد بالاستيلاء</h4>
+<p class="warn" data-pt="t4d">لنطاقك الفرعي أنت فقط. إفصاح: يُرسل الاسم إلى DNS عبر HTTPS عند Cloudflare لقراءة CNAME، ولا يُتصل بالنطاق نفسه. تنبيه فقط إن كان يشير لخدمة قابلة للمطالبة لا تحلّ، ولا يُستولى على شيء أبدًا. في سطر الأوامر: nexus --takeover-check HOST --i-own-this-target</p>
+<label data-pt="sub" for="ptTakeHost">نطاقك الفرعي</label>
+<input id="ptTakeHost" dir="ltr" spellcheck="false" placeholder="blog.example.com">
+<div class="actions"><button id="ptTakeBtn" data-pt="t4btn">فحص خطر الاستيلاء على نطاقي</button></div>
+<div id="ptTakeResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="pt-password">
+<h4 data-pt="t5">5) تدقيق كلمات مرورك</h4>
+<p data-pt="t5d">كلمتك أنت فقط، محليًا في متصفحك: قائمة شائعة وأنماط وإنتروبيا، دون تخزين أو إرسال. فحص التسريب اختياري ويرسل أول خمسة أحرف من بصمة SHA-1 فقط (k-anonymity)، لا كلمتك أبدًا.</p>
+<label data-pt="pw" for="ptPwInput">كلمة مرورك أنت</label>
+<input id="ptPwInput" type="password" dir="ltr" autocomplete="off">
+<label class="agree"><input type="checkbox" id="ptPwBreach"><span data-pt="pwbreach">افحص أيضًا في التسريبات المعروفة ببصمة جزئية فقط</span></label>
+<div class="actions"><button id="ptPwBtn" data-pt="t5btn">تدقيق كلمتي محليًا</button></div>
+<div id="ptPwResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="pt-exposure">
+<h4 data-pt="t6">6) قوة حساباتك وما هو مكشوف عنك</h4>
+<p data-pt="t6d">حساباتك أنت فقط. قائمة فحص تربط أدوات الموقع القائمة: اسم المستخدم في 99 موقعًا، وأين بريدك مسجل، وتدقيق كلمات مرورك، وفحص أسرار ملفاتك. وجود حساب بالاسم نفسه لا يعني أنه أنت.</p>
+<label data-pt="user" for="ptExpUser">اسم مستخدمك أنت</label>
+<input id="ptExpUser" dir="ltr" spellcheck="false" autocomplete="off">
+<label data-pt="email" for="ptExpEmail">بريدك أنت</label>
+<input id="ptExpEmail" dir="ltr" spellcheck="false" autocomplete="off">
+<div class="actions"><button id="ptExpBtn" data-pt="t6btn">عرض قائمة فحص حساباتي</button></div>
+<div id="ptExpResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="pt-phishing">
+<h4 data-pt="t7">7) محاكاة تصيد تدريبية لنفسك</h4>
+<p data-pt="t7d">تدريب لنفسك فقط: سيناريوهات تصيد تتعرف فيها على العلامات. لا يُرسل شيء لأحد، ولا توجد خانات بيانات اعتماد ولا يُجمع أي شيء.</p>
+<div class="actions"><button id="ptPhishBtn" data-pt="t7btn">بدء التدريب</button></div>
+<div id="ptPhishResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="pt-secret">
+<h4 data-pt="t8">8) فحص أسرار مقوّى في ملفاتك</h4>
+<p data-pt="t8d">ملفاتك ومستودعاتك أنت فقط، محليًا دون إرسال: أنماط الأسرار القائمة مضافًا إليها مزودون آخرون وسلاسل عالية الإنتروبيا، والنتائج مخفية جزئيًا. وجدت سرًا حقيقيًا؟ دوّره فورًا، فحذفه من الملف لا يلغي تسريبه. في سطر الأوامر: nexus --secret-scan-plus PATH</p>
+<textarea id="ptSecretText" dir="ltr" spellcheck="false" placeholder="paste your own code or config here…"></textarea>
+<label data-pt="files" for="ptSecretFiles">أو اختر ملفاتك النصية لفحصها محليًا</label>
+<input type="file" id="ptSecretFiles" multiple>
+<div class="actions"><button id="ptSecretBtn" data-pt="t8btn">فحص أسرار ملفاتي محليًا</button></div>
+<div id="ptSecretResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="pt-lan">
+<h4 data-pt="t9">9) تحليل شبكتك المحلية</h4>
+<p class="warn" data-pt="t9d">شبكتك الخاصة أنت فقط. المتصفح لا يستطيع مسح شبكتك المحلية، فهذا في سطر الأوامر فقط وبصدق: nexus --lan-analysis 192.168.1.0/24 --i-own-this-target — يجد الأجهزة والمنافذ المفتوحة والخدمات الضعيفة في شبكات خاصة RFC1918 فقط وبحد /24.</p>
+<div id="ptLanResult" aria-live="polite"></div>
+</div>
+
+<div class="tool" id="pt-report">
+<h4 data-pt="t10">10) تقرير اختبار موقعك</h4>
+<p class="warn" data-pt="t10d">لموقعك أنت فقط. يجمع فحوص الملفات المكشوفة ودرجة الأمان ومنافذ الويب بدرجات خطورة وإصلاحات، مع تصدير Markdown. حدود المتصفح كما في أدواتها، والتقرير الكامل في سطر الأوامر: nexus --pentest-report URL --i-own-this-target</p>
+<label data-pt="site3" for="ptReportUrl">رابط موقعك</label>
+<input id="ptReportUrl" dir="ltr" spellcheck="false" placeholder="https://example.com">
+<div class="actions"><button id="ptReportBtn" data-pt="t10btn">إنشاء تقرير اختبار موقعي</button></div>
+<div id="ptReportResult" aria-live="polite"></div>
+</div>
+
+</div>
+</section>
+
 <section class="card" id="sec-risk">
 <h3 id="riskTitle">مخاطر المنافذ الشائعة</h3>
 <p id="riskDesc">مرجع دفاعي سريع: إذا وجدت أحد هذه المنافذ مفتوحًا في شبكتك فاتبع التوصية. الفحص الفعلي من نسخة Python: ‏nexus --profile full --risk --report</p>
@@ -673,14 +780,14 @@ input[type=checkbox]{accent-color:#fff}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 3.0.0 · Signature: SHA-256</p>
+<p>Version 3.1.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.0.0 -->
-<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.0.0 -->
-<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.0.0 -->
+<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.1.0 -->
+<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.1.0 -->
+<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.1.0 -->
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -749,6 +856,7 @@ function toggleLanguage(){
  if(typeof renderAdvLabels==="function")renderAdvLabels();
  if(typeof renderUserLabels==="function")renderUserLabels();
  if(typeof renderNewLabels==="function")renderNewLabels();
+ if(typeof renderPtLabels==="function")renderPtLabels();
  const NAV=english?{network:"Network",image:"Photo & location",extra:"Privacy & security",advanced:"Advanced photo & location",username:"Username search",newtools:"New tools",risk:"Port risks",about:"About"}
   :{network:"الشبكة",image:"الصورة وموقعها",extra:"الخصوصية والأمان",advanced:"الصورة والموقع المتقدمة",username:"بحث اسم المستخدم",newtools:"أدوات جديدة",risk:"مخاطر المنافذ",about:"عن المشروع"};
  document.querySelectorAll("[data-nav]").forEach(el=>{el.textContent=NAV[el.dataset.nav]||el.textContent});
@@ -3315,11 +3423,11 @@ function ntLoadQrLibs(){
  if(!ntQrLibsPromise){
   ntQrLibsPromise=(async()=>{
    if(typeof qrcode==="undefined"){
-    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.0.0");
-    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.0.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.1.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.1.0");
    }
    if(typeof jsQR==="undefined")
-    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.0.0");
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.1.0");
   })();
  }
  return ntQrLibsPromise;
@@ -3618,7 +3726,7 @@ async function runNtMediaFfmpeg(){
 /* 11) Post-quantum encryption (typage, bundled locally, lazy-loaded) */
 let ntPqPromise=null;
 function ntLoadPq(){
- if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.0.0").then(()=>window.age);
+ if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.1.0").then(()=>window.age);
  return ntPqPromise;
 }
 async function runNtPqGen(){
@@ -3754,6 +3862,372 @@ if(ntQrDownloadBtn)ntQrDownloadBtn.addEventListener("click",()=>{
 renderNewLabels();
 /*NEW-TOOLS-END*/
 
+/*PENTEST-START*/
+/* Authorised self-testing (3.1.0): strong terms + ownership declaration
+   gate.  No exploitation, no credential guessing, no protection or
+   captcha bypass, HEAD-only exposed-file probes that never download
+   contents, small request counts with delays.  Browser limits are
+   stated honestly; full checks live in the CLI. */
+let ptUnlocked=false;
+const PT_EN={
+ title:"Test your own systems: ten defensive semi-offensive tools",
+ desc:"See your own site, network and accounts as an attacker would, to close holes first. No real exploitation, no credential guessing, no protection or captcha bypass, no downloading exposed-file contents, and request limits with delays so checks never become flooding.",
+ termsTitle:"Strong terms & ownership declaration — read before you agree:",
+ own:"I declare every target I check is mine, or I have written permission to test it.",
+ agree:"I agree to these terms and accept full legal responsibility.",
+ unlock:"Enable my self-testing tools",
+ t1:"1) Your site's ports & services",
+ t1d:"Your site only. Honest browser limit: browsers cannot scan raw ports, so this tries common web ports only and reports 'reachable or inconclusive'. The real check with banners is in the CLI: nexus --port-scan HOST --i-own-this-target",
+ host:"Your site's host or URL",t1btn:"Check my site's web ports",
+ t2:"2) Exposed files on your site",
+ t2d:"Your site only. Sequential HEAD requests with delays check whether sensitive paths like .env, .git and backups exist — existence alerts only, file contents are never downloaded. If the browser cannot read the status the result is 'inconclusive'; the full check is in the CLI: nexus --exposed-files URL --i-own-this-target",
+ site:"Your site URL",t2btn:"Check my site for exposed files",
+ t3:"3) Your site's security grade: headers, certificate, cookies",
+ t3d:"Your site only. The browser reads only part of the headers when the site allows it, so this result is honestly partial. The full grade with certificate and cookies is in the CLI: nexus --site-grade URL --i-own-this-target",
+ site2:"Your site URL",t3btn:"Grade my site's security",
+ t4:"4) Subdomain at takeover risk",
+ t4d:"Your subdomain only. Disclosure: the name is sent to Cloudflare DNS-over-HTTPS to read its CNAME; the subdomain itself is not contacted. Alert only if it points to a claimable service that no longer resolves — nothing is ever claimed. CLI: nexus --takeover-check HOST --i-own-this-target",
+ sub:"Your subdomain",t4btn:"Check my subdomain's takeover risk",
+ t5:"5) Audit your passwords",
+ t5d:"Your password only, locally in your browser: common list, patterns and entropy, nothing stored or sent. The optional breach check sends only the first five characters of its SHA-1 hash (k-anonymity), never the password.",
+ pw:"Your own password",pwbreach:"Also check known breaches with a partial hash only",
+ t5btn:"Audit my password locally",
+ t6:"6) Your accounts' strength & exposure",
+ t6d:"Your accounts only. A checklist linking this site's existing tools: username across 99 sites, where your email is registered, your password audit, and your files' secret scan. A found account with the same name does not mean it is you.",
+ user:"Your own username",email:"Your own email",t6btn:"Show my account checklist",
+ t7:"7) Phishing simulation training for yourself",
+ t7d:"Training for yourself only: phishing scenarios where you spot the signs. Nothing is sent to anyone, there are no credential fields, and nothing is collected.",
+ t7btn:"Start training",
+ t8:"8) Strengthened secret scan of your files",
+ t8d:"Your files and repositories only, locally with nothing sent: the existing secret patterns plus more providers and high-entropy strings, results partially masked. Found a real secret? Rotate it now — deleting it from the file does not un-leak it. CLI: nexus --secret-scan-plus PATH",
+ files:"Or choose your text files to scan locally",t8btn:"Scan my files for secrets locally",
+ t9:"9) Analyse your local network",
+ t9d:"Your private network only. Browsers cannot scan your LAN, so this is CLI-only, honestly: nexus --lan-analysis 192.168.1.0/24 --i-own-this-target — finds hosts, open ports and weak services on RFC1918 private networks only, capped at /24.",
+ t10:"10) Your site self-test report",
+ t10d:"Your site only. Combines exposed-file, security-grade and web-port checks with severities and fixes, with Markdown export. Browser limits as at each tool; the full report is in the CLI: nexus --pentest-report URL --i-own-this-target",
+ site3:"Your site URL",t10btn:"Build my site self-test report"
+};
+const PT_TERMS={
+ ar:["إقرار الملكية إلزامي: لا تفحص إلا موقعًا أو شبكة أو حسابًا أو ملفات تملكها أنت، أو لديك إذن مكتوب صريح باختبارها. اختبار أنظمة الغير ممنوع منعًا باتًا وقد يكون جريمة في بلدك.",
+ "المسؤولية القانونية كاملة عليك وحدك عن كل فحص تجريه وكيفية استخدام نتائجه، وصاحب الأداة غير مسؤول عن أي إساءة استخدام.",
+ "حدود صارمة داخل الأدوات: قوائم منافذ صغيرة، طلبات متتابعة بمهلات، وطلبات HEAD فقط للملفات المكشوفة دون تنزيل محتواها أبدًا، حتى لا يتحول الفحص إلى إغراق أو ضرر.",
+ "ممنوع تمامًا: استغلال الثغرات فعليًا، تخمين كلمات المرور على أي حساب، تجاوز الحماية أو الكابتشا أو جدران تسجيل الدخول، الاستيلاء على نطاق فرعي، إرسال تصيد لأي شخص، وجمع بيانات خاصة عن أي شخص.",
+ "المعالجة محلية قدر الإمكان. الإرسالات المعلنة بضغطك فقط: طلبات فحص إلى موقعك أنت، واسم نطاقك الفرعي إلى Cloudflare DNS، وبصمة جزئية من كلمة مرورك إلى خدمة التسريبات إن اخترت ذلك.",
+ "النتائج دفاعية إرشادية بحدود مكتوبة: المتصفح لا يفحص منافذ خام ولا يقرأ كل الترويسات، و«غير مؤكد» ليس «آمنًا»، وغياب النتائج لا يضمن سلامة موقعك."],
+ en:["Ownership declaration is mandatory: check only a site, network, account or files you own, or have explicit written permission to test. Testing others' systems is strictly prohibited and may be a crime where you live.",
+ "You alone bear full legal responsibility for every check you run and how you use its results; the tool's author is not responsible for misuse.",
+ "Strict built-in limits: small port lists, sequential requests with delays, and HEAD-only probes for exposed files that never download contents, so checks never become flooding or harm.",
+ "Strictly prohibited: actually exploiting vulnerabilities, guessing passwords on any account, bypassing protection, captchas or login walls, claiming a subdomain, sending phishing to anyone, and collecting anyone's private data.",
+ "Processing is local wherever possible. Disclosed sends, on your tap only: check requests to your own site, your subdomain name to Cloudflare DNS, and a partial password hash to the breach service if you choose it.",
+ "Results are defensive guidance with stated limits: browsers cannot scan raw ports or read all headers, 'inconclusive' is not 'safe', and no findings does not guarantee your site is secure."]
+};
+const PT_AR={};
+function renderPtLabels(){
+ document.querySelectorAll("[data-pt]").forEach(el=>{
+  const key=el.dataset.pt;
+  if(!(key in PT_AR))PT_AR[key]=el.textContent;
+  el.textContent=english?(PT_EN[key]||PT_AR[key]):PT_AR[key];
+ });
+ const terms=document.getElementById("ptTerms");
+ if(terms)terms.innerHTML=PT_TERMS[english?"en":"ar"].map(t=>`<li>${esc(t)}</li>`).join("");
+}
+function ptGuard(out){
+ if(ptUnlocked)return true;
+ if(out)out.innerHTML=`<p class="warn">${english?"Declare ownership and agree to the strong terms above first.":"أقرّ بالملكية ووافق على الشروط القوية أعلاه أولًا."}</p>`;
+ return false;
+}
+function ptUrl(raw){
+ let v=(raw||"").trim();if(!v)return null;
+ if(!/^https?:\/\//i.test(v))v="https://"+v;
+ try{return new URL(v)}catch(e){return null}
+}
+function ptRows(rows){
+ return `<div class="rows">`+rows.map(r=>`<div class="row"><span class="key">${esc(r[0])}</span><span class="value">${esc(r[1])}</span></div>`).join("")+`</div>`;
+}
+const ptSleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function ptFetch(url,opts,ms){
+ const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),ms||6000);
+ try{return await fetch(url,Object.assign({signal:ctl.signal},opts||{}))}
+ finally{clearTimeout(timer)}
+}
+/* 1) web ports of your site (browser-honest) */
+async function ptPorts(hostRaw){
+ const u=ptUrl(hostRaw);if(!u)return null;
+ const ports=[80,443,8080,8443];
+ const rows=[];
+ for(const port of ports){
+  const scheme=(port===443||port===8443)?"https":"http";
+  let verdict=english?"inconclusive":"غير مؤكد";
+  try{
+   await ptFetch(`${scheme}://${u.hostname}:${port}/`,{mode:"no-cors",cache:"no-store"},5000);
+   verdict=english?"reachable (web service responded)":"قابل للوصول (ردّت خدمة ويب)";
+  }catch(e){}
+  rows.push([`${port} ${scheme.toUpperCase()}`,verdict]);
+  await ptSleep(200);
+ }
+ return rows;
+}
+async function runPtPorts(){
+ const out=document.getElementById("ptPortResult");if(!ptGuard(out))return;
+ const rows=await ptPorts(document.getElementById("ptPortHost").value);
+ if(!rows){out.innerHTML=`<p class="warn">${english?"Enter your site's host.":"أدخل مضيف موقعك."}</p>`;return}
+ out.innerHTML=ptRows(rows)+`<p><small>${english?"Browser check only. Full port scan with banners: nexus --port-scan HOST --i-own-this-target":"فحص متصفح فقط. الفحص الكامل مع البانرات: nexus --port-scan HOST --i-own-this-target"}</small></p>`;
+}
+/* 2) exposed files, HEAD only, existence only */
+const PT_EXPOSED=["/.env","/.git/config","/.git/HEAD","/wp-config.php.bak","/config.php.bak","/backup.zip","/backup.sql","/db.sql","/.DS_Store","/phpinfo.php","/.aws/credentials","/id_rsa","/.svn/entries","/composer.lock","/package-lock.json","/debug.log","/.env.local","/adminer.php"];
+async function ptExposed(baseRaw){
+ const u=ptUrl(baseRaw);if(!u)return null;
+ const rows=[];let exposed=0;
+ for(const path of PT_EXPOSED){
+  let verdict=english?"inconclusive":"غير مؤكد";
+  try{
+   const r=await ptFetch(u.origin+path,{method:"HEAD",cache:"no-store"},6000);
+   if(r.status===200){verdict=english?"EXPOSED — remove it and rotate secrets":"مكشوف — احذفه ودوّر الأسرار";exposed++}
+   else if(r.status===401||r.status===403)verdict=english?"exists but protected":"موجود لكنه محمي";
+   else verdict=english?"not found ("+r.status+")":"غير موجود ("+r.status+")";
+  }catch(e){}
+  rows.push([path,verdict]);
+  await ptSleep(200);
+ }
+ return {rows,exposed};
+}
+async function runPtExposed(){
+ const out=document.getElementById("ptExposedResult");if(!ptGuard(out))return;
+ out.innerHTML=`<p>${english?"Checking…":"جارٍ الفحص…"}</p>`;
+ const res=await ptExposed(document.getElementById("ptExposedUrl").value);
+ if(!res){out.innerHTML=`<p class="warn">${english?"Enter your site URL.":"أدخل رابط موقعك."}</p>`;return}
+ out.innerHTML=ptRows(res.rows)+`<p><small>${english?"HEAD requests only; contents were never downloaded. 'Inconclusive' usually means the browser was blocked from reading the status — run the CLI check for certainty.":"طلبات HEAD فقط، ولم يُنزّل محتوى أبدًا. «غير مؤكد» يعني غالبًا أن المتصفح مُنع من قراءة الحالة، فشغّل فحص سطر الأوامر لليقين."}</small></p>`;
+}
+/* 3) partial header grade in browser */
+const PT_HEADERS=["strict-transport-security","content-security-policy","x-content-type-options","x-frame-options","referrer-policy","permissions-policy"];
+async function ptGrade(baseRaw){
+ const u=ptUrl(baseRaw);if(!u)return null;
+ let headers=null,status=null;
+ try{
+  const r=await ptFetch(u.origin+"/",{cache:"no-store"},8000);
+  status=r.status;headers=r.headers;
+ }catch(e){}
+ if(!headers)return {readable:false,rows:[],score:null,findings:[]};
+ const rows=[];const findings=[];let score=100;
+ const weights={"strict-transport-security":18,"content-security-policy":18,"x-content-type-options":10,"x-frame-options":10,"referrer-policy":5,"permissions-policy":5};
+ for(const h of PT_HEADERS){
+  const present=headers.has(h)||(h==="x-frame-options"&&(headers.get("content-security-policy")||"").includes("frame-ancestors"));
+  rows.push([h,present?(english?"present":"موجود"):(english?"missing or hidden from browser":"مفقود أو مخفي عن المتصفح")]);
+  if(!present){score-=weights[h];findings.push({severity:weights[h]>=18?"high":weights[h]>=10?"medium":"low",issue:(english?"Missing ":"مفقود: ")+h,fix:english?"Add the "+h+" header.":"أضف ترويسة "+h+"."})}
+ }
+ return {readable:true,status,rows,score:Math.max(0,score),findings};
+}
+async function runPtGrade(){
+ const out=document.getElementById("ptGradeResult");if(!ptGuard(out))return;
+ const res=await ptGrade(document.getElementById("ptGradeUrl").value);
+ if(!res){out.innerHTML=`<p class="warn">${english?"Enter your site URL.":"أدخل رابط موقعك."}</p>`;return}
+ if(!res.readable){out.innerHTML=`<p class="warn">${english?"The browser could not read your site's headers (cross-origin limits). Full grade: nexus --site-grade URL --i-own-this-target":"لم يستطع المتصفح قراءة ترويسات موقعك (قيود النطاقات). الدرجة الكاملة: nexus --site-grade URL --i-own-this-target"}</p>`;return}
+ out.innerHTML=`<p class="ok">${english?"Partial browser score":"درجة متصفح جزئية"}: ${res.score}/100 · HTTP ${res.status}</p>`+ptRows(res.rows)
+  +`<p><small>${english?"Browsers hide some headers cross-origin; certificate and cookies are CLI-only.":"المتصفح يخفي بعض الترويسات عبر النطاقات، والشهادة والكوكيز في سطر الأوامر فقط."}</small></p>`;
+}
+/* 4) subdomain takeover alert via DoH */
+const PT_TAKEOVER={"github.io":"GitHub Pages","herokuapp.com":"Heroku","s3.amazonaws.com":"Amazon S3","azurewebsites.net":"Azure","cloudfront.net":"CloudFront","fastly.net":"Fastly","pantheonsite.io":"Pantheon","wpengine.com":"WP Engine","ghost.io":"Ghost","surge.sh":"Surge","bitbucket.io":"Bitbucket","gitlab.io":"GitLab Pages","netlify.app":"Netlify","vercel.app":"Vercel","readthedocs.io":"Read the Docs"};
+async function ptDoh(name,type){
+ const r=await ptFetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`,{headers:{accept:"application/dns-json"}},8000);
+ const data=await r.json();return data.Answer||[];
+}
+async function runPtTakeover(){
+ const out=document.getElementById("ptTakeResult");if(!ptGuard(out))return;
+ const u=ptUrl(document.getElementById("ptTakeHost").value);
+ if(!u){out.innerHTML=`<p class="warn">${english?"Enter your subdomain.":"أدخل نطاقك الفرعي."}</p>`;return}
+ try{
+  const answers=await ptDoh(u.hostname,"CNAME");
+  const cnames=answers.filter(a=>a.type===5).map(a=>a.data.replace(/\.$/,""));
+  if(!cnames.length){out.innerHTML=`<p class="ok">${english?"No CNAME found — no dangling-service risk from this check.":"لا يوجد CNAME، فلا خطر خدمة معلقة من هذا الفحص."}</p>`;return}
+  const rows=[];
+  for(const cname of cnames){
+   const service=Object.keys(PT_TAKEOVER).find(s=>cname.endsWith(s));
+   const resolves=(await ptDoh(cname,"A")).length>0||(await ptDoh(cname,"AAAA")).length>0;
+   const risk=!!service&&!resolves;
+   rows.push([cname,(service?PT_TAKEOVER[service]+" · ":"")+(resolves?(english?"target resolves":"الهدف يحلّ"):(english?"target does NOT resolve":"الهدف لا يحلّ"))+(risk?(english?" — TAKEOVER RISK: remove the CNAME or reclaim the name":" — خطر استيلاء: احذف CNAME أو استعد الاسم"):"")]);
+  }
+  out.innerHTML=ptRows(rows)+`<p><small>${english?"Alert only — nothing was claimed.":"تنبيه فقط، ولم يُستولَ على شيء."}</small></p>`;
+ }catch(e){
+  out.innerHTML=`<p class="warn">${english?"DNS lookup failed; try the CLI check.":"فشل بحث DNS، جرّب فحص سطر الأوامر."}</p>`;
+ }
+}
+/* 5) password audit, local + optional k-anonymity */
+const PT_COMMON=new Set("123456 password 123456789 12345 12345678 qwerty 1234567 111111 1234567890 123123 abc123 1234 password1 iloveyou 1q2w3e4r 000000 qwerty123 dragon sunshine princess letmein 654321 monkey qwertyuiop superman football shadow michael master admin welcome login passw0rd starwars hello freedom qazwsx trustno1 saudi arabia riyadh jeddah makkah madinah mohammed ahmed khalid sultan fahad allah islam quran 112233 123654 159753 456789 789456 147258 258369 p@ssw0rd changeme secret default guest user test demo root".split(" "));
+async function runPtPassword(){
+ const out=document.getElementById("ptPwResult");if(!ptGuard(out))return;
+ const pw=document.getElementById("ptPwInput").value;
+ if(!pw){out.innerHTML=`<p class="warn">${english?"Enter your password.":"أدخل كلمة مرورك."}</p>`;return}
+ const findings=[];
+ const base=pw.toLowerCase().replace(/[0-9!@#$%^&*._-]+$/,"");
+ if(PT_COMMON.has(pw.toLowerCase())||PT_COMMON.has(base))findings.push(["critical",english?"In the common-password list — change it everywhere":"في قائمة كلمات المرور الشائعة، غيّرها في كل مكان"]);
+ if(pw.length<12)findings.push(["high",(english?"Only ":"طولها ")+pw.length+(english?" characters; use 16+ or a passphrase":" حرفًا فقط، استخدم 16 فأكثر أو عبارة مرور")]);
+ const classes=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r=>r.test(pw)).length;
+ if(classes<3)findings.push(["medium",english?"Few character classes":"فئات أحرف قليلة"]);
+ if(/(.)\1{2,}/.test(pw)||/(0123|1234|2345|3456|4567|5678|6789|abcd|qwerty|asdf)/i.test(pw))findings.push(["medium",english?"Repeated or sequential pattern":"نمط مكرر أو متسلسل"]);
+ if(/(19|20)\d\d/.test(pw))findings.push(["low",english?"Contains a year-like number":"فيها رقم يشبه سنة"]);
+ let breach=null;
+ if(document.getElementById("ptPwBreach").checked){
+  try{
+   const digest=await crypto.subtle.digest("SHA-1",new TextEncoder().encode(pw));
+   const hex=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+   const r=await ptFetch("https://api.pwnedpasswords.com/range/"+hex.slice(0,5),{},10000);
+   const body=await r.text();breach=0;
+   for(const line of body.split("\n")){const p=line.split(":");if(p[0].trim()===hex.slice(5))breach=parseInt(p[1]||"0",10)}
+   if(breach)findings.push(["critical",(english?"Seen ":"ظهرت ")+breach+(english?" times in known breaches — change it and enable 2FA":" مرة في تسريبات معروفة، غيّرها وفعّل التحقق بخطوتين")]);
+  }catch(e){breach=-1}
+ }
+ const weights={critical:60,high:25,medium:12,low:5};
+ const score=Math.max(0,100-findings.reduce((a,f)=>a+weights[f[0]],0));
+ document.getElementById("ptPwInput").value="";
+ out.innerHTML=`<p class="ok">${english?"Score":"الدرجة"}: ${score}/100${breach===0?(english?" · not found in known breaches":" · غير موجودة في التسريبات المعروفة"):""}</p>`
+  +(findings.length?ptRows(findings):`<p>${english?"No findings from these checks. Reuse across sites is still the biggest risk.":"لا نتائج من هذه الفحوص. ويبقى إعادة الاستخدام بين المواقع أخطر شيء."}</p>`)
+  +`<p><small>${english?"Audited locally; the password field was cleared and nothing was stored.":"دُققت محليًا، ومُسحت خانة كلمة المرور ولم يُحفظ شيء."}</small></p>`;
+}
+/* 6) account exposure checklist */
+function runPtExposure(){
+ const out=document.getElementById("ptExpResult");if(!ptGuard(out))return;
+ const user=document.getElementById("ptExpUser").value.trim();
+ const email=document.getElementById("ptExpEmail").value.trim();
+ const steps=[
+  [english?"Username across 99 sites":"اسم المستخدم في 99 موقعًا","#/tool/username-search",user||"YOUR_USERNAME"],
+  [english?"Where your email is registered":"أين بريدك مسجل","#/tool/email-registration",email||"you@example.com"],
+  [english?"Password audit":"تدقيق كلمات المرور","#/tool/password-audit",""],
+  [english?"Strengthened secret scan":"فحص الأسرار المقوّى","#/tool/secret-scan-plus",""]
+ ];
+ out.innerHTML=`<div class="rows">`+steps.map(s=>`<div class="row"><span class="key">${esc(s[0])}</span><span class="value"><a href="${s[1]}">${english?"Open tool":"افتح الأداة"}</a>${s[2]?" · "+esc(s[2]):""}</span></div>`).join("")+`</div>`
+  +`<p><small>${english?"Your accounts only. A found account with the same name does not mean it is you.":"حساباتك أنت فقط. ووجود حساب بالاسم نفسه لا يعني أنه أنت."}</small></p>`;
+}
+/* 7) phishing training quiz, no credential fields, nothing sent */
+const PT_PHISH=[
+ ["SMS","Your bank account is frozen. Verify now: bank-secure-verify.example/login",true],
+ ["Email","From: billing@your-real-provider.example — your invoice is ready in the app.",false],
+ ["Email","Dear customer, your password expires today. Reply with your current password to keep it.",true],
+ ["Chat","Hi, I'm from support. Share the 6-digit code we just sent you to cancel a charge.",true],
+ ["Email","Your package is delayed. Track it in the carrier app you ordered from.",false]
+];
+const PT_PHISH_WHY={
+ ar:["استعجال ونطاق مقلّد ليس نطاق بنكك.","لا ضغط بروابط، ويوجّهك للتطبيق الذي تستخدمه.","لا خدمة حقيقية تطلب كلمة مرورك بالبريد.","رموز التحقق لا تُشارك أبدًا، حتى مع «الدعم».","لا رابط ولا طلب بيانات، ويشير للتطبيق الرسمي."],
+ en:["Urgency plus a look-alike domain that is not your bank's.","No link pressure; directs you to the app you already use.","No real service asks for your password by email.","One-time codes are never shared, even with 'support'.","No link, no credential request, points to the official app."]
+};
+let ptPhishIdx=0,ptPhishScore=0;
+function runPtPhishing(){
+ const out=document.getElementById("ptPhishResult");if(!ptGuard(out))return;
+ ptPhishIdx=0;ptPhishScore=0;ptPhishStep(out);
+}
+function ptPhishStep(out){
+ if(ptPhishIdx>=PT_PHISH.length){
+  out.innerHTML=`<p class="ok">${english?"Training done. Score":"انتهى التدريب. نتيجتك"}: ${ptPhishScore}/${PT_PHISH.length}</p><p><small>${english?"Nothing was sent to anyone and no credentials were collected.":"لم يُرسل شيء لأحد ولم تُجمع أي بيانات اعتماد."}</small></p>`;
+  return;
+ }
+ const s=PT_PHISH[ptPhishIdx];
+ out.innerHTML=`<p><strong>${esc(s[0])}</strong> (${ptPhishIdx+1}/${PT_PHISH.length})</p><p dir="ltr">${esc(s[1])}</p>`
+  +`<div class="actions"><button type="button" id="ptPhishYes">${english?"Phishing":"تصيد"}</button>`
+  +`<button type="button" class="secondary" id="ptPhishNo">${english?"Looks legitimate":"يبدو سليمًا"}</button></div><div id="ptPhishWhy"></div>`;
+ const answer=guess=>{
+  const right=guess===s[2];if(right)ptPhishScore++;
+  document.getElementById("ptPhishWhy").innerHTML=`<p class="${right?"ok":"warn"}">${right?(english?"Correct. ":"أحسنت. "):(english?"Not quite. ":"ليس تمامًا. ")}${esc(PT_PHISH_WHY[english?"en":"ar"][ptPhishIdx])}</p>`
+   +`<div class="actions"><button type="button" id="ptPhishNext">${english?"Next":"التالي"}</button></div>`;
+  document.getElementById("ptPhishNext").addEventListener("click",()=>{ptPhishIdx++;ptPhishStep(out)});
+ };
+ document.getElementById("ptPhishYes").addEventListener("click",()=>answer(true));
+ document.getElementById("ptPhishNo").addEventListener("click",()=>answer(false));
+}
+/* 8) strengthened secret scan, local */
+const PT_SECRET_EXTRA=[
+ ["telegram-bot-token",/\b(\d{8,10}:[A-Za-z0-9_-]{35})\b/g],
+ ["slack-token",/\b(xox[baprs]-[A-Za-z0-9-]{10,})\b/g],
+ ["firebase-key",/\b(AIza[0-9A-Za-z_-]{35})\b/g],
+ ["bearer-token",/Bearer\s+([A-Za-z0-9._\-]{20,})/g],
+ ["private-key-block",/(-----BEGIN [A-Z ]*PRIVATE KEY-----)/g]
+];
+function ptEntropy(t){
+ const counts={};for(const c of t)counts[c]=(counts[c]||0)+1;
+ return Object.values(counts).reduce((a,n)=>{const p=n/t.length;return a-p*Math.log2(p)},0);
+}
+function ptMask(v){return v.length>8?v.slice(0,4)+"…"+v.slice(-2):"…"}
+function ptSecretScanText(text,source){
+ const rows=[];
+ for(const [rule,re] of PT_SECRET_EXTRA){
+  for(const m of text.matchAll(re))rows.push([rule+" · "+source,ptMask(m[1])]);
+ }
+ for(const token of text.match(/[A-Za-z0-9+/=_-]{32,}/g)||[]){
+  if(ptEntropy(token)>=4.5&&new Set(token).size>=16)
+   rows.push([(english?"high-entropy string":"سلسلة عالية الإنتروبيا")+" · "+source,ptMask(token)]);
+ }
+ return rows;
+}
+async function runPtSecret(){
+ const out=document.getElementById("ptSecretResult");if(!ptGuard(out))return;
+ let rows=ptSecretScanText(document.getElementById("ptSecretText").value,english?"pasted text":"نص ملصق");
+ const files=document.getElementById("ptSecretFiles").files;
+ for(const file of files){
+  if(file.size>2000000)continue;
+  rows=rows.concat(ptSecretScanText(await file.text(),file.name));
+ }
+ const seen=new Set();rows=rows.filter(r=>{const k=r.join("|");if(seen.has(k))return false;seen.add(k);return true});
+ out.innerHTML=(rows.length?ptRows(rows):`<p class="ok">${english?"No strengthened-pattern findings. Also run the base secret scan; absence does not guarantee cleanliness.":"لا نتائج بالأنماط المقوّاة. شغّل أيضًا فحص الأسرار الأساسي، فالغياب لا يضمن النظافة."}</p>`)
+  +`<p><small>${english?"Scanned locally, masked results. Rotate any real secret found.":"فُحص محليًا وبنتائج مخفية. دوّر أي سر حقيقي وجدته."}</small></p>`;
+}
+/* 10) combined report with Markdown export */
+async function runPtReport(){
+ const out=document.getElementById("ptReportResult");if(!ptGuard(out))return;
+ const raw=document.getElementById("ptReportUrl").value;
+ const u=ptUrl(raw);
+ if(!u){out.innerHTML=`<p class="warn">${english?"Enter your site URL.":"أدخل رابط موقعك."}</p>`;return}
+ out.innerHTML=`<p>${english?"Building report…":"جارٍ إنشاء التقرير…"}</p>`;
+ const grade=await ptGrade(raw);
+ const exposed=await ptExposed(raw);
+ const ports=await ptPorts(raw);
+ const findings=[];
+ if(grade&&grade.readable)findings.push(...grade.findings);
+ if(exposed)for(const r of exposed.rows)
+  if(r[1].startsWith("EXPOSED")||r[1].startsWith("مكشوف"))
+   findings.push({severity:"critical",issue:(english?"Sensitive path reachable: ":"مسار حساس قابل للوصول: ")+r[0],
+    fix:english?"Remove it from the web root and rotate any secrets it contained.":"احذفه من جذر الويب ودوّر أي أسرار فيه."});
+ const order={critical:0,high:1,medium:2,low:3};
+ findings.sort((a,b)=>order[a.severity]-order[b.severity]);
+ const lines=[`# ${english?"Self-test report":"تقرير اختبار موقعك"} — ${u.hostname}`,"",
+  grade&&grade.readable?`${english?"Partial browser score":"درجة متصفح جزئية"}: ${grade.score}/100`:(english?"Headers unreadable in browser; CLI grade required.":"الترويسات غير مقروءة في المتصفح، ودرجة سطر الأوامر لازمة."),
+  "","## "+(english?"Findings":"النتائج"),""];
+ if(findings.length)for(const f of findings){lines.push(`- **${f.severity.toUpperCase()}** ${f.issue}`);lines.push(`  - ${english?"Fix":"الإصلاح"}: ${f.fix}`)}
+ else lines.push("- "+(english?"No findings from these browser checks. This is not a guarantee of security.":"لا نتائج من فحوص المتصفح هذه. وهذا ليس ضمان أمان."));
+ lines.push("","## "+(english?"Web ports":"منافذ الويب"),"");
+ for(const r of ports||[])lines.push(`- ${r[0]}: ${r[1]}`);
+ lines.push("",english?"Generated by EXUS-NET authorised self-testing. Test only systems you own or have written permission to test.":"أُنشئ بأدوات EXUS-NET لاختبار أنظمتك. اختبر فقط أنظمة تملكها أو لديك إذن مكتوب باختبارها.");
+ const md=lines.join("\n");
+ out.innerHTML=(findings.length?ptRows(findings.map(f=>[f.severity.toUpperCase(),f.issue+" — "+f.fix]))
+   :`<p class="ok">${english?"No findings from these browser checks. This is not a guarantee of security.":"لا نتائج من فحوص المتصفح هذه. وهذا ليس ضمان أمان."}</p>`)
+  +`<div class="actions"><button type="button" id="ptReportDl">${english?"Export report (Markdown)":"تصدير التقرير (Markdown)"}</button></div>`
+  +`<p><small>${english?"Full report: nexus --pentest-report URL --i-own-this-target":"التقرير الكامل: nexus --pentest-report URL --i-own-this-target"}</small></p>`;
+ document.getElementById("ptReportDl").addEventListener("click",()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([md],{type:"text/markdown"}));
+  a.download="self-test-report-"+u.hostname+".md";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ });
+}
+/* gate: ownership declaration AND terms, both required */
+const ptOwn=document.getElementById("ptOwn");
+const ptAgree=document.getElementById("ptAgree");
+const ptUnlock=document.getElementById("ptUnlock");
+function ptGateSync(){if(ptUnlock)ptUnlock.disabled=!(ptOwn&&ptOwn.checked&&ptAgree&&ptAgree.checked)}
+if(ptOwn)ptOwn.addEventListener("change",ptGateSync);
+if(ptAgree)ptAgree.addEventListener("change",ptGateSync);
+if(ptUnlock)ptUnlock.addEventListener("click",()=>{
+ if(!(ptOwn.checked&&ptAgree.checked))return;
+ ptUnlocked=true;
+ document.getElementById("ptGate").hidden=true;
+ document.getElementById("ptTools").hidden=false;
+});
+[["ptPortBtn",runPtPorts],["ptExposedBtn",runPtExposed],["ptGradeBtn",runPtGrade],
+ ["ptTakeBtn",runPtTakeover],["ptPwBtn",runPtPassword],["ptExpBtn",runPtExposure],
+ ["ptPhishBtn",runPtPhishing],["ptSecretBtn",runPtSecret],["ptReportBtn",runPtReport]
+].forEach(([id,fn])=>{const b=document.getElementById(id);if(b)b.addEventListener("click",fn)});
+renderPtLabels();
+/*PENTEST-END*/
+
+
 </script>
 <script>
 
@@ -3785,6 +4259,7 @@ const CATS=[
  {id:"advanced",ar:"الصورة والموقع المتقدمة",en:"Advanced photo & location",icon:"advanced",gate:"advGate",box:"advTools",unlock:"advUnlock",introSel:'[data-at="title"],[data-at="desc"]',arD:"ثماني أدوات متقدمة للخريطة والشمس والنص والأصالة، بعد الموافقة على الشروط.",enD:"Eight advanced tools for maps, sun, text, and authenticity, after agreeing to the terms."},
  {id:"username",ar:"بحث اسم المستخدم",en:"Username search",icon:"username",gate:"userGate",box:"usernameTools",unlock:"userUnlock",introSel:'[data-ut="title"],[data-ut="desc"]',arD:"بحث اسمك أنت في 99 موقعًا معروفًا، بعد الموافقة على الشروط.",enD:"Search your own username across 99 well-known sites, after agreeing to the terms."},
  {id:"newtools",ar:"أدوات جديدة",en:"New tools",icon:"newtools",gate:"newGate",box:"newTools",unlock:"newUnlock",introSel:'[data-nt="title"],[data-nt="desc"]',arD:"إحدى عشرة أداة جديدة: أسرار وفك ترميز وبريد ونطاقات وتشفير وQR وأرشيف ووسائط وتشفير ما بعد الكم، بعد الموافقة على الشروط.",enD:"Eleven new tools: secrets, decoding, email, subdomains, encryption, QR, archive, media and post-quantum encryption, after agreeing to the terms."},
+ {id:"pentest",ar:"اختبار أنظمتك",en:"Test your own systems",icon:"extra",gate:"ptGate",box:"ptTools",unlock:"ptUnlock",introSel:'[data-pt="title"],[data-pt="desc"]',arD:"عشر أدوات شبه هجومية دفاعية لموقعك وشبكتك وحساباتك أنت، بإقرار ملكية وشروط قوية.",enD:"Ten defensive semi-offensive tools for your own site, network and accounts, with an ownership declaration and strong terms."},
  {id:"risk",ar:"مخاطر المنافذ",en:"Port risks",icon:"risk",arD:"مرجع دفاعي سريع لمخاطر المنافذ الشائعة وتوصياتها.",enD:"A quick defensive reference for common port risks and advice."}
 ];
 /* slug, category, element finder, Arabic card text, English card text, search keywords */
@@ -3825,9 +4300,19 @@ const TOOLS=[
  ["wayback-history","newtools","newtools:8","لقطات وروابط تاريخية لنطاق أو رابط من أرشيف Wayback العام.","Historical snapshots and links for a domain or URL from the public Wayback archive.","أرشيف تاريخ موقع wayback archive history"],
  ["post-quantum-encryption","newtools","newtools:10","تشفير ما بعد الكم بمفتاح هجين ML-KEM-768 + X25519 لملفات وفيديو وPDF ونصوص، محليًا ومتوافق مع age.","Post-quantum encryption with a hybrid ML-KEM-768 + X25519 key for files, video, PDF and text, locally and age-compatible.","تشفير كمي ما بعد الكم age typage ml-kem kyber post quantum pq"],
  ["media-convert","newtools","newtools:9","تحويل صوت وفيديو محليًا، وffmpeg.wasm بموافقة منفصلة وإفصاح.","Convert audio and video locally; ffmpeg.wasm only with separate disclosed consent.","تحويل صوت فيديو ffmpeg convert mp3 mp4 wav webm"],
+ ["own-port-scan","pentest","pentest:0","منافذ ويب موقعك من المتصفح، والفحص الفعلي مع البانرات في سطر الأوامر.","Your site's web ports from the browser; real scan with banners in the CLI.","منافذ فحص port scan banner nmap"],
+ ["exposed-files","pentest","pentest:1","وجود .env و.git ونسخ احتياطية في موقعك، تنبيه فقط دون تنزيل محتوى.","Existence of .env, .git and backups on your site; alerts only, no contents downloaded.","ملفات مكشوفة env git backup exposed"],
+ ["site-grade","pentest","pentest:2","درجة أمان موقعك من الترويسات، والكاملة مع الشهادة والكوكيز في سطر الأوامر.","Your site's header security grade; full grade with certificate and cookies in the CLI.","درجة أمان ترويسات شهادة كوكيز grade headers tls cookies"],
+ ["subdomain-takeover","pentest","pentest:3","تنبيه إن كان نطاقك الفرعي يشير لخدمة معلقة قابلة للمطالبة.","Alert if your subdomain points to a dangling claimable service.","استيلاء نطاق فرعي takeover dangling cname"],
+ ["password-audit","pentest","pentest:4","تدقيق كلمتك أنت محليًا ضد الشائعة والأنماط والتسريبات ببصمة جزئية.","Audit your own password locally against common lists, patterns and breaches by partial hash.","تدقيق كلمة مرور audit password breach"],
+ ["account-exposure","pentest","pentest:5","قائمة فحص حساباتك: اسم مستخدم وبريد وكلمات وأسرار.","Your account checklist: username, email, passwords and secrets.","حسابات مكشوف exposure accounts osint"],
+ ["phishing-training","pentest","pentest:6","سيناريوهات تصيد تدريبية لنفسك، دون إرسال أو جمع بيانات اعتماد.","Phishing training scenarios for yourself; nothing sent, no credentials collected.","تصيد تدريب phishing training simulation"],
+ ["secret-scan-plus","pentest","pentest:7","فحص أسرار مقوّى بمزودين إضافيين وسلاسل عالية الإنتروبيا، محليًا.","Strengthened secret scan with more providers and high-entropy strings, locally.","أسرار مقوى entropy secret scan plus"],
+ ["lan-analysis","pentest","pentest:8","أجهزة شبكتك الخاصة ومنافذها وخدماتها الضعيفة، في سطر الأوامر فقط.","Your private LAN's hosts, open ports and weak services, CLI only.","شبكة محلية lan analysis weak services"],
+ ["pentest-report","pentest","pentest:9","تقرير اختبار موقعك بدرجات خطورة وإصلاحات وتصدير Markdown.","Your site self-test report with severities, fixes and Markdown export.","تقرير اختبار pentest report findings"],
  ["port-risks","risk","#sec-risk","مخاطر المنافذ الشائعة وتوصية دفاعية لكل منفذ.","Common port risks with defensive advice for each port.","منافذ مخاطر ports risk"]
 ];
-const LEGACY={"sec-network":"subnet-calculator","sec-image":"image-info","sec-extra":"strip-exif","sec-advanced":"photo-map","sec-username":"username-search","sec-newtools":"secret-scan","sec-risk":"port-risks","sec-about":"about","sec-search":"","adv-map":"photo-map","adv-sun":"sun-shadow","adv-ocr":"ocr","adv-c2pa":"c2pa","adv-deep":"deep-metadata","adv-geoclip":"geoclip","adv-ai":"ai-image-hints","adv-reverse":"reverse-image-search","user-search":"username-search"};
+const LEGACY={"sec-network":"subnet-calculator","sec-image":"image-info","sec-extra":"strip-exif","sec-advanced":"photo-map","sec-username":"username-search","sec-newtools":"secret-scan","sec-pentest":"own-port-scan","sec-risk":"port-risks","sec-about":"about","sec-search":"","adv-map":"photo-map","adv-sun":"sun-shadow","adv-ocr":"ocr","adv-c2pa":"c2pa","adv-deep":"deep-metadata","adv-geoclip":"geoclip","adv-ai":"ai-image-hints","adv-reverse":"reverse-image-search","user-search":"username-search"};
 const UI={
  ar:{home:"الرئيسة",menu:"القائمة",about:"عن المشروع",brandSub:"أدوات الشبكة والصورة والخصوصية",heroT:"كل أداة في صفحتها",heroD:"اختر أداة من القائمة أو البطاقات، أو ابحث عنها. لكل أداة رابط مباشر يمكنك حفظه ومشاركته، والمعالجة المحلية والشروط والموافقات كما هي دون تغيير.",locked:"تُفتح بعد الموافقة على الشروط",copy:"نسخ رابط الصفحة",copied:"نُسخ الرابط",noResults:"لا توجد أداة مطابقة لبحثك. جرّب كلمة أخرى أو امسح البحث.",match:n=>n+" أداة مطابقة، وامسح البحث لإظهار الكل.",net:"الشبكة",photo:"الصورة",privacy:"الخصوصية"},
  en:{home:"Home",menu:"Menu",about:"About",brandSub:"Network, photo & privacy tools",heroT:"Every tool on its own page",heroD:"Pick a tool from the menu or the cards, or search for one. Every tool has a direct link you can bookmark and share, and local processing, terms, and consent work exactly as before.",locked:"Opens after agreeing to the terms",copy:"Copy page link",copied:"Link copied",noResults:"No tool matches your search. Try another word or clear the search.",match:n=>n+" tool(s) match. Clear the search to show all.",net:"Network",photo:"Photo",privacy:"Privacy"}
@@ -3855,7 +4340,7 @@ scrim.addEventListener("click",()=>setDrawer(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
 
 function findEl(finder){
- if(finder.indexOf(":")>0){const p=finder.split(":");const box={extra:"extraTools",advanced:"advTools",username:"usernameTools",newtools:"newTools"}[p[0]];
+ if(finder.indexOf(":")>0){const p=finder.split(":");const box={extra:"extraTools",advanced:"advTools",username:"usernameTools",newtools:"newTools",pentest:"ptTools"}[p[0]];
   return document.querySelectorAll("#"+box+" > .tool")[Number(p[1])];}
  const el=document.querySelector(finder);
  if(!el)return el;
@@ -3913,7 +4398,7 @@ const aboutPage=makePage("about");
 aboutPage.innerHTML='<div class="page-bar"><nav class="crumb"><a href="#/" data-ui="home"></a><span aria-hidden="true">/</span><span data-ui="about"></span></nav></div>';
 aboutCard.classList.add("tool-page-card");aboutCard.classList.remove("card");aboutPage.appendChild(aboutCard);
 /* leftover empty gated sections hold only gate/intro state; keep them out of view */
-["sec-extra","sec-advanced","sec-username","sec-newtools"].forEach(id=>{const s=document.getElementById(id);if(s)s.hidden=true});
+["sec-extra","sec-advanced","sec-username","sec-newtools","sec-pentest"].forEach(id=>{const s=document.getElementById(id);if(s)s.hidden=true});
 if(oldNav)oldNav.hidden=true;
 /* shared network-address field for split/VLSM pages (same node, value preserved) */
 const subnetLabel=document.getElementById("label"),subnetInput=document.getElementById("subnet");
@@ -4043,7 +4528,7 @@ route();
 })();
 
 </script>
-<!-- ===== 3.0.0 structural layer: favorites, recent, smart search, settings,
+<!-- ===== 3.1.0 structural layer: favorites, recent, smart search, settings,
      terms/privacy/status pages, PWA, lazy libraries. Additive only:
      no tool, gate, consent, hidden-location or local-processing logic changes. ===== -->
 <style>
@@ -4305,13 +4790,13 @@ function loadLib(src,isCss){if(loadedLibs[src])return loadedLibs[src];
   document.head.appendChild(el)});
  return loadedLibs[src]}
 const LIB_FOR={
- "image-info":["vendor/exifr/full.umd.js?v=3.0.0"],
- "strip-exif":["vendor/exifr/full.umd.js?v=3.0.0"],
- "edit-hints":["vendor/exifr/full.umd.js?v=3.0.0"],
- "photo-map":["vendor/leaflet/leaflet.css?v=3.0.0|css","vendor/leaflet/leaflet.js?v=3.0.0","vendor/exifr/full.umd.js?v=3.0.0"],
- "sun-shadow":["vendor/suncalc/suncalc.js?v=3.0.0","vendor/exifr/full.umd.js?v=3.0.0"],
- "deep-metadata":["vendor/exifr/full.umd.js?v=3.0.0"],
- "ai-image-hints":["vendor/exifr/full.umd.js?v=3.0.0"]
+ "image-info":["vendor/exifr/full.umd.js?v=3.1.0"],
+ "strip-exif":["vendor/exifr/full.umd.js?v=3.1.0"],
+ "edit-hints":["vendor/exifr/full.umd.js?v=3.1.0"],
+ "photo-map":["vendor/leaflet/leaflet.css?v=3.1.0|css","vendor/leaflet/leaflet.js?v=3.1.0","vendor/exifr/full.umd.js?v=3.1.0"],
+ "sun-shadow":["vendor/suncalc/suncalc.js?v=3.1.0","vendor/exifr/full.umd.js?v=3.1.0"],
+ "deep-metadata":["vendor/exifr/full.umd.js?v=3.1.0"],
+ "ai-image-hints":["vendor/exifr/full.umd.js?v=3.1.0"]
 };
 function lazyFor(slug){(LIB_FOR[slug]||[]).forEach(s=>{const css=s.endsWith("|css");
  loadLib(css?s.slice(0,-4):s,css).catch(()=>{})})}
@@ -4330,7 +4815,8 @@ const STATUS_KIND={
  "geoclip":"cli","ai-image-hints":"local","reverse-image-search":"external","username-search":"internet-cli",
  "secret-scan":"local","decoder":"local","email-registration":"internet","subdomains":"internet",
  "browser-fingerprint":"local","file-encryption":"local","password-generator":"local","qr-tools":"local",
- "wayback-history":"internet","post-quantum-encryption":"local","media-convert":"local-download","port-risks":"local"};
+ "wayback-history":"internet","post-quantum-encryption":"local","media-convert":"local-download",
+ "own-port-scan":"internet-cli","exposed-files":"internet-cli","site-grade":"internet-cli","subdomain-takeover":"internet","password-audit":"local","account-exposure":"internet-cli","phishing-training":"local","secret-scan-plus":"local","lan-analysis":"cli","pentest-report":"internet-cli","port-risks":"local"};
 const KIND_AR={local:"يعمل محليًا ودون إنترنت بعد أول تحميل","internet":"يحتاج إنترنت ويُرسل ما أُفصح عنه عند أداته بضغطك فقط",
  "local-cli":"محلي في المتصفح، وفحصه الكامل في سطر الأوامر","internet-cli":"جزئي في المتصفح، والكامل في سطر الأوامر",
  "local-tiles":"محلي، وبلاطات الخريطة من الإنترنت بضغطك وإفصاح","download":"محلي بعد تنزيل محركه بموافقتك",
@@ -4444,7 +4930,7 @@ addEventListener("hashchange",()=>setTimeout(exRoute,0));
 exRoute();
 /* PWA service worker (idea 13) */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.0.0").catch(()=>{})});
+ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.1.0").catch(()=>{})});
 }
 })();
 </script>

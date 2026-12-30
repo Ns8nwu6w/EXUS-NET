@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 3.0.0.
+بفحصها. الإصدار 3.1.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 3.0.0.
+private networks. Version 3.1.0.
 
 ## Live web version / نسخة الويب
 
@@ -12,7 +12,7 @@ https://ns8nwu6w.github.io/EXUS-NET/
 
 نسخة الويب (عربية فصحى/إنجليزية) منظمة مثل تطبيق بقائمة جانبية على
 الشاشات الواسعة وقائمة سفلية ودرج قابل للطي على الجوال، وصفحة رئيسة
-ببطاقات الأدوات وبحث عن أداة، ولكل أداة من الأدوات الست والثلاثين صفحتها
+ببطاقات الأدوات وبحث عن أداة، ولكل أداة من الأدوات السبع والأربعين صفحتها
 الخاصة برابط مباشر قابل للحفظ والمشاركة (مثل
 `#/tool/subnet-calculator` و`#/tool/photo-map`) مع زر لنسخ رابط الصفحة
 وتنقل دون إعادة تحميل، والروابط القديمة للأقسام (مثل `#sec-network`
@@ -522,8 +522,45 @@ python -m pip install -e ".[test]"
 pytest
 ```
 
+## اختبار أنظمتك أنت (3.1.0) / Test your own systems
+
+عشر أدوات شبه هجومية دفاعية لموقعك وشبكتك وحساباتك أنت فقط، خلف
+شروط قوية وإقرار ملكية إلزامي قبل أي فحص: فحص منافذ موقعك وبانراتها،
+كشف ملفات مكشوفة بطلبات HEAD فقط دون تنزيل محتوى، درجة أمان الترويسات
+والشهادة والكوكيز، تنبيه نطاق فرعي مهدد بالاستيلاء، تدقيق كلمات
+مرورك محليًا، قائمة قوة حساباتك، محاكاة تصيد تدريبية لنفسك، فحص
+أسرار مقوّى، تحليل شبكتك المحلية الخاصة، وتقرير اختبار بدرجات خطورة
+وإصلاحات وتصدير Markdown. لا استغلال ثغرات، ولا تخمين كلمات مرور،
+ولا تجاوز حماية أو كابتشا، وحدود طلبات ومهلات ومنفذ ضبط يكشف اعتراض
+الاتصال فيجعل النتيجة «غير مؤكد» بدل إيجابيات كاذبة. في سطر الأوامر
+لا يعمل أي فحص شبكي دون علم الإقرار:
+`nexus --pentest-report URL --i-own-this-target`
+
+Ten defensive semi-offensive tools for your own site, network and
+accounts only, behind strong terms and a mandatory ownership
+declaration before any check: your site's ports and banners,
+exposed-file detection by HEAD requests only (contents never
+downloaded), header/certificate/cookie security grade, subdomain
+takeover alert, local password audit, account-exposure checklist,
+phishing training for yourself, strengthened secret scan, private
+LAN analysis, and a self-test report with severities, fixes and
+Markdown export. No exploitation, no credential guessing, no
+protection or captcha bypass; request limits, delays, and a control
+port that detects intercepted TCP paths and reports inconclusive
+instead of false positives. In the CLI no network check runs without
+the declaration flag:
+`nexus --pentest-report URL --i-own-this-target`
+
 ## Changelog
 
+- 3.1.0 — Authorised self-testing: ten defensive semi-offensive
+  tools for your own systems only, behind strong terms and a
+  mandatory ownership declaration (web gate with two checkboxes;
+  CLI refuses network checks without --i-own-this-target). Port scan
+  with banners and an interception control port, HEAD-only exposed
+  files, site security grade, subdomain takeover alert, password
+  audit, account exposure, phishing training, strengthened secret
+  scan, private LAN analysis, and a Markdown self-test report.
 - 3.0.0 — Structural layer over the black-and-white app shell:
   favorites (star) and recently used tools on the home page, stored
   only on the device; category counters; smart Arabic/English search
