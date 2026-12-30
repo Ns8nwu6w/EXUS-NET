@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 3.1.0.
+بفحصها. الإصدار 3.2.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 3.1.0.
+private networks. Version 3.2.0.
 
 ## Live web version / نسخة الويب
 
@@ -553,6 +553,21 @@ the declaration flag:
 
 ## Changelog
 
+- 3.2.0 — Simplification layer so the 47 tools stop being confusing:
+  sidebar categories are collapsible (names only until tapped, the
+  current tool's category opens itself) and single-tool categories are
+  folded into their nearest group (8 categories become 5: Network &
+  ports, Photo & location, Privacy & accounts, More tools, Test your
+  own systems); short tool names on cards and in the menu with the
+  full name kept on each tool page and one-line-clamped descriptions;
+  a distinct white line icon per tool; a "What do you want to do?"
+  row of big shortcut buttons on the home page; ready search-example
+  chips under the search box; favorites and recently used stay on
+  top; and a Simple/Advanced mode saved on the device — Simple is
+  the default and shows only the 12 most useful tools, Advanced
+  shows all, and search always searches every tool. No tool, gate,
+  consent, hidden-location, local-processing behavior, page, or link
+  changed.
 - 3.1.0 — Authorised self-testing: ten defensive semi-offensive
   tools for your own systems only, behind strong terms and a
   mandatory ownership declaration (web gate with two checkboxes;

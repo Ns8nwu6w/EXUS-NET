@@ -1,7 +1,7 @@
-/* NEXUS-NET service worker 3.1.0: offline for local tools after first load.
+/* NEXUS-NET service worker 3.2.0: offline for local tools after first load.
    Same-origin GET only. External requests (disclosed tool sends, map tiles,
    heavy-engine downloads) are never intercepted or cached here. */
-const CACHE = "nexus-net-3.1.0";
+const CACHE = "nexus-net-3.2.0";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

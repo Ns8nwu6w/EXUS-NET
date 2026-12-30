@@ -780,14 +780,14 @@ input[type=checkbox]{accent-color:#fff}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 3.1.0 · Signature: SHA-256</p>
+<p>Version 3.2.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.1.0 -->
-<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.1.0 -->
-<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.1.0 -->
+<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.2.0 -->
+<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.2.0 -->
+<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.2.0 -->
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -3423,11 +3423,11 @@ function ntLoadQrLibs(){
  if(!ntQrLibsPromise){
   ntQrLibsPromise=(async()=>{
    if(typeof qrcode==="undefined"){
-    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.1.0");
-    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.1.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.2.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.2.0");
    }
    if(typeof jsQR==="undefined")
-    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.1.0");
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.2.0");
   })();
  }
  return ntQrLibsPromise;
@@ -3726,7 +3726,7 @@ async function runNtMediaFfmpeg(){
 /* 11) Post-quantum encryption (typage, bundled locally, lazy-loaded) */
 let ntPqPromise=null;
 function ntLoadPq(){
- if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.1.0").then(()=>window.age);
+ if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.2.0").then(()=>window.age);
  return ntPqPromise;
 }
 async function runNtPqGen(){
@@ -4661,11 +4661,11 @@ const _sync=syncStars;syncStars=function(){_sync();$$(".ex-star-page").forEach(b
  b.setAttribute("aria-label",on?L().favRemove:L().favAdd)})};
 renderHomeLists();syncStars();
 /* smart search (idea 3): normalization + synonyms, overrides shell filter */
-const SYN={موقع:["gps","location","خريطة"],صورة:["photo","image","exif"],تشفير:["encrypt","age","كم"],
+const SYN={موقع:["gps","location","خريطة"],صورة:["photo","image","exif"],تشفير:["encrypt","كم"],
  كلمة:["password"],مرور:["password"],شبكة:["network","subnet"],رابط:["url","link"],بريد:["email"],
  حساب:["username","account"],ملف:["file"],فيديو:["video","media"],نص:["ocr","text"],سر:["secret","token"],
  مفتاح:["key","secret"],ارشيف:["wayback","archive"],تاريخ:["history","wayback"],خصوصية:["privacy"],
- منفذ:["port"],نطاق:["domain","subdomain"],بصمة:["hash","fingerprint"],كمي:["quantum","age"],
+ منفذ:["port"],نطاق:["domain","subdomain"],بصمة:["hash","fingerprint"],كمي:["quantum"],
  location:["gps","موقع"],photo:["image","صورة"],password:["كلمة"],encrypt:["تشفير"],network:["شبكة"]};
 function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652]/g,"")
  .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")}
@@ -4790,13 +4790,13 @@ function loadLib(src,isCss){if(loadedLibs[src])return loadedLibs[src];
   document.head.appendChild(el)});
  return loadedLibs[src]}
 const LIB_FOR={
- "image-info":["vendor/exifr/full.umd.js?v=3.1.0"],
- "strip-exif":["vendor/exifr/full.umd.js?v=3.1.0"],
- "edit-hints":["vendor/exifr/full.umd.js?v=3.1.0"],
- "photo-map":["vendor/leaflet/leaflet.css?v=3.1.0|css","vendor/leaflet/leaflet.js?v=3.1.0","vendor/exifr/full.umd.js?v=3.1.0"],
- "sun-shadow":["vendor/suncalc/suncalc.js?v=3.1.0","vendor/exifr/full.umd.js?v=3.1.0"],
- "deep-metadata":["vendor/exifr/full.umd.js?v=3.1.0"],
- "ai-image-hints":["vendor/exifr/full.umd.js?v=3.1.0"]
+ "image-info":["vendor/exifr/full.umd.js?v=3.2.0"],
+ "strip-exif":["vendor/exifr/full.umd.js?v=3.2.0"],
+ "edit-hints":["vendor/exifr/full.umd.js?v=3.2.0"],
+ "photo-map":["vendor/leaflet/leaflet.css?v=3.2.0|css","vendor/leaflet/leaflet.js?v=3.2.0","vendor/exifr/full.umd.js?v=3.2.0"],
+ "sun-shadow":["vendor/suncalc/suncalc.js?v=3.2.0","vendor/exifr/full.umd.js?v=3.2.0"],
+ "deep-metadata":["vendor/exifr/full.umd.js?v=3.2.0"],
+ "ai-image-hints":["vendor/exifr/full.umd.js?v=3.2.0"]
 };
 function lazyFor(slug){(LIB_FOR[slug]||[]).forEach(s=>{const css=s.endsWith("|css");
  loadLib(css?s.slice(0,-4):s,css).catch(()=>{})})}
@@ -4930,8 +4930,306 @@ addEventListener("hashchange",()=>setTimeout(exRoute,0));
 exRoute();
 /* PWA service worker (idea 13) */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.1.0").catch(()=>{})});
+ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.2.0").catch(()=>{})});
 }
+})();
+</script>
+<!-- ===== 3.2.0 simplification layer: collapsible merged categories, short
+     names, one icon per tool, "what do you want to do?" shortcuts, search
+     example chips, favorites/recent on top, simple (12 tools) / advanced
+     mode saved on the device. Additive only: no tool, gate, consent,
+     hidden-location or local-processing logic changes; every tool page
+     and link stays exactly as before, and search always searches all. ===== -->
+<style>
+.ex-wizard{margin:18px 0 4px}
+.ex-wizard h2{font-size:clamp(22px,5vw,30px);margin:0 0 6px;color:#fff}
+.ex-wizard p{margin:0 0 14px}
+.ex-wiz-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.ex-wiz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex-wiz{display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:#0d0d0d;border:1px solid #333;border-radius:16px;padding:16px 14px;color:#fff;text-decoration:none;font-weight:700;font-size:16px;line-height:1.5;min-height:96px}
+.ex-wiz:hover,.ex-wiz:focus-visible{background:#161616;border-color:#666}
+.ex-wiz svg{color:#fff;stroke:#fff;flex:none}
+.ex-mode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 2px}
+.ex-mode-seg{display:inline-flex;background:#0d0d0d;border:1px solid #333;border-radius:999px;padding:4px;gap:4px}
+.ex-mode-seg button{min-height:46px;padding:9px 22px;border-radius:999px;background:transparent;color:#bdbdbd;border:1px solid transparent;font-weight:700}
+.ex-mode-seg button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.ex-mode small{flex:1 1 220px}
+.ex-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ex-chip{min-height:44px;padding:8px 16px;border-radius:999px;background:#161616;color:#fff;border:1px solid #3a3a3a;font-weight:700}
+.ex-chip:hover,.ex-chip:focus-visible{background:#222;border-color:#666}
+.side-toggle{display:flex;align-items:center;gap:7px;width:100%;min-height:52px;padding:10px 8px;background:transparent;color:#fff;border:0;border-radius:12px;font:inherit;font-size:15px;font-weight:700;text-align:start;cursor:pointer}
+.side-toggle:hover,.side-toggle:focus-visible{background:#161616}
+.side-toggle svg{flex:none;color:#fff;stroke:#fff}
+.side-toggle .ex-chev{margin-inline-start:auto;transition:transform .18s}
+.side-group.open .side-toggle .ex-chev{transform:rotate(180deg)}
+.side-items{padding-bottom:4px}
+.side-items[hidden]{display:none!important}
+.tool-card span.tc-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tool-card{min-height:0}
+</style>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* short names: cards and menu only; the full name stays on the tool page */
+const SHORT={
+"subnet-calculator":["حاسبة الشبكة","Subnet calculator"],"subnet-split":["تقسيم الشبكة","Split subnet"],
+"vlsm-planner":["تخطيط الشبكات","VLSM planner"],"supernet-merge":["دمج الشبكات","Merge networks"],
+"ipv6-calculator":["حاسبة IPv6","IPv6 calculator"],"image-info":["معلومات الصورة","Photo info"],
+"strip-exif":["تنظيف الصورة","Clean photo"],"edit-hints":["هل عُدّلت الصورة؟","Photo edited?"],
+"media-info":["فيديو وصوت","Video & audio"],"document-info":["معلومات مستند","Document info"],
+"file-hash":["بصمة ملف","File hash"],"link-check":["فحص رابط","Check a link"],
+"ip-info":["معلومات IP","IP info"],"password-check":["كلمة مسربة؟","Leaked password?"],
+"site-check":["أمان موقع","Site safety"],"email-headers":["ترويسات بريد","Email headers"],
+"photo-map":["خريطة الصور","Photo map"],"sun-shadow":["الشمس والظل","Sun & shadow"],
+"ocr":["نص من صورة","Text from photo"],"c2pa":["أصالة المحتوى","Content origin"],
+"deep-metadata":["بيانات عميقة","Deep metadata"],"geoclip":["تخمين الموقع","Guess location"],
+"ai-image-hints":["صورة مولدة؟","AI image?"],"reverse-image-search":["بحث عكسي","Reverse search"],
+"username-search":["بحث اسم مستخدم","Username search"],"secret-scan":["فحص الأسرار","Secret scan"],
+"decoder":["فك ترميز","Decoder"],"email-registration":["بريدك مسجل أين؟","Where is your email?"],
+"subdomains":["نطاقات فرعية","Subdomains"],"browser-fingerprint":["بصمة المتصفح","Browser fingerprint"],
+"file-encryption":["تشفير ملف","Encrypt file"],"password-generator":["مولد كلمات مرور","Password generator"],
+"qr-tools":["رمز QR","QR code"],"wayback-history":["أرشيف موقع","Site archive"],
+"post-quantum-encryption":["تشفير ما بعد الكم","Post-quantum encryption"],
+"media-convert":["تحويل وسائط","Convert media"],"own-port-scan":["منافذ موقعي","My site ports"],
+"exposed-files":["ملفات مكشوفة","Exposed files"],"site-grade":["درجة أمان موقعي","My site grade"],
+"subdomain-takeover":["نطاق مهدد","Dangling subdomain"],"password-audit":["تدقيق كلمتي","Audit my password"],
+"account-exposure":["قوة حساباتي","My accounts"],"phishing-training":["تدريب تصيد","Phishing training"],
+"secret-scan-plus":["أسرار مقوّى","Secret scan plus"],"lan-analysis":["شبكتي المحلية","My local network"],
+"pentest-report":["تقرير اختبار موقعي","My site report"],"port-risks":["مخاطر المنافذ","Port risks"]};
+/* one distinct white line icon per tool */
+const TOOL_ICONS={
+"subnet-calculator":'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>',
+"subnet-split":'<circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="5" r="2.2"/><circle cx="12" cy="19" r="2.2"/><path d="M7.6 6.6 10.8 17M16.4 6.6 13.2 17M8.2 5h7.6"/>',
+"vlsm-planner":'<path d="M4 20V10M9.3 20V4M14.6 20v-8M20 20V7"/>',
+"supernet-merge":'<path d="M5 4v6a4 4 0 0 0 4 4h6"/><path d="m12 11 3 3-3 3"/><path d="M5 20v-2"/>',
+"ipv6-calculator":'<path d="M12 3.5 19 7.5v9l-7 4-7-4v-9Z"/><path d="M12 8v8M9 10.5h6"/>',
+"image-info":'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17.5 4.5-4 3.5 3 2.5-2.2 3.5 3.2"/>',
+"strip-exif":'<path d="m5 15 8.5-8.5a2.1 2.1 0 0 1 3 0l2 2a2.1 2.1 0 0 1 0 3L11 19H6.5Z"/><path d="M4 21h16"/>',
+"edit-hints":'<rect x="3.5" y="5" width="13" height="14" rx="2.5"/><path d="m13.5 15.5 6-6 2 2-6 6h-2Z"/>',
+"media-info":'<circle cx="12" cy="12" r="8.6"/><path d="m10 8.8 5.4 3.2L10 15.2Z"/>',
+"document-info":'<path d="M7 3.5h7L19 8.5v12H7Z"/><path d="M14 3.5v5h5M10 13h6M10 16.5h6"/>',
+"file-hash":'<path d="M10 4 8 20M16 4l-2 16M4.5 9.5h16M3.5 14.5h16"/>',
+"link-check":'<path d="M10.5 13.5a4.2 4.2 0 0 0 6 0l3-3a4.24 4.24 0 1 0-6-6l-1.5 1.5"/><path d="M13.5 10.5a4.2 4.2 0 0 0-6 0l-3 3a4.24 4.24 0 1 0 6 6L12 18"/>',
+"ip-info":'<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6S9.6 5.8 12 3.4Z"/>',
+"password-check":'<circle cx="8.5" cy="15.5" r="4.5"/><path d="m11.8 12.2 7.7-7.7M17 7l2.5 2.5M14.5 9.5l2 2"/>',
+"site-check":'<path d="M12 3.5 5 6v5.5c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6Z"/><path d="m9 11.8 2.2 2.2L15.4 9.6"/>',
+"email-headers":'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="m4 7.5 8 6 8-6"/>',
+"photo-map":'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6Z"/><path d="M9 4v14M15 6v14"/><circle cx="12" cy="10.5" r="2"/>',
+"sun-shadow":'<circle cx="12" cy="12" r="3.8"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/>',
+"ocr":'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/>',
+"c2pa":'<circle cx="12" cy="10" r="6"/><path d="m9.4 10 2 2 3.4-3.6"/><path d="m8.6 15.2-1.4 5 4.8-2.4 4.8 2.4-1.4-5"/>',
+"deep-metadata":'<path d="m12 4 9 4.5-9 4.5-9-4.5Z"/><path d="m3.5 12.5 8.5 4.2 8.5-4.2M3.5 16.5 12 20.7l8.5-4.2"/>',
+"geoclip":'<path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><path d="M10.2 9.2a1.9 1.9 0 1 1 2.7 1.7c-.6.3-.9.7-.9 1.4"/><circle cx="12" cy="15" r=".5" fill="currentColor"/>',
+"ai-image-hints":'<path d="M12 4l1.7 4.6L18.5 10l-4.8 1.4L12 16l-1.7-4.6L5.5 10l4.8-1.4Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/>',
+"reverse-image-search":'<rect x="3.5" y="4.5" width="13" height="13" rx="2.5"/><circle cx="8" cy="9" r="1.5"/><path d="m5 15.5 3.5-3 2.5 2.2"/><circle cx="16.5" cy="16.5" r="3.6"/><path d="m19.2 19.2 2.3 2.3"/>',
+"username-search":'<circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.6a2.4 2.4 0 0 0 4.8 0V12a8.4 8.4 0 1 0-3.4 6.7"/>',
+"secret-scan":'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.6"/>',
+"decoder":'<path d="m8 7-4.5 5L8 17M16 7l4.5 5L16 17M13.5 4.5l-3 15"/>',
+"email-registration":'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="m4 7.5 8 6 8-6"/><circle cx="18.5" cy="17.5" r="3.2"/><path d="m20.7 19.7 1.8 1.8"/>',
+"subdomains":'<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4v3.1M5 16.6v-3.1h14v3.1M12 10.5v3"/>',
+"browser-fingerprint":'<path d="M6.5 6.8A8 8 0 0 1 19.5 12c0 2.6-.4 5-1.2 7.2M4.6 10.4A8 8 0 0 0 4.5 12c0 2 .2 3.9.6 5.7"/><path d="M8.6 9.2A4.6 4.6 0 0 1 15.6 12c0 2.8-.5 5.4-1.4 7.8M8.4 12.6c.1 2.4-.2 4.7-.9 6.9"/><path d="M12 10.4v3.1c0 2.3-.3 4.5-.9 6.5"/>',
+"file-encryption":'<path d="M7 3.5h6L18.5 9v11.5H7Z"/><path d="M13 3.5V9h5.5"/><rect x="9.8" y="13" width="5.4" height="4.6" rx="1.2"/><path d="M11 13v-1.2a1.5 1.5 0 0 1 3 0V13"/>',
+"password-generator":'<rect x="4.5" y="4.5" width="15" height="15" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/>',
+"qr-tools":'<rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><path d="M13.5 13.5h3v3h-3zM20 16.5v3.5h-3.5M16.5 20h-3"/>',
+"wayback-history":'<path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3"/><path d="M4.5 12H3m1.5 0 1.8-3.2M12 8.5V12l2.8 1.8"/>',
+"post-quantum-encryption":'<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>',
+"media-convert":'<path d="M5 8.5A7.5 7.5 0 0 1 18.6 6L20 4.5M19 15.5A7.5 7.5 0 0 1 5.4 18L4 19.5"/><path d="M20 8V4.5h-3.5M4 16v3.5h3.5"/><path d="m10.3 9.6 4.4 2.4-4.4 2.4Z"/>',
+"own-port-scan":'<circle cx="12" cy="12" r="2"/><path d="M12 12 18 6"/><path d="M15.5 5.5A8.6 8.6 0 1 1 5.2 16M8.8 6.4A6 6 0 1 0 6.4 15.2"/>',
+"exposed-files":'<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h8A1.5 1.5 0 0 1 20.5 10v8A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18Z"/><path d="M12 11v3.6"/><circle cx="12" cy="17.2" r=".5" fill="currentColor"/>',
+"site-grade":'<path d="M4.5 19a9 9 0 1 1 15 0"/><path d="M12 15.5 16 9"/><circle cx="12" cy="15.5" r="1.4"/><path d="M6 19h12"/>',
+"subdomain-takeover":'<path d="M9.5 14.5a4.2 4.2 0 0 0 6 0l2.5-2.5"/><path d="M14.5 9.5a4.2 4.2 0 0 0-6 0L6 12"/><path d="m4 4 16 16"/>',
+"password-audit":'<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><circle cx="10.5" cy="13.5" r="2.6"/><path d="m12.5 11.5 4-4M15 9l1.8 1.8"/>',
+"account-exposure":'<circle cx="10.5" cy="8.5" r="3.6"/><path d="M4.5 20a6.2 6.2 0 0 1 10.4-4.6"/><path d="m15.5 17.5 2 2 3.6-3.8"/>',
+"phishing-training":'<path d="M14 4v8.5a4.5 4.5 0 1 1-9 0V11"/><path d="M5 11 3.4 8.8M5 11l2.8-1.4"/><circle cx="14" cy="4" r="1.6"/>',
+"secret-scan-plus":'<path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M5.5 5.5l1.4 1.4M18.5 5.5l-1.4 1.4"/>',
+"lan-analysis":'<path d="m4 11 8-6.5L20 11"/><path d="M6.5 9.5V20h11V9.5"/><circle cx="12" cy="14.5" r="1.7"/><path d="M12 12.8V10M9.8 15.8l-1.8 1.4M14.2 15.8l1.8 1.4"/>',
+"pentest-report":'<rect x="6" y="4.5" width="12" height="16.5" rx="2"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="M9.5 17.5v-3M12 17.5v-5.5M14.5 17.5V9.5"/>',
+"port-risks":'<path d="M12 4 3.8 19.5h16.4Z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/>'};
+function toolIcon(slug,size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(TOOL_ICONS[slug]||"")+'</svg>'}
+/* merged categories: single-tool categories fold into their nearest group */
+const MERGED={
+ network:{ar:"الشبكة والمنافذ",en:"Network & ports",arD:"حساب الشبكات الخاصة وتخطيطها ومخاطر المنافذ الشائعة.",enD:"Private-network calculators, planning, and common port risks."},
+ advanced:{ar:"الصورة والموقع",en:"Photo & location",arD:"معلومات الصورة وموقعها المخفي حتى توافق، وأدوات الخريطة والشمس والنص والأصالة.",enD:"Photo data with hidden location until you consent, plus map, sun, text, and authenticity tools."},
+ extra:{ar:"الخصوصية والحسابات",en:"Privacy & accounts",arD:"ملفات وروابط وكلمات مرور وبريد وبحث اسم المستخدم، بعد الموافقة على الشروط.",enD:"Files, links, passwords, email, and username search, after agreeing to the terms."},
+ newtools:{ar:"أدوات متنوعة",en:"More tools",arD:"أسرار وفك ترميز ونطاقات وتشفير وQR وأرشيف ووسائط وتشفير ما بعد الكم.",enD:"Secrets, decoding, subdomains, encryption, QR, archive, media, and post-quantum encryption."},
+ pentest:{ar:"اختبار أنظمتك",en:"Test your own systems",arD:"عشر أدوات دفاعية لموقعك وشبكتك وحساباتك أنت، بإقرار ملكية وشروط قوية.",enD:"Ten defensive tools for your own site, network, and accounts, with an ownership declaration and strong terms."}};
+const FOLD={image:"advanced",username:"extra",risk:"network"};
+const ORDER=["network","advanced","extra","newtools","pentest"];
+const TOP12=["image-info","strip-exif","file-encryption","post-quantum-encryption",
+ "password-generator","password-check","username-search","link-check",
+ "subnet-calculator","qr-tools","secret-scan","pentest-report"];
+const WIZARD=[["image-info","أفحص صورة","Check a photo"],["strip-exif","أنظف صورة","Clean a photo"],
+ ["post-quantum-encryption","أشفر ملفًا","Encrypt a file"],["pentest-report","أفحص موقعي","Check my site"],
+ ["username-search","أبحث عن حساب","Search an account"],["link-check","أفحص رابطًا","Check a link"],
+ ["password-generator","كلمة مرور قوية","Strong password"],["subnet-calculator","أحسب شبكة","Calculate a network"]];
+const CHIPS=[["الكل","All",""],["صورة","photo","صورة"],["موقع","location","موقع الصورة"],["تشفير","encrypt","تشفير"],
+ ["كلمة مرور","password","كلمة مرور"],["حساب","account","اسم مستخدم"],["رابط","link","رابط"],
+ ["شبكة","network","شبكة"],["أسرار","secrets","أسرار"],["منافذ","ports","منافذ"],["بريد","email","بريد"]];
+const T={ar:{what:"ماذا تريد أن تفعل؟",whatD:"اضغط زرًا كبيرًا وتصل إلى الأداة مباشرة، أو ابحث، أو تصفح الأقسام تحت.",
+ simple:"بسيط",advanced:"متقدم",modeNote:"البسيط يعرض أهم 12 أداة فقط، والمتقدم يعرض الكل. البحث يبحث في الأدوات كلها دائمًا، والمفضلة والأخيرة فوق دائمًا.",
+ site:"الموقع",examples:"أمثلة بحث جاهزة:"},
+ en:{what:"What do you want to do?",whatD:"Tap a big button to reach the tool directly, or search, or browse the categories below.",
+ simple:"Simple",advanced:"Advanced",modeNote:"Simple shows only the 12 most useful tools; Advanced shows all. Search always searches every tool, and favorites and recent stay on top.",
+ site:"Site",examples:"Ready search examples:"}};
+const L=()=>english?T.en:T.ar;
+const home=$('[data-page="home"]'),searchCard=$("#sec-search"),searchInput=$("#toolSearch");
+/* fold home groups and sidebar groups */
+function foldGroups(){
+ ORDER.concat(Object.keys(FOLD)).forEach(()=>{});
+ Object.keys(FOLD).forEach(from=>{
+  const to=FOLD[from];
+  const hg=$('.home-group[data-cat="'+from+'"]'),tg=$('.home-group[data-cat="'+to+'"]');
+  if(hg&&tg){const grid=tg.querySelector(".tool-grid");
+   [...hg.querySelectorAll(".tool-card")].forEach(c=>{if(from==="image")grid.prepend(c);else grid.appendChild(c)});
+   hg.remove();}
+ });
+ ORDER.forEach(id=>{const g=$('.home-group[data-cat="'+id+'"]');if(g)home.appendChild(g)});
+ const sideGroups=$$(".sidebar .side-group");
+ const byCat={};
+ sideGroups.forEach(g=>{const t=g.querySelector("[data-cat]");if(t)byCat[t.dataset.cat]=g});
+ Object.keys(FOLD).forEach(from=>{
+  const g=byCat[from],tg=byCat[FOLD[from]];
+  if(g&&tg){[...g.querySelectorAll(".side-link")].forEach(a=>{
+    if(from==="image")tg.insertBefore(a,tg.querySelector(".side-link"));else tg.appendChild(a)});
+   g.remove();delete byCat[from];}
+ });
+ const sidebar=$(".sidebar");
+ ORDER.forEach(id=>{if(byCat[id])sidebar.appendChild(byCat[id])});
+ /* about + extra-pages groups go last */
+ $$(".sidebar .side-group").forEach(g=>{if(!g.querySelector("[data-cat]"))sidebar.appendChild(g)});
+}
+foldGroups();
+/* collapsible sidebar categories: names only until tapped */
+function makeCollapsible(){
+ $$(".sidebar .side-group").forEach(g=>{
+  if(g.dataset.collapsible)return;g.dataset.collapsible="1";
+  const links=[...g.querySelectorAll(":scope > .side-link")];
+  if(!links.length||(links.length<2&&!g.querySelector("h2")))return;
+  const items=document.createElement("div");items.className="side-items";items.hidden=true;
+  links.forEach(a=>items.appendChild(a));
+  const h=g.querySelector("h2");
+  const btn=document.createElement("button");btn.type="button";btn.className="side-toggle";
+  btn.setAttribute("aria-expanded","false");
+  if(h){while(h.firstChild)btn.appendChild(h.firstChild);h.replaceWith(btn);}
+  else{btn.innerHTML='<span data-ex-site></span>';g.prepend(btn);}
+  const chev=document.createElement("span");chev.className="ex-chev";chev.setAttribute("aria-hidden","true");
+  chev.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9.5 6 6 6-6"/></svg>';
+  btn.appendChild(chev);g.appendChild(items);
+  btn.addEventListener("click",()=>setOpen(g,items.hidden));
+ });
+}
+function setOpen(g,open){const items=g.querySelector(".side-items"),btn=g.querySelector(".side-toggle");
+ if(!items||!btn)return;items.hidden=!open;g.classList.toggle("open",open);
+ btn.setAttribute("aria-expanded",String(open));}
+makeCollapsible();
+function expandCurrent(){
+ const cur=$('.sidebar .side-link[aria-current="page"]');
+ if(cur){const g=cur.closest(".side-group");if(g)setOpen(g,true);}
+}
+/* wizard + mode toggle above search; favorites/recent stay right below it */
+const wizard=document.createElement("section");wizard.className="ex-wizard";wizard.id="exWizard";
+wizard.innerHTML="<h2 data-wiz-title></h2><p data-wiz-desc></p>"+
+ '<div class="ex-wiz-grid">'+WIZARD.map(w=>
+  '<a class="ex-wiz" href="#/tool/'+w[0]+'">'+toolIcon(w[0],26)+"<span data-wiz=\""+w[0]+"\"></span></a>").join("")+"</div>"+
+ '<div class="ex-mode"><div class="ex-mode-seg" role="group" aria-label="mode">'+
+ '<button type="button" data-mode="simple"></button><button type="button" data-mode="advanced"></button></div>'+
+ "<small data-mode-note></small></div>";
+searchCard.parentNode.insertBefore(wizard,searchCard);
+/* search example chips */
+const chips=document.createElement("div");chips.className="ex-chips";chips.id="exChips";
+chips.innerHTML='<span data-chips-label style="align-self:center;color:#bdbdbd"></span>'+
+ CHIPS.map(c=>'<button type="button" class="ex-chip" data-chip="'+c[2]+'"></button>').join("");
+searchCard.appendChild(chips);
+chips.addEventListener("click",e=>{
+ const b=e.target.closest("[data-chip]");if(!b)return;
+ searchInput.value=b.dataset.chip;
+ searchInput.dispatchEvent(new Event("input",{bubbles:true}));
+});
+/* simple / advanced mode, saved on the device; simple is the default */
+let mode=store.get("exus-mode","simple")==="advanced"?"advanced":"simple";
+function currentSlug(){const h=location.hash;return h.indexOf("#/tool/")===0?h.slice(7):""}
+function applyVisibility(){
+ const q=(searchInput.value||"").trim();
+ if(!q){
+  $$('.home-group[data-cat] .tool-card').forEach(c=>{
+   c.hidden=mode==="simple"&&!TOP12.includes(c.dataset.slug);});
+  $$('.home-group[data-cat]').forEach(g=>{
+   g.hidden=![...g.querySelectorAll(".tool-card")].some(c=>!c.hidden);});
+ }
+ const cur=currentSlug();
+ $$(".sidebar .side-link[data-route]").forEach(a=>{
+  const slug=a.dataset.route;
+  if(SHORT[slug])a.hidden=mode==="simple"&&!TOP12.includes(slug)&&slug!==cur;});
+ $$("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+ $$('.home-group[data-cat]').forEach(g=>{const cnt=g.querySelector(".ex-count");
+  if(cnt)cnt.textContent=[...g.querySelectorAll(".tool-card")].filter(c=>!c.hidden).length;});
+ $$(".sidebar .side-group").forEach(g=>{const cnt=g.querySelector(".ex-count");
+  if(cnt)cnt.textContent=[...g.querySelectorAll(".side-link")].filter(a=>!a.hidden).length;});
+}
+wizard.querySelector(".ex-mode-seg").addEventListener("click",e=>{
+ const b=e.target.closest("[data-mode]");if(!b)return;
+ mode=b.dataset.mode;store.set("exus-mode",mode);
+ if(window.__homeSearch)window.__homeSearch(searchInput.value,true);else applyVisibility();
+});
+/* search always searches every tool, even in simple mode */
+const prevSearch=window.__homeSearch;
+if(prevSearch){window.__homeSearch=function(query,silent){
+ const n=prevSearch(query,silent);applyVisibility();return n;};}
+document.addEventListener("click",e=>{
+ if(e.target&&e.target.id==="exClearAll"){store.del("exus-mode");mode="simple";
+  setTimeout(applyVisibility,60);}
+});
+/* labels: short names, per-tool icons, merged category names and counts */
+function applyLabels(){
+ const ar=!english;
+ $$(".tool-card[data-slug]").forEach(c=>{
+  const s=SHORT[c.dataset.slug];if(!s)return;
+  const b=c.querySelector("b");if(b)b.textContent=ar?s[0]:s[1];
+  const ic=c.querySelector(".tc-icon");if(ic)ic.innerHTML=toolIcon(c.dataset.slug,21);
+  c.dataset.search=((c.dataset.search||"")+" "+s[0]+" "+s[1]).toLowerCase();
+ });
+ $$(".sidebar .side-link[data-route]").forEach(a=>{
+  const s=SHORT[a.dataset.route];if(!s)return;
+  const t=a.querySelector("[data-slug]");if(t)t.textContent=ar?s[0]:s[1];
+  const svg=a.querySelector("svg");if(svg)svg.outerHTML=toolIcon(a.dataset.route,18);
+ });
+ ORDER.forEach(id=>{
+  const m=MERGED[id];
+  const g=$('.home-group[data-cat="'+id+'"]');
+  if(g){const t=g.querySelector("[data-cat-title]");if(t)t.textContent=ar?m.ar:m.en;
+   const d=g.querySelector("[data-cat-desc]");if(d)d.textContent=ar?m.arD:m.enD;
+   const n=g.querySelectorAll(".tool-card").length;
+   const cnt=g.querySelector(".ex-count");if(cnt)cnt.textContent=n;}
+  const side=$('.sidebar [data-cat="'+id+'"]');
+  if(side){side.textContent=ar?m.ar:m.en;
+   const grp=side.closest(".side-group");
+   const cnt=grp&&grp.querySelector(".ex-count");
+   if(cnt)cnt.textContent=grp.querySelectorAll(".side-link").length;}
+ });
+ $$("[data-ex-site]").forEach(el=>el.textContent=L().site);
+ wizard.querySelector("[data-wiz-title]").textContent=L().what;
+ wizard.querySelector("[data-wiz-desc]").textContent=L().whatD;
+ WIZARD.forEach(w=>{const el=wizard.querySelector('[data-wiz="'+w[0]+'"]');
+  if(el)el.textContent=ar?w[1]:w[2];});
+ wizard.querySelector('[data-mode="simple"]').textContent=L().simple;
+ wizard.querySelector('[data-mode="advanced"]').textContent=L().advanced;
+ wizard.querySelector("[data-mode-note]").textContent=L().modeNote;
+ chips.querySelector("[data-chips-label]").textContent=L().examples;
+ [...chips.querySelectorAll("[data-chip]")].forEach((b,i)=>{
+  b.textContent=ar?CHIPS[i][0]:CHIPS[i][1];});
+ /* status-page links use the short names too */
+ $$('a[href^="#/tool/"]').forEach(a=>{
+  const slug=a.getAttribute("href").slice(7),s=SHORT[slug];
+  if(s&&a.closest(".ex-table"))a.textContent=ar?s[0]:s[1];});
+ applyVisibility();
+}
+applyLabels();
+expandCurrent();
+$("#lang").addEventListener("click",()=>setTimeout(applyLabels,80));
+addEventListener("hashchange",()=>setTimeout(()=>{applyVisibility();expandCurrent();},0));
 })();
 </script>
 </body>
