@@ -525,7 +525,7 @@ pytest
 ## اختبار أنظمتك أنت (3.1.0) / Test your own systems
 
 عشر أدوات شبه هجومية دفاعية لموقعك وشبكتك وحساباتك أنت فقط، خلف
-شروط قوية وإقرار ملكية إلزامي قبل أي فحص: فحص منافذ موقعك وبانراتها،
+كلام واضح تقرأه قبل أن تبدأ، وإقرار أنك تفحص أشياءك أنت فقط: فحص منافذ موقعك وبانراتها،
 كشف ملفات مكشوفة بطلبات HEAD فقط دون تنزيل محتوى، درجة أمان موقعك من Mozilla Observatory وترويسات HackerTarget بإفصاح وموافقة صريحة وإقرار ملكية
 والشهادة والكوكيز، تنبيه نطاق فرعي مهدد بالاستيلاء، تدقيق كلمات
 مرورك محليًا، قائمة قوة حساباتك، محاكاة تصيد تدريبية لنفسك، فحص
@@ -536,9 +536,14 @@ pytest
 لا يعمل أي فحص شبكي دون علم الإقرار:
 `nexus --pentest-report URL --i-own-this-target`
 
+وفي 3.7.0 أضفنا خمس عشرة أداة أخرى في القسم نفسه: ثغرات مكتبات
+OSV، مكتبات قديمة محليًا، انتحال بريد النطاق، نطاقات مقلدة، بصمة
+تقنيات، صفحات ظاهرة، GraphQL، نقر خادع، CSP، شهادات، صحة DNS،
+تخزين سحابي تملكه، درجة مستودع، تسريب WebRTC، وJWT وكوكيز
+محليًا، فصارت أدوات القسم 25 والموقع 62 أداة.
+
 Ten defensive semi-offensive tools for your own site, network and
-accounts only, behind strong terms and a mandatory ownership
-declaration before any check: your site's ports and banners,
+accounts only, behind plain words you read first and a declaration that you only check your own things: your site's ports and banners,
 exposed-file detection by HEAD requests only (contents never
 downloaded), header/certificate/cookie security grade, subdomain
 takeover alert, local password audit, account-exposure checklist,
@@ -552,6 +557,16 @@ the declaration flag:
 `nexus --pentest-report URL --i-own-this-target`
 
 ## Changelog
+
+- 3.7.0 — Fifteen more self-testing tools (62 total): OSV library
+  vulnerabilities, old libraries locally, email spoofing (SPF/DMARC),
+  lookalike domains, tech fingerprint, exposed pages probe, GraphQL
+  introspection, clickjacking/CORS headers, CSP evaluation, certificate
+  expiry via crt.sh, DNS health + RDAP, own cloud buckets (HEAD only),
+  OpenSSF repository score, WebRTC leak, and local JWT/cookie audit.
+  Terms and all self-testing wording rewritten in natural human
+  language. Disclosed sends only, gentle request limits, no
+  exploitation, guessing, flooding, bypass, or sensitive downloads.
 
 - 3.6.0 — Global app structural polish: brief splash screen, unified bottom navigation (Home/Search/Profile/Settings/Menu), profile entry in the header, home trust chips, consistent cards/spacing/type/focus, route progress bar, offline banner, maskable install icons and app shortcuts. Presentation only; no new tools and no terms/consent changes.
 - 3.5.0 — "My profile on this device" page (`#/profile`): local name, symbol or photo, notes, export/import and confirmed erase, with no email, password, account or sync; Dexie.js local database (bundled under `vendor/dexie/`, Apache-2.0) for favorites/recent/settings/history/notes with safe migration from localStorage; MiniSearch offline search (bundled under `vendor/minisearch/`, MIT) over tools, guide, FAQ and local notes with Arabic normalization and synonyms.
@@ -596,8 +611,8 @@ the declaration flag:
   consent, hidden-location, local-processing behavior, page, or link
   changed.
 - 3.1.0 — Authorised self-testing: ten defensive semi-offensive
-  tools for your own systems only, behind strong terms and a
-  mandatory ownership declaration (web gate with two checkboxes;
+  tools for your own systems only, behind plain words and a
+  declaration that you only check your own things (web gate with two checkboxes;
   CLI refuses network checks without --i-own-this-target). Port scan
   with banners and an interception control port, HEAD-only exposed
   files, site security grade, subdomain takeover alert, password

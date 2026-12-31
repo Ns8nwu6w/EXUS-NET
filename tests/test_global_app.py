@@ -1,18 +1,18 @@
-"""3.6.0: global app structural polish, presentation only."""
+"""3.7.0: global app structural polish, presentation only."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = (ROOT / "index.html").read_text(encoding="utf-8")
-LAYER = INDEX.split("3.6.0 global app layer")[1]
+LAYER = INDEX.split("3.7.0 global app layer")[1]
 
 
 def test_version_360_everywhere():
-    assert "Version 3.6.0" in INDEX
-    assert "nexus-net-3.6.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 3.7.0" in INDEX
+    assert "nexus-net-3.7.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
     assert json.loads((ROOT / "version.json").read_text(encoding="utf-8")) == {
-        "version": "3.6.0", "updated": "2026-12-31"}
-    assert 'version = "3.6.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        "version": "3.7.0", "updated": "2026-12-31"}
+    assert 'version = "3.7.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
 
 def test_splash_progress_offline_and_profile_entry():
@@ -31,7 +31,7 @@ def test_unified_bottom_navigation():
 
 
 def test_home_trust_chips_and_consistent_states():
-    for marker in ["ga-chips", "47 أداة", "محلي في جهازك قدر الإمكان",
+    for marker in ["ga-chips", "62 أداة", "محلي في جهازك قدر الإمكان",
                    "ga-empty", ":focus-visible", "env(safe-area-inset-bottom)"]:
         assert marker in LAYER
 
@@ -51,4 +51,4 @@ def test_no_new_tools_or_gate_changes_in_layer():
     for banned in ["fetch(", "XMLHttpRequest", "sendBeacon"]:
         assert banned not in LAYER
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "3.6.0" in readme and "Global app structural polish" in readme
+    assert "3.7.0" in readme and "Global app structural polish" in readme
