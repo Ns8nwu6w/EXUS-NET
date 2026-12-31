@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 3.5.0.
+بفحصها. الإصدار 3.6.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 3.5.0.
+private networks. Version 3.6.0.
 
 ## Live web version / نسخة الويب
 
@@ -553,6 +553,7 @@ the declaration flag:
 
 ## Changelog
 
+- 3.6.0 — Global app structural polish: brief splash screen, unified bottom navigation (Home/Search/Profile/Settings/Menu), profile entry in the header, home trust chips, consistent cards/spacing/type/focus, route progress bar, offline banner, maskable install icons and app shortcuts. Presentation only; no new tools and no terms/consent changes.
 - 3.5.0 — "My profile on this device" page (`#/profile`): local name, symbol or photo, notes, export/import and confirmed erase, with no email, password, account or sync; Dexie.js local database (bundled under `vendor/dexie/`, Apache-2.0) for favorites/recent/settings/history/notes with safe migration from localStorage; MiniSearch offline search (bundled under `vendor/minisearch/`, MIT) over tools, guide, FAQ and local notes with Arabic normalization and synonyms.
 
 - 3.4.0 — Site security grade from the phone: Mozilla Observatory grade/tests

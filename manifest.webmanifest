@@ -3,18 +3,67 @@
  "description": "أدوات الشبكة والصورة والخصوصية والتشفير، محلية في متصفحك قدر الإمكان.",
  "dir": "rtl",
  "display": "standalone",
+ "id": "./",
+ "lang": "ar",
+ "name": "NEXUS-NET",
+ "scope": "./",
+ "short_name": "NEXUS-NET",
+ "start_url": "./#/",
+ "theme_color": "#050505",
+ "categories": [
+  "utilities",
+  "productivity"
+ ],
  "icons": [
   {
    "purpose": "any",
    "sizes": "any",
    "src": "icon.svg",
    "type": "image/svg+xml"
+  },
+  {
+   "purpose": "maskable",
+   "sizes": "any",
+   "src": "icon-maskable.svg",
+   "type": "image/svg+xml"
   }
  ],
- "lang": "ar",
- "name": "NEXUS-NET",
- "scope": "./",
- "short_name": "NEXUS-NET",
- "start_url": "./#/",
- "theme_color": "#050505"
+ "shortcuts": [
+  {
+   "name": "معلومات الصورة",
+   "short_name": "الصورة",
+   "url": "./#/tool/image-info",
+   "icons": [
+    {
+     "sizes": "any",
+     "src": "icon.svg",
+     "type": "image/svg+xml"
+    }
+   ]
+  },
+  {
+   "name": "تشفير ما بعد الكم",
+   "short_name": "التشفير",
+   "url": "./#/tool/post-quantum-encryption",
+   "icons": [
+    {
+     "sizes": "any",
+     "src": "icon.svg",
+     "type": "image/svg+xml"
+    }
+   ]
+  },
+  {
+   "name": "ملفي في هذا الجهاز",
+   "short_name": "ملفي",
+   "url": "./#/profile",
+   "icons": [
+    {
+     "sizes": "any",
+     "src": "icon.svg",
+     "type": "image/svg+xml"
+    }
+   ]
+  }
+ ]
 }
