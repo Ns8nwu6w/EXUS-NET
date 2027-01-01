@@ -8,11 +8,11 @@ LAYER = INDEX.split("3.8.0 global app layer")[1]
 
 
 def test_version_360_everywhere():
-    assert "Version 4.2.0" in INDEX
-    assert "nexus-net-4.2.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 4.3.0" in INDEX
+    assert "nexus-net-4.3.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
     assert json.loads((ROOT / "version.json").read_text(encoding="utf-8")) == {
-        "version": "4.2.0", "updated": "2027-01-01"}
-    assert 'version = "4.2.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        "version": "4.3.0", "updated": "2027-01-01"}
+    assert 'version = "4.3.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
 
 def test_splash_progress_offline_and_profile_entry():

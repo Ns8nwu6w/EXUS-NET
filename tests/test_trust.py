@@ -11,11 +11,11 @@ LAYER = INDEX.split("3.4.0 trust layer")[1]
 
 
 def test_version_330_everywhere():
-    assert "Version 4.2.0" in INDEX
-    assert "nexus-net-4.2.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 4.3.0" in INDEX
+    assert "nexus-net-4.3.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
     assert json.loads((ROOT / "version.json").read_text(encoding="utf-8")) == {
-        "version": "4.2.0", "updated": "2027-01-01"}
-    assert 'version = "4.2.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        "version": "4.3.0", "updated": "2027-01-01"}
+    assert 'version = "4.3.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
 
 def test_trust_pages_and_no_personal_email():
@@ -32,7 +32,7 @@ def test_trust_pages_and_no_personal_email():
 def test_changelog_entries_with_dates():
     entries = re.findall(r'\["(\d+\.\d+\.\d+)","(\d{4}-\d{2}-\d{2})"', LAYER)
     assert len(entries) >= 13
-    assert entries[0] == ("4.2.0", "2027-01-01")
+    assert entries[0] == ("4.3.0", "2027-01-01")
     assert ("3.4.0", "2026-12-30") in entries
     assert ("3.2.0", "2026-12-30") in entries
 

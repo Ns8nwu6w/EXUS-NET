@@ -14,10 +14,10 @@ NEW = ["osv-deps", "retire-js", "email-spoofing", "lookalike-domains",
 
 
 def test_version_370():
-    assert "Version 4.2.0" in INDEX
-    assert "nexus-net-4.2.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 4.3.0" in INDEX
+    assert "nexus-net-4.3.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
     assert json.loads((ROOT / "version.json").read_text(encoding="utf-8")) == {
-        "version": "4.2.0", "updated": "2027-01-01"}
+        "version": "4.3.0", "updated": "2027-01-01"}
 
 
 def test_all_fifteen_registered_with_pages():

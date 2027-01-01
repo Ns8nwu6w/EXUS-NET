@@ -1,4 +1,4 @@
-"""3.8.0: EXUS game coins — 6 free tools, 56 coin tools, local balance."""
+"""3.8.0: EXUS game coins — 3 free tools, 59 coin tools, local balance."""
 import json, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,26 +14,26 @@ def _slugs():
     return re.findall(r'\n \["([^"]+)",', tools)
 
 def test_version_bumped():
-    assert "Version 4.2.0" in INDEX
-    assert "nexus-net-4.2.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
-    assert json.loads((ROOT / "version.json").read_text()) == {"version": "4.2.0", "updated": "2027-01-01"}
+    assert "Version 4.3.0" in INDEX
+    assert "nexus-net-4.3.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert json.loads((ROOT / "version.json").read_text()) == {"version": "4.3.0", "updated": "2027-01-01"}
 
-def test_six_free_fifty_six_coin_tools():
+def test_three_free_fifty_nine_coin_tools():
     slugs, free = _slugs(), _list("FREE")
     assert len(slugs) == 62 and len(set(slugs)) == 62
-    assert len(free) == 6 and set(free) <= set(slugs)
-    assert len([s for s in slugs if s not in free]) == 56
+    assert len(free) == 3 and set(free) <= set(slugs)
+    assert len([s for s in slugs if s not in free]) == 59
 
 def test_prices_and_all_access():
-    assert "const ALL_PRICE=5000" in LAYER
-    assert "return 700" in LAYER and "return 300" in LAYER and "return 100" in LAYER
+    assert "const ALL_PRICE=25000" in LAYER
+    assert "return 3000" in LAYER and "return 1500" in LAYER and "return 500" in LAYER
     premium, advanced = _list("PREMIUM"), _list("ADVANCED")
     assert set(premium) <= set(_slugs()) and set(advanced) <= set(_slugs())
     assert not (set(premium) & set(_list("FREE")))
 
 def test_local_balance_dexie_and_missions():
     assert "exus-coins-v1" in LAYER and 'new Dexie("exus-profile")' in LAYER
-    assert "coins:150" in LAYER and "claimDaily" in LAYER
+    assert "coins:50" in LAYER and "claimDaily" in LAYER
     assert "state.visits.length<3" in LAYER and "state.uses.length<3" in LAYER
 
 def test_shop_discord_and_honest_limit():

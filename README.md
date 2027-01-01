@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 4.2.0.
+بفحصها. الإصدار 4.3.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 4.2.0.
+private networks. Version 4.3.0.
 
 ## Live web version / نسخة الويب
 
@@ -558,35 +558,40 @@ the declaration flag:
 
 ## عملات EXUS / EXUS coins
 
-ست أدوات مجانية، و56 أداة تنفتح بعملات لعبة محلية أسعارها 100 أو 300
-أو 700 عملة، وفتح الكل 5000 عملة، من صفحة المتجر والبنك `#/shop`.
-تكسب العملات من مكافأة يومية ومهام بسيطة بحدود يومية ضد السبام،
-ومن مهام وتروفيات سيرفر Discord:
+ثلاث أدوات مجانية فقط، و59 أداة مقفلة (95٪) تنفتح بعملات لعبة محلية
+أسعارها 500 أو 1500 أو 3000 عملة، وفتح الكل 25000 عملة، من صفحة
+المتجر والبنك `#/shop`. جمع العملات صعب: هدية البداية 50، ومكافأة
+اليوم 10، ومهام اليوم كلها 50 عملة كحد أقصى، ومكافأة الانضمام إلى
+القناة 1000 عملة مرة واحدة. سيرفر Discord:
 https://discord.gg/3avdDAAmg5
 
-هدية رسمية تفتح كل الأدوات: من يرسل هدية رسمية في Discord إلى راقي
-بقيمة تقارب 100 ريال أو 49 دولارًا، وبعد تحقق الإدارة يدويًا من
-وصولها فعلًا، يحصل على دور «مالك كل الأدوات» في Discord وفتح كل
-أدوات الموقع. الإرسال والتحقق وفتح الأدوات يدوي عبر Discord، ولا
-يوجد دفع تلقائي ولا بوابة دفع في الموقع. الهدية لا تُسترد بعد قبولها
-وفتح الأدوات إلا بحسب قواعد Discord، ولا ترسل كلمة مرور أو توكن أبدًا.
+باقات الهدية الرسمية تفتح كل الأدوات لمدة محددة، 5 باقات: يوم 3 ريالات
+أو 0.99 دولار، أسبوع 5 ريالات أو 1.99 دولار، شهر 10 ريالات أو 3.99
+دولار، 3 أشهر 25 ريالًا أو 9.99 دولار، سنة 79 ريالًا أو 29.99 دولار.
+تتفق مع الإدارة قبل إرسال الهدية الرسمية في Discord إلى راقي، وبعد
+تحققها يدويًا من وصولها تعطيك رمز تفعيل تدخله في المتجر فتنفتح كل
+الأدوات في جهازك لمدة الباقة مع تاريخ انتهاء وعدّاد محليين. لا دفع
+تلقائي ولا تحقق تلقائي في الموقع. الهدية لا تُسترد بعد قبولها
+وتفعيلها إلا بحسب قواعد Discord، ولا ترسل كلمة مرور أو توكن أبدًا.
 عملات اللعبة نفسها لا مال حقيقي؛ الرصيد والأدوات المفتوحة محفوظة في جهازك
 (localStorage وقاعدة Dexie)، والقفل للعب فقط وليس حماية دفع حقيقية
 لأن كود الموقع الثابت ظاهر. شروط كل أداة وموافقتها تبقى كما هي
 بعد فتحها بالعملات.
 
-Six tools are free and 56 unlock with local game coins priced 100,
-300 or 700, or everything for 5000, from the shop/bank page
-`#/shop`. Earn coins from a daily reward and capped anti-spam site
-missions, plus Discord quests and trophies.
+Only three tools are free; 59 are locked (95%) and unlock with local
+game coins priced 500, 1500 or 3000, or everything for 25000, from
+the shop/bank page `#/shop`. Earning is hard: 50 starting coins, 10
+daily, at most 50 a day from all missions, and a one-time 1000-coin
+channel join bonus.
 
-An official gift unlocks every tool: send an official Discord gift
-to راقي worth about 100 SAR or 49 USD, and after the team manually
-confirms it arrived, you receive the Discord role for owning every
-tool and every site tool is unlocked. Sending, checking and unlocking
-are manual through Discord; there is no automatic payment and no
-payment gateway on the site. A gift is not refundable after
-acceptance and unlocking except under Discord's own rules, and never
+Five official-gift packages open every tool for a set time: 1 day
+3 SAR/0.99 USD, 1 week 5/1.99, 1 month 10/3.99, 3 months 25/9.99,
+1 year 79/29.99. Agree with the team before sending the official
+Discord gift to راقي; after manual checking they give you an
+activation code for the shop, opening every tool on your device for
+the package length with a local expiry date and countdown. No
+automatic payment or checking. A gift is not refundable after
+acceptance and activation except under Discord's own rules, and never
 send a password or token. The game coins themselves are not real
 money; balance
 and unlocks live on your device, and the lock is for play only, not
@@ -594,6 +599,13 @@ real payment protection, because static-site code is visible. Each
 tool's terms and consent still apply after unlocking.
 
 ## Changelog
+
+- 4.3.0 — Harder coins, 95% locked (3 free, 59 locked at
+  500/1500/3000, everything 25000; 50 starting, 10 daily, at most 50
+  a day from missions, join bonus still 1000) and five timed
+  official-gift packages (day 3 SAR/0.99 USD, week 5/1.99, month
+  10/3.99, 3 months 25/9.99, year 79/29.99) activated by a code from
+  the team after manual gift checking, with local expiry/countdown.
 
 - 4.2.0 — Global-site structural polish: big quick actions on the home
   page (check a photo, encrypt a file, account, shop), sticky search
