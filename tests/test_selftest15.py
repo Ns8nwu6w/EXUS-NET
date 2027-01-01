@@ -1,4 +1,4 @@
-"""3.7.0: fifteen more self-testing tools, human wording throughout."""
+"""3.8.0: fifteen more self-testing tools, human wording throughout."""
 import json
 import pathlib
 import re
@@ -14,10 +14,10 @@ NEW = ["osv-deps", "retire-js", "email-spoofing", "lookalike-domains",
 
 
 def test_version_370():
-    assert "Version 3.7.0" in INDEX
-    assert "nexus-net-3.7.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 3.8.0" in INDEX
+    assert "nexus-net-3.8.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
     assert json.loads((ROOT / "version.json").read_text(encoding="utf-8")) == {
-        "version": "3.7.0", "updated": "2026-12-31"}
+        "version": "3.8.0", "updated": "2027-01-01"}
 
 
 def test_all_fifteen_registered_with_pages():
@@ -50,6 +50,6 @@ def test_disclosed_sends_and_limits():
 
 
 def test_no_exploitation_surface():
-    layer = INDEX.split("3.7.0: fifteen more checks")[1].split("PENTEST-END")[0]
+    layer = INDEX.split("3.8.0: fifteen more checks")[1].split("PENTEST-END")[0]
     for banned in ["passwords.txt", "wordlist", "brute", "exploit("]:
         assert banned not in layer.lower()

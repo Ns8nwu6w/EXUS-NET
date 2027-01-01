@@ -8,11 +8,11 @@ LAYER = INDEX.split("3.5.0 local profile layer")[1]
 
 
 def test_version_350_everywhere():
-    assert "Version 3.7.0" in INDEX
-    assert "nexus-net-3.7.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 3.8.0" in INDEX
+    assert "nexus-net-3.8.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
     assert json.loads((ROOT / "version.json").read_text(encoding="utf-8")) == {
-        "version": "3.7.0", "updated": "2026-12-31"}
-    assert 'version = "3.7.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        "version": "3.8.0", "updated": "2027-01-01"}
+    assert 'version = "3.8.0"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
 
 def test_libraries_bundled_locally_with_licenses():
@@ -22,8 +22,8 @@ def test_libraries_bundled_locally_with_licenses():
     assert "Apache License" in (ROOT / "vendor/dexie/LICENSE").read_text(encoding="utf-8")
     assert "Permission is hereby granted" in (
         ROOT / "vendor/minisearch/LICENSE").read_text(encoding="utf-8")
-    assert 'src="vendor/dexie/dexie.min.js?v=3.7.0"' in LAYER
-    assert 'src="vendor/minisearch/minisearch.min.js?v=3.7.0"' in LAYER
+    assert 'src="vendor/dexie/dexie.min.js?v=3.8.0"' in LAYER
+    assert 'src="vendor/minisearch/minisearch.min.js?v=3.8.0"' in LAYER
     assert "https://cdn" not in LAYER and "unpkg" not in LAYER
 
 

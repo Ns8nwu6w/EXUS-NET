@@ -1,8 +1,8 @@
-/* NEXUS-NET service worker 3.7.0: offline for local tools after first load.
+/* NEXUS-NET service worker 3.8.0: offline for local tools after first load.
    Same-origin GET only. External requests (disclosed tool sends, map tiles,
    heavy-engine downloads) are never intercepted or cached here. */
-const CACHE = "nexus-net-3.7.0";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./og-image.svg", "./icon-maskable.svg", "./vendor/dexie/dexie.min.js?v=3.7.0", "./vendor/minisearch/minisearch.min.js?v=3.7.0"];
+const CACHE = "nexus-net-3.8.0";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./og-image.svg", "./icon-maskable.svg", "./vendor/dexie/dexie.min.js?v=3.8.0", "./vendor/minisearch/minisearch.min.js?v=3.8.0"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

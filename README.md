@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 3.6.0.
+بفحصها. الإصدار 3.8.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 3.6.0.
+private networks. Version 3.8.0.
 
 ## Live web version / نسخة الويب
 
@@ -556,7 +556,32 @@ instead of false positives. In the CLI no network check runs without
 the declaration flag:
 `nexus --pentest-report URL --i-own-this-target`
 
+## عملات EXUS / EXUS coins
+
+ست أدوات مجانية، و56 أداة تنفتح بعملات لعبة محلية أسعارها 100 أو 300
+أو 700 عملة، وفتح الكل 5000 عملة، من صفحة المتجر والبنك `#/shop`.
+تكسب العملات من مكافأة يومية ومهام بسيطة بحدود يومية ضد السبام،
+ومن مهام وتروفيات سيرفر Discord:
+https://discord.gg/3avdDAAmg5
+لا مال حقيقي؛ الرصيد والأدوات المفتوحة محفوظة في جهازك
+(localStorage وقاعدة Dexie)، والقفل للعب فقط وليس حماية دفع حقيقية
+لأن كود الموقع الثابت ظاهر. شروط كل أداة وموافقتها تبقى كما هي
+بعد فتحها بالعملات.
+
+Six tools are free and 56 unlock with local game coins priced 100,
+300 or 700, or everything for 5000, from the shop/bank page
+`#/shop`. Earn coins from a daily reward and capped anti-spam site
+missions, plus Discord quests and trophies. No real money; balance
+and unlocks live on your device, and the lock is for play only, not
+real payment protection, because static-site code is visible. Each
+tool's terms and consent still apply after unlocking.
+
 ## Changelog
+
+- 3.8.0 — EXUS game coins: six free tools, 56 tools unlocked with
+  local coins (100/300/700, everything for 5000), shop/bank page,
+  daily anti-spam missions, Discord quests link, balance in
+  localStorage + Dexie. No real money and no terms/consent changes.
 
 - 3.7.0 — Fifteen more self-testing tools (62 total): OSV library
   vulnerabilities, old libraries locally, email spoofing (SPF/DMARC),

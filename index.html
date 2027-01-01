@@ -932,14 +932,14 @@ input[type=checkbox]{accent-color:#fff}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 3.7.0 · Signature: SHA-256</p>
+<p>Version 3.8.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
 
-<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.7.0 -->
-<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.7.0 -->
-<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.7.0 -->
+<!-- lazy-loaded on its tool page: vendor/exifr/full.umd.js?v=3.8.0 -->
+<!-- lazy-loaded on its tool page: vendor/leaflet/leaflet.js?v=3.8.0 -->
+<!-- lazy-loaded on its tool page: vendor/suncalc/suncalc.js?v=3.8.0 -->
 <script>
 let english=false;
 const input=document.getElementById("subnet");
@@ -3575,11 +3575,11 @@ function ntLoadQrLibs(){
  if(!ntQrLibsPromise){
   ntQrLibsPromise=(async()=>{
    if(typeof qrcode==="undefined"){
-    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.7.0");
-    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.7.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode.js?v=3.8.0");
+    await ntLoadScript("vendor/qrcode-generator/qrcode_UTF8.js?v=3.8.0");
    }
    if(typeof jsQR==="undefined")
-    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.7.0");
+    await ntLoadScript("vendor/jsqr/jsQR.js?v=3.8.0");
   })();
  }
  return ntQrLibsPromise;
@@ -3878,7 +3878,7 @@ async function runNtMediaFfmpeg(){
 /* 11) Post-quantum encryption (typage, bundled locally, lazy-loaded) */
 let ntPqPromise=null;
 function ntLoadPq(){
- if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.7.0").then(()=>window.age);
+ if(!ntPqPromise)ntPqPromise=ntLoadScript("vendor/typage/age.js?v=3.8.0").then(()=>window.age);
  return ntPqPromise;
 }
 async function runNtPqGen(){
@@ -4500,7 +4500,7 @@ if(ptUnlock)ptUnlock.addEventListener("click",()=>{
  ["ptRepoBtn",runPtRepo],["ptWebrtcBtn",runPtWebrtc],["ptJwtBtn",runPtJwt]
 ].forEach(([id,fn])=>{const b=document.getElementById(id);if(b)b.addEventListener("click",fn)});
 
-/* ===== 3.7.0: fifteen more checks for your own systems. Original code,
+/* ===== 3.8.0: fifteen more checks for your own systems. Original code,
    ideas from OSV, Retire.js, checkdmarc, dnstwist, Wappalyzer, Nuclei,
    graphql-cop, Corsy, CSP Evaluator, testssl, httpx, S3Scanner, OpenSSF
    Scorecard, MyIP and Trivy. Gentle request counts, disclosed sends. */
@@ -5488,13 +5488,13 @@ function loadLib(src,isCss){if(loadedLibs[src])return loadedLibs[src];
   document.head.appendChild(el)});
  return loadedLibs[src]}
 const LIB_FOR={
- "image-info":["vendor/exifr/full.umd.js?v=3.7.0"],
- "strip-exif":["vendor/exifr/full.umd.js?v=3.7.0"],
- "edit-hints":["vendor/exifr/full.umd.js?v=3.7.0"],
- "photo-map":["vendor/leaflet/leaflet.css?v=3.7.0|css","vendor/leaflet/leaflet.js?v=3.7.0","vendor/exifr/full.umd.js?v=3.7.0"],
- "sun-shadow":["vendor/suncalc/suncalc.js?v=3.7.0","vendor/exifr/full.umd.js?v=3.7.0"],
- "deep-metadata":["vendor/exifr/full.umd.js?v=3.7.0"],
- "ai-image-hints":["vendor/exifr/full.umd.js?v=3.7.0"]
+ "image-info":["vendor/exifr/full.umd.js?v=3.8.0"],
+ "strip-exif":["vendor/exifr/full.umd.js?v=3.8.0"],
+ "edit-hints":["vendor/exifr/full.umd.js?v=3.8.0"],
+ "photo-map":["vendor/leaflet/leaflet.css?v=3.8.0|css","vendor/leaflet/leaflet.js?v=3.8.0","vendor/exifr/full.umd.js?v=3.8.0"],
+ "sun-shadow":["vendor/suncalc/suncalc.js?v=3.8.0","vendor/exifr/full.umd.js?v=3.8.0"],
+ "deep-metadata":["vendor/exifr/full.umd.js?v=3.8.0"],
+ "ai-image-hints":["vendor/exifr/full.umd.js?v=3.8.0"]
 };
 function lazyFor(slug){(LIB_FOR[slug]||[]).forEach(s=>{const css=s.endsWith("|css");
  loadLib(css?s.slice(0,-4):s,css).catch(()=>{})})}
@@ -5628,7 +5628,7 @@ addEventListener("hashchange",()=>setTimeout(exRoute,0));
 exRoute();
 /* PWA service worker (idea 13) */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.7.0").catch(()=>{})});
+ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.8.0").catch(()=>{})});
 }
 })();
 </script>
@@ -5977,7 +5977,7 @@ input::placeholder,textarea::placeholder{color:#a8a8a8}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION="3.7.0",UPDATED="2026-12-31";
+const VERSION="3.8.0",UPDATED="2027-01-01";
 const REPO="https://github.com/Ns8nwu6w/EXUS-NET";
 const ar=()=>!english;
 const T={
@@ -6042,7 +6042,9 @@ function shell(title,body){
   '<div class="tool-page-card"><h2>'+title+"</h2>"+body+"</div>";
 }
 const CHANGELOG=[
- ["3.7.0","2026-12-31","خمس عشرة أداة جديدة لاختبار أنظمتك: ثغرات مكتبات OSV، مكتبات قديمة محليًا، انتحال بريد النطاق، نطاقات مقلدة، بصمة تقنيات، صفحات ظاهرة، GraphQL، نقر خادع، CSP، شهادات، صحة DNS، تخزين سحابي، درجة مستودع، تسريب WebRTC، وJWT وكوكيز محليًا. وأعدنا كتابة الشروط وكل كلام قسم الاختبار بلغة بشرية طبيعية، فصارت الأدوات 62.",
+ ["3.8.0","2027-01-01","عملات EXUS: ست أدوات مجانية و56 أداة تنفتح بعملات لعبة محلية بأسعار 100 و300 و700 وفتح الكل 5000، مع متجر وبنك ومهام يومية ضد السبام وربط سيرفر Discord للمهام والتروفيات. لا مال حقيقي، والرصيد في جهازك، وشروط كل أداة تبقى كما هي بعد فتحها.",
+  "EXUS coins: six free tools and 56 tools unlocked with local game coins priced 100, 300 and 700, or everything for 5000, with a shop and bank, daily anti-spam missions, and a Discord server link for quests and trophies. No real money, balance on your device, and each tool's terms still apply after unlocking."],
+ ["3.8.0","2026-12-31","خمس عشرة أداة جديدة لاختبار أنظمتك: ثغرات مكتبات OSV، مكتبات قديمة محليًا، انتحال بريد النطاق، نطاقات مقلدة، بصمة تقنيات، صفحات ظاهرة، GraphQL، نقر خادع، CSP، شهادات، صحة DNS، تخزين سحابي، درجة مستودع، تسريب WebRTC، وJWT وكوكيز محليًا. وأعدنا كتابة الشروط وكل كلام قسم الاختبار بلغة بشرية طبيعية، فصارت الأدوات 62.",
   "Fifteen new self-testing tools: OSV library holes, old libraries locally, email spoofing, lookalike domains, tech fingerprint, exposed pages, GraphQL, clickjacking, CSP, certificates, DNS health, cloud storage, repository score, WebRTC leak, and JWT/cookies locally. Terms and all self-testing wording were rewritten in natural human language; 62 tools in total."],
  ["3.6.0","2026-12-31","تحسين هيكلي كتطبيق عالمي: شاشة بداية قصيرة، تنقل سفلي موحد (الرئيسة والبحث وملفي والإعدادات والقائمة)، مدخل ملفك في الترويسة، شرائح ثقة في الرئيسة، بطاقات ومسافات وخطوط وتركيز متسقة، شريط تقدم للتنقل، تنبيه دون اتصال، أيقونات تثبيت قابلة للقص واختصارات تطبيق، دون أدوات جديدة أو تغيير أي شرط أو موافقة.",
   "Global app structural polish: a brief splash screen, unified bottom navigation (Home, Search, Profile, Settings, Menu), your profile entry in the header, trust chips on the home page, consistent cards, spacing, type and focus, a route progress bar, an offline banner, and maskable install icons with app shortcuts — with no new tools and no change to any terms or consent."],
@@ -6366,8 +6368,8 @@ if(langBtn)langBtn.addEventListener("click",()=>setTimeout(renderAll,90));
 #pfSearchExtra a{display:block;padding:12px 14px;border:1px solid #333;border-radius:12px;background:#0d0d0d;color:#fff;text-decoration:none;margin-top:8px;line-height:1.7}
 #pfSearchExtra a:hover,#pfSearchExtra a:focus-visible{background:#161616;border-color:#666}
 </style>
-<script src="vendor/dexie/dexie.min.js?v=3.7.0"></script>
-<script src="vendor/minisearch/minisearch.min.js?v=3.7.0"></script>
+<script src="vendor/dexie/dexie.min.js?v=3.8.0"></script>
+<script src="vendor/minisearch/minisearch.min.js?v=3.8.0"></script>
 <script>
 (function(){
 "use strict";
@@ -6704,7 +6706,7 @@ window.__homeSearch=function(query,silent){
 (async()=>{if(dbReady)await dbReady;await loadProfile();renderProfile();buildIndex();profileRoute();syncToDb();})();
 })();
 </script>
-<!-- ===== 3.7.0 global app layer: splash, unified navigation/header/cards,
+<!-- ===== 3.8.0 global app layer: splash, unified navigation/header/cards,
      empty/loading/error states, offline banner, route progress, profile
      entry, install icons. Additive presentation only: no tool, gate,
      consent, hidden-location or local-processing logic changes. ===== -->
@@ -6914,6 +6916,181 @@ if(langBtn)langBtn.addEventListener("click",()=>setTimeout(refreshNav,90));
 addEventListener("storage",refreshProfileBtn);
 setInterval(refreshProfileBtn,4000);
 refreshNav();
+})();
+</script>
+<!-- ===== 3.8.0 game coins layer: EXUS coins shop/bank. Six free tools,
+     56 tools unlocked with local game coins (100/300/700, all for 5000).
+     No real money. Balance/owned tools live on this device (localStorage
+     + Dexie kv). Terms gates and local processing are untouched: a bought
+     tool still shows its own terms and consent before it runs. ===== -->
+<style>
+.coin-badge{display:inline-flex;align-items:center;gap:5px;margin-top:10px;border:1px solid #4a4a4a;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;color:#fff;background:#161616}
+.coin-badge.free{background:#fff;color:#000;border-color:#fff}
+.coin-home,.coin-panel,.coin-box{border:1px solid #333;background:#0d0d0d;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.coin-home h3,.coin-panel h3,.coin-box h3{margin:0 0 8px;color:#fff}
+.coin-home p,.coin-panel p,.coin-box p{line-height:1.85;color:#e6e6e6}
+.coin-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.coin-row>*{flex:1 1 160px}
+.coin-balance{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#000;border-radius:999px;padding:8px 16px;font-weight:900;min-height:48px;text-decoration:none;justify-content:center}
+.coin-head{display:inline-flex;align-items:center;gap:6px;background:#1a1a1a;color:#fff;border:1px solid #3a3a3a;border-radius:999px;padding:8px 13px;font-weight:900;text-decoration:none;min-height:48px;flex:none}
+.coin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+@media(max-width:900px){.coin-grid{grid-template-columns:1fr}.coin-head{padding:8px 10px}.coin-head .coin-word{display:none}header.topbar h1{font-size:16px!important}}
+.coin-item{border:1px solid #2c2c2c;background:#080808;border-radius:15px;padding:15px}
+.coin-item b{color:#fff;display:block;line-height:1.6}
+.coin-item p{color:#cfcfcf;line-height:1.75;margin:7px 0}
+.coin-item button{width:100%}
+.coin-mission{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #262626;padding:13px 0;line-height:1.75;flex-wrap:wrap}
+.coin-mission:last-child{border-bottom:0}
+.coin-done{color:#fff;font-weight:900}
+.coin-note{color:#bdbdbd!important;font-size:14px}
+</style>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DISCORD="https://discord.gg/3avdDAAmg5";
+const FREE=["subnet-calculator","image-info","password-generator","qr-tools","link-check","port-risks"];
+const PREMIUM=["post-quantum-encryption","username-search","photo-map","ocr","secret-scan-plus","site-grade","osv-deps","repo-scorecard","geoclip","reverse-image-search","email-registration","file-encryption"];
+const ADVANCED=["photo-map","sun-shadow","ocr","c2pa","deep-metadata","geoclip","ai-image-hints","reverse-image-search","own-port-scan","exposed-files","site-grade","subdomain-takeover","password-audit","account-exposure","phishing-training","secret-scan-plus","lan-analysis","pentest-report","osv-deps","retire-js","email-spoofing","lookalike-domains","tech-fingerprint","exposure-probe","graphql-check","cors-clickjack","csp-check","cert-expiry","dns-health","cloud-storage-check","repo-scorecard","webrtc-leak","jwt-cookies","secret-scan","decoder","subdomains","wayback-history","media-convert"];
+const ALL_PRICE=5000;
+const ar=()=>!english;
+const T={
+ ar:{shop:"متجر العملات",bank:"بنك عملات EXUS",coins:"عملة",balance:"رصيدك",free:"مجانية",owned:"مفتوحة لك",buy:"افتحها الآن",need:"ينقصك",goShop:"اذهب إلى المتجر والبنك",daily:"مكافأة اليوم",claim:"خذ 50 عملة",claimed:"أخذت مكافأة اليوم",all:"افتح كل الأدوات",allDesc:"كل الأدوات الست والخمسين المقفلة، مرة واحدة وتبقى مفتوحة في هذا الجهاز.",founder:"حساب المؤسس راقي: كل الأدوات مفتوحة لك.",lockedT:"هذه الأداة تنفتح بعملات اللعبة",lockedD:"لا يوجد دفع حقيقي هنا. اجمع عملات EXUS من مهام الموقع وسيرفر Discord، ثم افتح الأداة وتبقى مفتوحة في هذا الجهاز. بعد الفتح تظهر شروط الأداة وموافقتها كما هي.",homeT:"عملات EXUS",homeD:"ست أدوات مجانية، وباقي الأدوات تنفتح بعملات اللعبة: 100 أو 300 أو 700 عملة، وفتح الكل 5000. اجمع العملات من مهامك هنا ومن مهام وتروفيات سيرفر Discord.",discord:"سيرفر Discord والمهام",missions:"مهام تكسبك عملات",mDaily:"ادخل اليوم وخذ مكافأتك",mVisit:"افتح 3 أدوات مجانية مختلفة اليوم",mUse:"استخدم 3 أدوات مجانية مختلفة اليوم",mRead:"اقرأ الدليل أو الأسئلة اليوم",mFav:"ضع أداة في المفضلة اليوم",done:"تم",price:"السعر",toolsFree:"أدوات مجانية",toolsPaid:"أدوات بعملات",honest:"هذه لعبة داخل جهازك: رصيدك والأدوات التي فتحتها محفوظة محليًا في متصفحك وقاعدة Dexie، ولا تُرسل إلى خادم. مسح بيانات المتصفح قد يضيّعها. والقفل هنا للعب فقط، وليس حماية دفع حقيقية، لأن كود الموقع الثابت ظاهر لمن يفتحه.",bought:"فتحت الأداة. استمتع بها.",notEnough:"عملاتك لا تكفي بعد. أكمل مهمة أو ادخل سيرفر Discord.",earned:"كسبت",welcome:"هدية بداية: 150 عملة في رصيدك.",profileT:"عملاتي وأدواتي المفتوحة",guideT:"عملات EXUS والمتجر",faqQ:"كيف تعمل عملات EXUS؟",faqA:"ست أدوات مجانية، وباقي الأدوات تنفتح بعملات لعبة محلية أسعارها 100 أو 300 أو 700، وفتح الكل 5000. تكسب العملات من المكافأة اليومية ومهام بسيطة في الموقع، ومن مهام وتروفيات سيرفر Discord. لا مال حقيقي، والرصيد محفوظ في جهازك فقط.",privacyT:"عملات اللعبة",privacyD:"رصيد عملات EXUS والأدوات المفتوحة ومهام اليوم تُحفظ محليًا في متصفحك وقاعدة Dexie داخل جهازك، ولا تُرسل إلينا ولا إلى Discord. رابط Discord يفتح فقط عندما تضغطه بنفسك.",statusT:"الأدوات المجانية وبعملات اللعبة",statusD:"ست أدوات مجانية دائمًا، و56 أداة تنفتح بعملات EXUS المحلية (100 أو 300 أو 700، والكل 5000). هذا قفل لعبة في جهازك، لا دفع حقيقي."},
+ en:{shop:"Coin shop",bank:"EXUS coin bank",coins:"coins",balance:"Your balance",free:"Free",owned:"Unlocked for you",buy:"Unlock now",need:"You need",goShop:"Go to the shop and bank",daily:"Today's reward",claim:"Take 50 coins",claimed:"Today's reward claimed",all:"Unlock every tool",allDesc:"All 56 locked tools at once, unlocked for good on this device.",founder:"Founder account راقي: every tool is unlocked for you.",lockedT:"This tool unlocks with game coins",lockedD:"No real payment here. Earn EXUS coins from site missions and the Discord server, then unlock the tool for good on this device. Its own terms and consent still appear after unlocking.",homeT:"EXUS coins",homeD:"Six tools are free. The rest unlock with game coins: 100, 300 or 700 coins, or everything for 5000. Earn coins from missions here and from quests and trophies in the Discord server.",discord:"Discord server and quests",missions:"Missions that earn coins",mDaily:"Visit today and take your reward",mVisit:"Open 3 different free tools today",mVisit2:"",mUse:"Use 3 different free tools today",mRead:"Read the guide or FAQ today",mFav:"Favorite a tool today",done:"Done",price:"Price",toolsFree:"Free tools",toolsPaid:"Coin tools",honest:"This is a game on your device: your balance and unlocked tools are stored locally in your browser and Dexie database and sent nowhere. Clearing browser data may lose them. The lock is for play only, not real payment protection, because a static site's code is visible to anyone who opens it.",bought:"Tool unlocked. Enjoy it.",notEnough:"Not enough coins yet. Finish a mission or visit the Discord server.",earned:"You earned",welcome:"Starting gift: 150 coins in your balance.",profileT:"My coins and unlocked tools",guideT:"EXUS coins and the shop",faqQ:"How do EXUS coins work?",faqA:"Six tools are free. The rest unlock with local game coins priced 100, 300 or 700, or everything for 5000. Earn coins from the daily reward and simple site missions, and from Discord quests and trophies. No real money; the balance lives only on your device.",privacyT:"Game coins",privacyD:"Your EXUS coin balance, unlocked tools and daily missions are stored locally in your browser and Dexie database on your device, and are sent neither to us nor to Discord. The Discord link opens only when you tap it yourself.",statusT:"Free and coin tools",statusD:"Six tools are always free, and 56 tools unlock with local EXUS coins (100, 300 or 700; everything for 5000). This is a game lock on your device, not real payment."}};
+const L=()=>ar()?T.ar:T.en;
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let state={coins:150,owned:[],all:false,welcome:true,day:today(),daily:false,visits:[],uses:[],read:false,fav:false};
+try{const raw=localStorage.getItem("exus-coins-v1");if(raw)state=Object.assign(state,JSON.parse(raw));}catch(e){}
+if(state.day!==today()){state.day=today();state.daily=false;state.visits=[];state.uses=[];state.read=false;state.fav=false;}
+let db=null;
+try{if(window.Dexie){db=new Dexie("exus-profile");db.version(1).stores({kv:"key",notes:"++id,created",history:"++id,time,slug"});}}catch(e){db=null}
+async function loadDb(){if(!db)return;try{const row=await db.kv.get("exus-coins-v1");
+ if(row&&row.value&&!localStorage.getItem("exus-coins-v1")){state=Object.assign(state,row.value);
+  if(state.day!==today()){state.day=today();state.daily=false;state.visits=[];state.uses=[];state.read=false;state.fav=false;}
+  save(false);renderAll();}}catch(e){}}
+function save(sync=true){try{localStorage.setItem("exus-coins-v1",JSON.stringify(state));}catch(e){}
+ if(sync&&db)db.kv.put({key:"exus-coins-v1",value:state}).catch(()=>{});}
+save();
+const cards=$$(".home-group[data-cat] .tool-card[data-slug]");
+const slugs=cards.map(a=>a.dataset.slug);
+const titleOf=s=>{const c=cards.find(a=>a.dataset.slug===s);const b=c&&c.querySelector("b");return b?b.textContent.trim():s};
+function priceOf(s){if(FREE.includes(s))return 0;if(PREMIUM.includes(s))return 700;if(ADVANCED.includes(s))return 300;return 100;}
+function isFounder(){try{const p=JSON.parse(localStorage.getItem("exus-profile")||"{}");return (p.name||"").trim()==="راقي";}catch(e){return false;}}
+function isOpen(s){return FREE.includes(s)||state.all||state.owned.includes(s)||isFounder();}
+function toast(msg){let t=$("#exToast");if(!t){t=document.createElement("div");t.id="exToast";t.className="ex-toast";t.setAttribute("role","status");document.body.appendChild(t);}
+ t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600);}
+function earn(n){state.coins+=n;save();renderAll();toast(L().earned+" "+n+" "+L().coins);}
+function buy(s){if(isOpen(s))return;const p=priceOf(s);
+ if(state.coins<p){toast(L().notEnough);return;}
+ state.coins-=p;state.owned.push(s);save();renderAll();toast(L().bought);}
+function buyAll(){if(state.all||isFounder())return;
+ if(state.coins<ALL_PRICE){toast(L().notEnough);return;}
+ state.coins-=ALL_PRICE;state.all=true;save();renderAll();toast(L().bought);}
+function claimDaily(){if(state.daily)return;state.daily=true;earn(50);}
+/* header balance */
+const head=document.createElement("a");head.className="coin-head";head.href="#/shop";
+const topbar=$("header.topbar");if(topbar){const lang=$("#lang");topbar.insertBefore(head,lang||null);}
+/* home banner */
+const home=$('[data-page="home"]');const banner=document.createElement("section");banner.className="coin-home";banner.id="coinHome";
+if(home){const search=$("#sec-search");home.insertBefore(banner,search||home.firstChild);}
+/* shop page */
+const shop=document.createElement("div");shop.className="page trust-page";shop.dataset.page="shop";shop.hidden=true;
+document.querySelector("main").appendChild(shop);
+/* sidebar + footer links */
+const sidebar=$(".sidebar");
+if(sidebar&&!sidebar.querySelector('[data-route="shop"]')){const g=document.createElement("div");g.className="side-group";
+ g.innerHTML='<a class="side-link" href="#/shop" data-route="shop"><span aria-hidden="true">●</span><span data-coin-shop-link></span></a>';
+ const trust=sidebar.querySelector("[data-trust-group]");sidebar.insertBefore(g,trust||null);}
+function ensureFooterLink(){const nav=$(".trust-footer .tf-links");
+ if(nav&&!nav.querySelector('a[href="#/shop"]')){const a=document.createElement("a");a.href="#/shop";a.dataset.coinShopLink="1";nav.prepend(a);}
+ $$("[data-coin-shop-link]").forEach(el=>el.textContent=L().shop);}
+/* lock panels on tool pages */
+const panels={};
+slugs.forEach(s=>{const page=document.querySelector('.page[data-page="'+s+'"]');if(!page)return;
+ const panel=document.createElement("section");panel.className="coin-panel";panel.dataset.coinPanel=s;
+ const bar=page.querySelector(".page-bar");if(bar)bar.after(panel);else page.prepend(panel);panels[s]=panel;});
+function renderPanels(){slugs.forEach(s=>{const page=document.querySelector('.page[data-page="'+s+'"]');const panel=panels[s];if(!page||!panel)return;
+ const open=isOpen(s);panel.hidden=open;
+ const wrap=page.querySelector(".tool-page-card");if(wrap)wrap.hidden=!open;
+ const gate=page.querySelector(".gate-slot");if(gate)gate.hidden=!open;
+ if(!open){const p=priceOf(s);
+  panel.innerHTML="<h3>"+L().lockedT+"</h3><p><b>"+titleOf(s)+"</b> · "+L().price+": "+p+" "+L().coins+" · "+L().balance+": "+state.coins+" "+L().coins+"</p><p>"+L().lockedD+"</p>"+
+  '<div class="coin-row"><button type="button" data-coin-buy>'+L().buy+" · "+p+" "+L().coins+'</button><a class="btnlink secondary" href="#/shop">'+L().goShop+'</a><a class="btnlink secondary" href="'+DISCORD+'" target="_blank" rel="noopener noreferrer">'+L().discord+"</a></div>"+
+  (state.coins<p?"<p>"+L().need+" "+(p-state.coins)+" "+L().coins+"</p>":"");
+  panel.querySelector("[data-coin-buy]").addEventListener("click",()=>buy(s));}});}
+function renderBadges(){$$(".tool-card[data-slug]").forEach(a=>{const s=a.dataset.slug;if(!slugs.includes(s))return;
+ let b=a.querySelector(".coin-badge");if(!b){b=document.createElement("span");a.appendChild(b);}
+ const open=isOpen(s);b.className="coin-badge"+(FREE.includes(s)?" free":"");
+ b.textContent=FREE.includes(s)?L().free:open?L().owned:priceOf(s)+" "+L().coins;});}
+function missionRow(label,reward,done){return '<div class="coin-mission"><span>'+label+" · <b>+"+reward+" "+L().coins+"</b></span>"+
+ (done?'<span class="coin-done">'+L().done+"</span>":"")+"</div>";}
+function renderShop(){const free=slugs.filter(s=>FREE.includes(s)),paid=slugs.filter(s=>!FREE.includes(s));
+ const item=s=>{const open=isOpen(s),p=priceOf(s);
+  return '<div class="coin-item"><b>'+titleOf(s)+"</b><p>"+(FREE.includes(s)?L().free:open?L().owned:L().price+": "+p+" "+L().coins)+"</p>"+
+  (open?'<a class="btnlink secondary" href="#/tool/'+s+'">'+titleOf(s)+"</a>":
+   '<button type="button" data-shop-buy="'+s+'">'+L().buy+" · "+p+" "+L().coins+"</button>")+"</div>";};
+ shop.innerHTML='<div class="page-bar"><nav class="crumb"><a href="#/">'+(ar()?"الرئيسة":"Home")+'</a><span aria-hidden="true">/</span><span aria-current="page">'+L().shop+"</span></nav></div>"+
+ '<div class="tool-page-card"><h2>'+L().bank+"</h2>"+
+ (isFounder()?"<p><b>"+L().founder+"</b></p>":"")+
+ '<div class="coin-row"><span class="coin-balance">'+L().balance+": "+state.coins+" "+L().coins+'</span>'+
+ '<button type="button" data-coin-daily '+(state.daily?"disabled":"")+">"+(state.daily?L().claimed:L().claim)+"</button>"+
+ '<a class="btnlink secondary" href="'+DISCORD+'" target="_blank" rel="noopener noreferrer">'+L().discord+"</a></div>"+
+ "<p>"+L().homeD+"</p>"+
+ '<div class="coin-box"><h3>'+L().missions+"</h3>"+
+ missionRow(L().mDaily,50,state.daily)+missionRow(L().mVisit+" ("+Math.min(state.visits.length,3)+"/3)",30,state.visits.length>=3)+
+ missionRow(L().mUse+" ("+Math.min(state.uses.length,3)+"/3)",30,state.uses.length>=3)+
+ missionRow(L().mRead,20,state.read)+missionRow(L().mFav,10,state.fav)+
+ '<p class="coin-note">'+(ar()?"في Discord تكسب مكانة وتروفيات من المهام الصعبة والمشاركة المفيدة، وترجع هنا تكمل مهام الموقع. لا سبام ولا حسابات بديلة.":"In Discord you earn standing and trophies from hard quests and useful participation, then come back here for site missions. No spam or alternate accounts.")+"</p></div>"+
+ '<div class="coin-box"><h3>'+L().all+" · "+ALL_PRICE+" "+L().coins+"</h3><p>"+L().allDesc+"</p>"+
+ (state.all||isFounder()?"<p class='coin-done'>"+L().owned+"</p>":'<button type="button" data-coin-all>'+L().all+" · "+ALL_PRICE+" "+L().coins+"</button>")+"</div>"+
+ "<h3>"+L().toolsFree+" ("+free.length+')</h3><div class="coin-grid">'+free.map(item).join("")+"</div>"+
+ "<h3>"+L().toolsPaid+" ("+paid.length+')</h3><div class="coin-grid">'+paid.map(item).join("")+"</div>"+
+ '<p class="coin-note">'+L().honest+"</p></div>";
+ const d=shop.querySelector("[data-coin-daily]");if(d)d.addEventListener("click",claimDaily);
+ const all=shop.querySelector("[data-coin-all]");if(all)all.addEventListener("click",buyAll);
+ shop.querySelectorAll("[data-shop-buy]").forEach(b=>b.addEventListener("click",()=>buy(b.dataset.shopBuy)));}
+function renderHome(){banner.innerHTML="<h3>"+L().homeT+"</h3><p>"+L().homeD+"</p>"+
+ '<div class="coin-row"><span class="coin-balance">'+L().balance+": "+state.coins+" "+L().coins+'</span>'+
+ '<a class="btnlink" href="#/shop">'+L().goShop+'</a><a class="btnlink secondary" href="'+DISCORD+'" target="_blank" rel="noopener noreferrer">'+L().discord+"</a></div>";}
+function ensureInfoSections(){
+ const add=(key,html)=>{const page=document.querySelector('[data-page="'+key+'"] .tool-page-card');if(!page)return;
+  let box=page.querySelector("[data-coin-info]");if(!box){box=document.createElement("div");box.dataset.coinInfo="1";page.appendChild(box);}
+  if(box.dataset.lang!==(ar()?"ar":"en")){box.dataset.lang=ar()?"ar":"en";box.innerHTML=html;}};
+ add("guide","<h3>"+L().guideT+"</h3><p>"+L().homeD+' <a href="#/shop">'+L().goShop+"</a></p>");
+ add("faq","<details><summary>"+L().faqQ+"</summary><p>"+L().faqA+"</p></details>");
+ add("privacy","<h3>"+L().privacyT+"</h3><p>"+L().privacyD+"</p>");
+ add("status","<h3>"+L().statusT+"</h3><p>"+L().statusD+'</p><p><a href="#/shop">'+L().goShop+"</a></p>");
+ const profile=document.querySelector('[data-page="profile"] .tool-page-card');
+ if(profile){let box=profile.querySelector("[data-coin-profile]");
+  if(!box){box=document.createElement("div");box.className="coin-box";box.dataset.coinProfile="1";profile.appendChild(box);}
+  box.innerHTML="<h3>"+L().profileT+"</h3><p>"+L().balance+": <b>"+state.coins+" "+L().coins+"</b> · "+
+   (isFounder()?L().founder:(state.all?L().all:state.owned.length+" / 56"))+'</p><div class="coin-row"><a class="btnlink" href="#/shop">'+L().goShop+"</a></div>";}
+ ensureFooterLink();}
+function renderAll(){head.innerHTML="● "+state.coins+' <span class="coin-word">'+L().coins+"</span>";head.setAttribute("aria-label",L().shop);
+ renderHome();renderShop();renderPanels();renderBadges();ensureInfoSections();
+ $$("[data-coin-shop-link]").forEach(el=>el.textContent=L().shop);}
+function route(){const h=location.hash.replace(/^#\/?/,"");
+ if(h==="shop"){$$(".page").forEach(p=>p.hidden=p!==shop);
+  $$(".sidebar [data-route]").forEach(a=>{if(a.dataset.route==="shop")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.title=L().shop+" · NEXUS-NET";window.scrollTo(0,0);return;}
+ if(h==="guide"||h==="faq"){if(!state.read){state.read=true;earn(20);return;}}
+ if(h.indexOf("tool/")===0){const s=h.slice(5);
+  if(FREE.includes(s)&&!state.visits.includes(s)&&state.visits.length<3){state.visits.push(s);earn(10);return;}}
+ renderAll();}
+addEventListener("hashchange",()=>setTimeout(route,0));
+document.addEventListener("click",e=>{
+ const star=e.target.closest&&e.target.closest(".ex-star,.ex-star-page");
+ if(star&&!state.fav){state.fav=true;setTimeout(()=>earn(10),0);return;}
+ const btn=e.target.closest&&e.target.closest("button");
+ if(!btn||btn.closest(".coin-panel")||btn.closest("#coinHome")||btn.closest('[data-page="shop"]'))return;
+ const page=btn.closest(".page[data-page]");if(!page)return;const s=page.dataset.page;
+ if(FREE.includes(s)&&!state.uses.includes(s)&&state.uses.length<3&&!btn.classList.contains("ex-star")&&!btn.classList.contains("copy-link")){
+  state.uses.push(s);setTimeout(()=>earn(10),0);}});
+const langBtn=$("#lang");if(langBtn)langBtn.addEventListener("click",()=>setTimeout(renderAll,120));
+setInterval(ensureInfoSections,1500);
+renderAll();route();loadDb();
+if(state.welcome){state.welcome=false;save();setTimeout(()=>toast(L().welcome),700);}
+window.__exusCoins={state:()=>state,priceOf:priceOf,free:FREE.slice(),slugs:slugs.slice(),buy:buy,buyAll:buyAll,claimDaily:claimDaily};
 })();
 </script>
 </body>
