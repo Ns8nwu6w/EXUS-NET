@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 4.1.0.
+بفحصها. الإصدار 4.2.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 4.1.0.
+private networks. Version 4.2.0.
 
 ## Live web version / نسخة الويب
 
@@ -594,6 +594,13 @@ real payment protection, because static-site code is visible. Each
 tool's terms and consent still apply after unlocking.
 
 ## Changelog
+
+- 4.2.0 — Global-site structural polish: big quick actions on the home
+  page (check a photo, encrypt a file, account, shop), sticky search
+  with clear button and empty state, collapsible home sections, lighter
+  cards, stronger contrast/focus, larger touch targets and lazy
+  rendering. Simple mode stays default; no tool, terms, coin, account
+  or direct-link changes.
 
 - 4.1.0 — Join the channel and get a thousand coins: Discord join button
   plus a one-time local claim of 1000 EXUS coins per device in the shop

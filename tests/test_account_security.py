@@ -1,13 +1,13 @@
-"""4.1.0: local account (12 words + 6-digit PIN) and security audit fixes."""
+"""4.2.0: local account (12 words + 6-digit PIN) and security audit fixes."""
 import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 INDEX=(ROOT/"index.html").read_text(encoding="utf-8")
 
 def test_version():
-    assert "Version 4.1.0" in INDEX
-    assert "nexus-net-4.1.0" in (ROOT/"sw.js").read_text()
-    assert json.loads((ROOT/"version.json").read_text())["version"]=="4.1.0"
+    assert "Version 4.2.0" in INDEX
+    assert "nexus-net-4.2.0" in (ROOT/"sw.js").read_text()
+    assert json.loads((ROOT/"version.json").read_text())["version"]=="4.2.0"
 
 def test_account_crypto_design():
     for t in ["exus-account-v1","PBKDF2","600000","AES-GCM","getRandomValues",

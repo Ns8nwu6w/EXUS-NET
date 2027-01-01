@@ -934,7 +934,7 @@ input[type=checkbox]{accent-color:#fff}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 4.1.0 · Signature: SHA-256</p>
+<p>Version 4.2.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
@@ -5630,7 +5630,7 @@ addEventListener("hashchange",()=>setTimeout(exRoute,0));
 exRoute();
 /* PWA service worker (idea 13) */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=4.1.0").catch(()=>{})});
+ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=4.2.0").catch(()=>{})});
 }
 })();
 </script>
@@ -5979,7 +5979,7 @@ input::placeholder,textarea::placeholder{color:#a8a8a8}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION="4.1.0",UPDATED="2027-01-01";
+const VERSION="4.2.0",UPDATED="2027-01-01";
 const REPO="https://github.com/Ns8nwu6w/EXUS-NET";
 const ar=()=>!english;
 const T={
@@ -6044,6 +6044,8 @@ function shell(title,body){
   '<div class="tool-page-card"><h2>'+title+"</h2>"+body+"</div>";
 }
 const CHANGELOG=[
+ ["4.2.0","2027-01-01","تحسين هيكلي كأنه موقع عالمي وأسهل: أزرار وصول سريع كبيرة في الرئيسة (أفحص صورة، أشفّر ملفًا، حسابي، المتجر)، بحث ثابت فوق مع زر مسح وحالة فارغة واضحة، أقسام رئيسة تنطوي بضغطة، بطاقات أخف ووصف مختصر على الجوال، تباين وتركيز أقوى، أهداف لمس أكبر، ورسم كسول للأقسام والبطاقات لتسريع التمرير. الوضع البسيط افتراضي كما هو، ولا تغيير في أي أداة أو شرط أو عملة أو حساب أو رابط مباشر.",
+  "Global-site structural polish for ease: big quick actions on the home page (check a photo, encrypt a file, my account, shop), sticky search with a clear button and a clear empty state, collapsible home sections, lighter cards with shorter mobile descriptions, stronger contrast and focus, larger touch targets, and lazy rendering of sections and cards for smoother scrolling. Simple mode stays the default, with no change to any tool, terms, coins, account or direct link."],
  ["4.1.0","2027-01-01","انضم إلى القناة وسوف تحصل على ألف عملة: زر انضمام إلى سيرفر Discord وزر استلام 1000 عملة EXUS مرة واحدة في الجهاز في المتجر والرئيسة، بعلامة محلية تمنع التكرار ورصيد يزيد فورًا. الموقع ثابت ولا يتحقق من عضوية Discord تلقائيًا، فالاستلام محلي وبثقتك.",
   "Join the channel and get a thousand coins: a Discord join button and a one-time claim of 1000 EXUS coins per device in the shop and on the home page, with a local marker preventing repeats and an instant balance update. The static site cannot verify Discord membership automatically, so claiming is local and on trust."],
  ["4.0.0","2027-01-01","حساب محلي في جهازك: معرف وعبارة استرداد من 12 كلمة مخفية لا تظهر إلا بضغطك وتأكيدك ورمزك، ورمز تحقق من 6 أرقام محفوظ بتجزئة بطيئة وملح عشوائي وقفل بعد المحاولات الخاطئة، ونسخة احتياطية مشفرة واسترداد بالعبارة. لا خادم حسابات ولا مزامنة. وتدقيق أمني شامل أصلح استيراد الملف الشخصي وصورة الملف وتلاعب حالة العملات وسياسة محتوى المتصفح وكاش عامل الخدمة.",
@@ -7357,6 +7359,120 @@ addEventListener("hashchange",()=>setTimeout(route,0));
 const lang=$("#lang");if(lang)lang.addEventListener("click",()=>setTimeout(()=>{labels();render();route()},150));
 document.addEventListener("visibilitychange",()=>{if(document.hidden){session=null;pendingPhrase="";phraseShown=false;render()}});
 window.__exusAccount={words:WORDS.length};
+})();
+</script>
+<!-- ===== 4.2.0 global structure polish: clearer hierarchy, quick actions,
+     sticky search with clear + empty state, collapsible home sections,
+     lighter cards, stronger focus/contrast, lazy rendering. Additive only:
+     no tool, gate, consent, coin, account or direct link changes. ===== -->
+<style>
+:root{--muted:#c9c9c9;--line:#2e2e2e;--radius:18px}
+main{max-width:1080px}
+.hero h2{font-size:clamp(28px,6vw,44px);letter-spacing:-.01em}
+.hero p{font-size:16.5px;max-width:680px}
+.card,.tool-page-card{border-radius:var(--radius)}
+.tool-card{border-radius:16px;content-visibility:auto;contain-intrinsic-size:auto 128px;transition:border-color .15s,background .15s,transform .15s}
+.tool-card:active{transform:scale(.99)}
+.home-group{content-visibility:auto;contain-intrinsic-size:auto 320px;scroll-margin-top:220px}
+button,.btnlink,.side-link,.bottom-nav a,.bottom-nav button{min-height:52px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+input,textarea,select{border-radius:14px}
+input:focus,textarea:focus,select:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.ex-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 4px}
+.ex-quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:84px;padding:14px 8px;background:#0d0d0d;border:1px solid #2e2e2e;border-radius:16px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;text-align:center;line-height:1.45}
+.ex-quick a:hover,.ex-quick a:focus-visible{background:#161616;border-color:#555}
+.ex-quick svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ex-quick small{color:#c9c9c9;font-weight:400;font-size:12.5px}
+#sec-search{position:sticky;top:76px;z-index:840;background:rgba(13,13,13,.96);backdrop-filter:blur(10px)}
+.ex-search-wrap{position:relative}
+.ex-search-wrap input{padding-inline-end:56px;margin-bottom:6px}
+.ex-clear{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:44px;min-height:44px;padding:0;border-radius:50%;background:#222;color:#fff;border:1px solid #444;font-size:18px;line-height:1}
+.ex-empty{display:none;text-align:center;padding:26px 16px;border:1px dashed #444;border-radius:16px;margin-top:14px;background:#0a0a0a}
+.ex-empty.show{display:block}
+.ex-empty b{font-size:17px}
+.ex-empty p{margin:8px 0 14px}
+.ex-group-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#fff;text-align:start;padding:8px 2px;min-height:52px;cursor:pointer}
+.ex-group-head h3{margin:0;flex:1}
+.ex-group-head .ex-chev{flex:none;width:34px;height:34px;border:1px solid #3a3a3a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;transition:transform .18s}
+.home-group.ex-collapsed .ex-chev{transform:rotate(-90deg)}
+html[dir="rtl"] .home-group.ex-collapsed .ex-chev{transform:rotate(90deg)}
+.home-group.ex-collapsed .tool-grid,.home-group.ex-collapsed>p{display:none}
+.ex-toast{border-radius:14px!important;border:1px solid #555!important;background:#161616!important;color:#fff!important;box-shadow:0 12px 34px rgba(0,0,0,.55)!important}
+@media(max-width:900px){
+ header.topbar{gap:6px}
+ header.topbar h1{font-size:17px;white-space:nowrap;letter-spacing:0}
+ .coin-head{font-size:13.5px!important;padding:8px 10px!important;white-space:nowrap}
+ #lang{padding:10px 12px;white-space:nowrap}
+ .ex-quick{grid-template-columns:repeat(2,1fr)}
+ .ex-quick a{min-height:78px}
+ #sec-search{top:68px}
+ .tool-card{padding:15px 16px}
+ .tool-card span.tc-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .content{padding-bottom:118px}
+}
+@media(prefers-reduced-motion:reduce){.tool-card,.ex-group-head .ex-chev{transition:none}.tool-card:active{transform:none}}
+</style>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ar=()=>document.documentElement.lang!=="en";
+const L=()=>ar()?{quick:[["#/tool/image-info","أفحص صورة","معلوماتها وموقعها"],["#/tool/post-quantum-encryption","أشفّر ملفًا","تشفير ما بعد الكم"],["#/account","حسابي","12 كلمة ورمز"],["#/shop","المتجر","عملات وهدية"]],clear:"مسح البحث",emptyT:"ما لقينا أداة بهذه الكلمة",emptyD:"جرّب كلمة أقصر مثل: صورة، موقع، تشفير، حساب، أو امسح البحث وشوف الكل.",emptyBtn:"امسح البحث وشوف الكل",collapse:"طيّ القسم أو فتحه",guideT:"الوصول السريع",guideD:"في الرئيسة أزرار كبيرة توصلك مباشرة: أفحص صورة، أشفّر ملفًا، حسابي، المتجر. البحث ثابت فوق وأنت تنزل، وزر المسح يرجّع كل الأدوات، وكل قسم في الرئيسة ينطوي بضغطة على عنوانه. الوضع البسيط هو الافتراضي، والمتقدم يعرض الكل."}
+:{quick:[["#/tool/image-info","Check a photo","Info and location"],["#/tool/post-quantum-encryption","Encrypt a file","Post-quantum"],["#/account","My account","12 words + PIN"],["#/shop","Shop","Coins and gift"]],clear:"Clear search",emptyT:"No tool matches that word",emptyD:"Try a shorter word such as photo, site, encrypt or account, or clear the search to see everything.",emptyBtn:"Clear search and show all",collapse:"Collapse or expand section",guideT:"Getting around fast",guideD:"Big buttons on the home page take you straight to checking a photo, encrypting a file, your account and the shop. Search stays pinned while you scroll, the clear button brings every tool back, and each home section collapses from its heading. Simple mode is the default; Advanced shows everything."};
+const ICONS=['<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 5-4 4 3 3-2 2 2"/>','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>','<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/>','<circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M9.5 9.5h3.4a1.8 1.8 0 0 1 0 3.6H9.8a1.8 1.8 0 0 0 0 3.6h3.7"/>'];
+function quick(){
+ const hero=$(".hero");if(!hero)return;
+ let box=$("#exQuick");
+ if(!box){box=document.createElement("nav");box.id="exQuick";box.className="ex-quick";hero.after(box)}
+ const lang=ar()?"ar":"en";
+ if(box.dataset.lang!==lang){box.dataset.lang=lang;box.setAttribute("aria-label",L().guideT);
+  box.innerHTML=L().quick.map((q,i)=>'<a href="'+q[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[i]+'</svg><span>'+q[1]+'</span><small>'+q[2]+'</small></a>').join("")}
+}
+function searchTools(){
+ const input=$("#toolSearch"),card=$("#sec-search");if(!input||!card||input.dataset.exWrap)return;
+ input.dataset.exWrap="1";
+ const wrap=document.createElement("div");wrap.className="ex-search-wrap";
+ input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+ const clear=document.createElement("button");clear.type="button";clear.className="ex-clear";clear.textContent="×";clear.hidden=true;
+ wrap.appendChild(clear);
+ const empty=document.createElement("div");empty.className="ex-empty";empty.setAttribute("role","status");
+ card.appendChild(empty);
+ const paint=()=>{
+  clear.hidden=!input.value;clear.setAttribute("aria-label",L().clear);
+  const st=($("#toolSearchStatus")||{}).textContent||"";
+  const show=!!input.value&&(/^0\s/.test(st)||($$(".home-group").length>0&&$$(".home-group").every(g=>g.hidden)));
+  empty.className="ex-empty"+(show?" show":"");
+  if(show)empty.innerHTML="<b>"+L().emptyT+"</b><p>"+L().emptyD+'</p><button type="button" id="exEmptyClear">'+L().emptyBtn+"</button>";
+  const b=$("#exEmptyClear");if(b)b.addEventListener("click",()=>{input.value="";input.dispatchEvent(new Event("input",{bubbles:true}));input.focus()});
+ };
+ clear.addEventListener("click",()=>{input.value="";input.dispatchEvent(new Event("input",{bubbles:true}));input.focus();paint()});
+ input.addEventListener("input",()=>setTimeout(paint,30));
+ new MutationObserver(()=>setTimeout(paint,30)).observe(card,{attributes:true,subtree:true,attributeFilter:["hidden"]});
+ paint();
+}
+function collapsible(){
+ $$(".home-group").forEach((g,i)=>{
+  if(g.dataset.exCollapse)return;const h=g.querySelector("h3");if(!h)return;
+  g.dataset.exCollapse="1";
+  const btn=document.createElement("button");btn.type="button";btn.className="ex-group-head";
+  btn.setAttribute("aria-expanded","true");btn.setAttribute("aria-label",L().collapse);
+  h.parentNode.insertBefore(btn,h);btn.appendChild(h);
+  const chev=document.createElement("span");chev.className="ex-chev";chev.setAttribute("aria-hidden","true");chev.textContent="⌄";btn.appendChild(chev);
+  btn.addEventListener("click",()=>{const c=g.classList.toggle("ex-collapsed");btn.setAttribute("aria-expanded",String(!c))});
+ });
+}
+function guideInfo(){
+ const pg=document.querySelector('[data-page="guide"] .tool-page-card');if(!pg)return;
+ let box=pg.querySelector("[data-global-info]");
+ if(!box){box=document.createElement("div");box.dataset.globalInfo="1";pg.appendChild(box)}
+ const lang=ar()?"ar":"en";
+ if(box.dataset.lang!==lang){box.dataset.lang=lang;box.innerHTML="<h3>"+L().guideT+"</h3><p>"+L().guideD+"</p>"}
+}
+function run(){quick();searchTools();collapsible();guideInfo()}
+run();setInterval(run,1200);
+addEventListener("hashchange",()=>setTimeout(run,80));
+const langBtn=$("#lang");if(langBtn)langBtn.addEventListener("click",()=>setTimeout(run,200));
+window.__exusGlobal={version:"4.2.0"};
 })();
 </script>
 </body>
