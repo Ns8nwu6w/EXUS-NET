@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 3.9.0.
+بفحصها. الإصدار 4.0.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 3.9.0.
+private networks. Version 4.0.0.
 
 ## Live web version / نسخة الويب
 
@@ -595,7 +595,18 @@ tool's terms and consent still apply after unlocking.
 
 ## Changelog
 
-- 3.9.0 — Official Discord gift unlocks every tool: a gift to راقي
+- 4.0.0 — Local account on this device (`#/account`): account ID and a
+  hidden BIP39-style 12-word recovery phrase (128-bit entropy + checksum)
+  revealed only after tap, confirmation and PIN, auto-hidden after 30s;
+  6-digit PIN stored only as PBKDF2-HMAC-SHA256 (600,000 iterations,
+  random salt) with exponential lockout after 5 wrong tries; phrase stored
+  only AES-256-GCM-wrapped under a PIN-derived key, never in plain text;
+  encrypted backup export/import and phrase restore. No account server,
+  no sync. Full security audit: CSP/referrer meta, profile import and
+  photo validation, coin-state validation, service worker no longer
+  caches version.json.
+
+- 4.0.0 — Official Discord gift unlocks every tool: a gift to راقي
   worth about 100 SAR or 49 USD, manually confirmed by the team,
   grants the Discord role for owning every tool and unlocks every
   site tool. No automatic payment or payment gateway on the site;

@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#050505">
 <meta name="description" content="NEXUS-NET: 62 أداة عربية للشبكات الخاصة والصورة وموقعها والخصوصية والحسابات والتشفير واختبار أنظمتك، محلية في متصفحك قدر الإمكان وبشروط واضحة.">
 <meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: wss:; worker-src 'self' blob: https://cdn.jsdelivr.net; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="canonical" href="https://ns8nwu6w.github.io/EXUS-NET/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXUS-NET">
@@ -932,7 +934,7 @@ input[type=checkbox]{accent-color:#fff}
 <section class="card" id="sec-about">
 <h3 id="about">عن المشروع</h3>
 <p>NEXUS-NET — Network Discovery &amp; Diagnostics</p>
-<p>Version 3.9.0 · Signature: SHA-256</p>
+<p>Version 4.0.0 · Signature: SHA-256</p>
 <p><a href="https://github.com/Ns8nwu6w/EXUS-NET">GitHub repository</a></p>
 </section>
 </main>
@@ -3731,7 +3733,7 @@ async function runNtWayback(){
    if(closest&&closest.available){
     const ts=closest.timestamp||"";
     const date=ts.slice(0,4)+"-"+ts.slice(4,6)+"-"+ts.slice(6,8);
-    out.innerHTML=`<p class="warn">${english?"The full archive index failed or timed out, so this is only the closest snapshot, not the full history. Try again later for the full list.":"فشل فهرس الأرشيف الكامل أو انتهت مهلته، فهذه أقرب لقطة فقط لا التاريخ الكامل. حاول لاحقًا للقائمة الكاملة."}</p><div class="rows"><div class="row"><span class="key">${esc(date)}</span><span class="value">${esc(target)} — <a href="${esc(closest.url)}" target="_blank" rel="noopener noreferrer">${english?"closest snapshot":"أقرب لقطة"}</a></span></div></div>`;
+    out.innerHTML=`<p class="warn">${english?"The full archive index failed or timed out, so this is only the closest snapshot, not the full history. Try again later for the full list.":"فشل فهرس الأرشيف الكامل أو انتهت مهلته، فهذه أقرب لقطة فقط لا التاريخ الكامل. حاول لاحقًا للقائمة الكاملة."}</p><div class="rows"><div class="row"><span class="key">${esc(date)}</span><span class="value">${esc(target)} — <a href="${esc(/^https:\/\//i.test(closest.url||"")?closest.url:"#")}" target="_blank" rel="noopener noreferrer">${english?"closest snapshot":"أقرب لقطة"}</a></span></div></div>`;
     return;
    }
    throw new Error("http "+res.status);
@@ -4280,7 +4282,7 @@ async function runPtGrade(){
   +ptRows(res.rows)
   +(res.failures.length?`<p class="warn">${english?"One service failed; showing the other result honestly.":"فشلت خدمة واحدة، وتظهر نتيجة الأخرى بصدق."}</p>`
     +ptRows(res.failures.map(f=>[english?"Failure reason":"سبب الفشل",f])):"")
-  +(res.detailsUrl?`<p><a href="${esc(res.detailsUrl)}" target="_blank" rel="noopener noreferrer">${english?"Full Mozilla Observatory details":"تفاصيل Mozilla Observatory الكاملة"}</a></p>`:"")
+  +(res.detailsUrl?`<p><a href="${esc(/^https:\/\//i.test(res.detailsUrl||"")?res.detailsUrl:"#")}" target="_blank" rel="noopener noreferrer">${english?"Full Mozilla Observatory details":"تفاصيل Mozilla Observatory الكاملة"}</a></p>`:"")
   +`<p><small>${english?"Mozilla grades the host; HackerTarget fetched the home-page headers and details were scored locally. Certificate and cookies in full are CLI-only.":"موزيلا تدرّج المضيف، وHackerTarget جلب ترويسات الصفحة الرئيسة وحُسبت التفاصيل محليًا. الشهادة والكوكيز كاملة في سطر الأوامر فقط."}</small></p>`;
 }
 /* 4) subdomain takeover alert via DoH */
@@ -5047,7 +5049,7 @@ function findEl(finder){
 function titleOf(el){const h=el.querySelector("h2,h3,h4");return h?h.textContent.replace(/^\s*\d+\)\s*/,"").trim():""}
 const catById={};CATS.forEach(c=>catById[c.id]=c);
 const tools=TOOLS.map(t=>{const el=findEl(t[2]);return{slug:t[0],cat:t[1],el:el,arD:t[3],enD:t[4],kw:t[5]}});
-const toolBySlug={};tools.forEach(t=>toolBySlug[t.slug]=t);
+const toolBySlug=Object.create(null);tools.forEach(t=>toolBySlug[t.slug]=t);
 
 /* pages */
 const pages={};
@@ -5558,7 +5560,7 @@ function renderExtraPages(){
   el.querySelector("small").textContent=new Date(h.time).toLocaleString(ar?"ar":"en");
   const pre=el.querySelector("pre");if(pre)pre.textContent=h.text});
  $("#exClearHist").addEventListener("click",()=>{store.del("exus-history");renderExtraPages();toast(L().cleared)});
- $("#exClearAll").addEventListener("click",()=>{["exus-history","exus-fav","exus-recent","exus-prefs"].forEach(k=>store.del(k));
+ $("#exClearAll").addEventListener("click",()=>{["exus-history","exus-fav","exus-recent","exus-prefs","exus-coins-v1","exus-profile","exus-notes","exus-account-v1","exus-status-checked","exus-mode"].forEach(k=>store.del(k));
   favs=[];recent=[];Object.assign(prefs,{fs:1,compact:false,motion:false,history:false});applyPrefs();
   syncStars();renderHomeLists();renderExtraPages();toast(L().cleared)});
  termsPage.innerHTML=pageShell(L().terms,ar?
@@ -5628,7 +5630,7 @@ addEventListener("hashchange",()=>setTimeout(exRoute,0));
 exRoute();
 /* PWA service worker (idea 13) */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=3.8.0").catch(()=>{})});
+ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=4.0.0").catch(()=>{})});
 }
 })();
 </script>
@@ -5977,7 +5979,7 @@ input::placeholder,textarea::placeholder{color:#a8a8a8}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VERSION="3.9.0",UPDATED="2027-01-01";
+const VERSION="4.0.0",UPDATED="2027-01-01";
 const REPO="https://github.com/Ns8nwu6w/EXUS-NET";
 const ar=()=>!english;
 const T={
@@ -6042,6 +6044,8 @@ function shell(title,body){
   '<div class="tool-page-card"><h2>'+title+"</h2>"+body+"</div>";
 }
 const CHANGELOG=[
+ ["4.0.0","2027-01-01","حساب محلي في جهازك: معرف وعبارة استرداد من 12 كلمة مخفية لا تظهر إلا بضغطك وتأكيدك ورمزك، ورمز تحقق من 6 أرقام محفوظ بتجزئة بطيئة وملح عشوائي وقفل بعد المحاولات الخاطئة، ونسخة احتياطية مشفرة واسترداد بالعبارة. لا خادم حسابات ولا مزامنة. وتدقيق أمني شامل أصلح استيراد الملف الشخصي وصورة الملف وتلاعب حالة العملات وسياسة محتوى المتصفح وكاش عامل الخدمة.",
+  "Local account on your device: an ID and a hidden 12-word recovery phrase shown only after your tap, confirmation and PIN, a 6-digit PIN stored with slow hashing, a random salt and lockout after wrong tries, an encrypted backup and phrase restore. No account server and no sync. A full security audit also fixed profile import, profile photo handling, coin-state tampering, browser content policy and service-worker caching."],
  ["3.9.0","2027-01-01","هدية رسمية تفتح كل الأدوات: من يرسل هدية رسمية في Discord إلى راقي بقيمة تقارب 100 ريال أو 49 دولارًا، وبعد تحقق الإدارة يدويًا من وصولها، يحصل على دور «مالك كل الأدوات» في Discord وفتح كل أدوات الموقع. لا دفع تلقائي ولا بوابة دفع في الموقع، والهدية لا تُسترد بعد قبولها وفتح الأدوات إلا بحسب قواعد Discord، ولا ترسل كلمة مرور أو توكن أبدًا.",
   "Official gift unlocks every tool: send an official Discord gift to راقي worth about 100 SAR or 49 USD, and after the team manually confirms it arrived, you receive the Discord role for owning every tool and every site tool is unlocked. No automatic payment and no payment gateway on the site; a gift is not refundable after acceptance and unlocking except under Discord's own rules, and never send a password or token."],
  ["3.8.0","2027-01-01","عملات EXUS: ست أدوات مجانية و56 أداة تنفتح بعملات لعبة محلية بأسعار 100 و300 و700 وفتح الكل 5000، مع متجر وبنك ومهام يومية ضد السبام وربط سيرفر Discord للمهام والتروفيات. لا مال حقيقي، والرصيد في جهازك، وشروط كل أداة تبقى كما هي بعد فتحها.",
@@ -6503,7 +6507,7 @@ function renderProfile(){
   '</a><span aria-hidden="true">/</span><span aria-current="page">'+L().profile+"</span></nav></div>"+
   '<div class="tool-page-card"><h2>'+L().profile+"</h2>"+
   '<div class="pf-head"><div class="pf-avatar" id="pfAvatar">'+
-   (profile.photo?'<img alt="" src="'+profile.photo+'">':esc(profile.symbol||"★"))+"</div>"+
+   (profile.photo?'<img alt="" src="'+esc(profile.photo)+'">':esc(profile.symbol||"★"))+"</div>"+
    "<div><b>"+esc(profile.name||L().profile)+"</b><p>"+L().honest+"</p></div></div>"+
   "<p>"+L().dbNote+"</p>"+
   '<label for="pfName">'+L().name+'</label><input id="pfName" type="text" maxlength="60" autocomplete="off" value="'+esc(profile.name)+'">'+
@@ -6581,19 +6585,19 @@ function renderProfile(){
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
  });
  $("#pfImport").addEventListener("change",async e=>{
-  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const f=e.target.files&&e.target.files[0];if(!f||f.size>1048576)return;
   try{
    const data=JSON.parse(await f.text());
    if(!data||data.kind!=="local-profile")throw new Error("bad");
    profile=Object.assign({name:"",symbol:"★",photo:""},data.profile||{});
-   if(profile.photo&&String(profile.photo).indexOf("data:image/")!==0)profile.photo="";
+   profile.name=String(profile.name||"").slice(0,60);profile.symbol=SYMBOLS.includes(profile.symbol)?profile.symbol:"★";if(!profile.photo||!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(String(profile.photo))||String(profile.photo).length>400000)profile.photo="";
    await saveProfile();
    notes=Array.isArray(data.notes)?data.notes.filter(n=>n&&n.text)
-     .map(n=>({text:String(n.text).slice(0,4000),created:n.created||new Date().toISOString()})):[];
+     .slice(0,500).map(n=>({text:String(n.text).slice(0,4000),created:String(n.created||new Date().toISOString()).slice(0,40)})):[];
    if(db){await db.notes.clear();if(notes.length)await db.notes.bulkAdd(notes);
     notes=await db.notes.orderBy("created").reverse().toArray();}
    else lsSet("exus-notes",notes);
-   for(const k of LS_KEYS){if(data[k]!==undefined&&data[k]!==null)lsSet(k,data[k]);}
+   for(const k of LS_KEYS){const v=data[k];if(v===undefined||v===null)continue;if(k==="exus-fav"||k==="exus-recent"){if(Array.isArray(v))lsSet(k,v.filter(x=>typeof x==="string"&&/^[a-z0-9-]{1,64}$/.test(x)).slice(0,200));}else if(k==="exus-history"){if(Array.isArray(v))lsSet(k,v.filter(h=>h&&typeof h==="object").map(h=>({slug:/^[a-z0-9-]{1,64}$/.test(h.slug||"")?h.slug:"",time:String(h.time||"").slice(0,40),text:String(h.text||"").slice(0,2000)})).slice(0,200));}else if(typeof v==="object"&&!Array.isArray(v))lsSet(k,v);else if(typeof v==="string"&&v.length<100)lsSet(k,v);}
    lastSync="";await syncToDb();
    renderProfile();buildIndex();msg(L().imported);
   }catch(err){msg(L().badFile)}
@@ -6962,12 +6966,12 @@ const T={
 const L=()=>ar()?T.ar:T.en;
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let state={coins:150,owned:[],all:false,welcome:true,day:today(),daily:false,visits:[],uses:[],read:false,fav:false};
-try{const raw=localStorage.getItem("exus-coins-v1");if(raw)state=Object.assign(state,JSON.parse(raw));}catch(e){}
+try{const raw=localStorage.getItem("exus-coins-v1");if(raw){const p=JSON.parse(raw);if(p&&typeof p==="object"){state.coins=Math.max(0,Math.min(1000000,Math.floor(Number(p.coins)||0)));state.owned=Array.isArray(p.owned)?p.owned.filter(x=>typeof x==="string"&&/^[a-z0-9-]{1,64}$/.test(x)).slice(0,62):[];state.all=p.all===true;state.welcome=p.welcome===true;state.day=typeof p.day==="string"?p.day:today();state.daily=p.daily===true;state.visits=Array.isArray(p.visits)?p.visits.filter(x=>FREE.includes(x)).slice(0,3):[];state.uses=Array.isArray(p.uses)?p.uses.filter(x=>FREE.includes(x)).slice(0,3):[];state.read=p.read===true;state.fav=p.fav===true;}}}catch(e){}
 if(state.day!==today()){state.day=today();state.daily=false;state.visits=[];state.uses=[];state.read=false;state.fav=false;}
 let db=null;
 try{if(window.Dexie){db=new Dexie("exus-profile");db.version(1).stores({kv:"key",notes:"++id,created",history:"++id,time,slug"});}}catch(e){db=null}
 async function loadDb(){if(!db)return;try{const row=await db.kv.get("exus-coins-v1");
- if(row&&row.value&&!localStorage.getItem("exus-coins-v1")){state=Object.assign(state,row.value);
+ if(row&&row.value&&typeof row.value==="object"&&!localStorage.getItem("exus-coins-v1")){const q=row.value;state.coins=Math.max(0,Math.min(1000000,Math.floor(Number(q.coins)||0)));state.owned=Array.isArray(q.owned)?q.owned.filter(x=>typeof x==="string"&&/^[a-z0-9-]{1,64}$/.test(x)).slice(0,62):[];state.all=q.all===true;state.welcome=q.welcome===true;state.day=typeof q.day==="string"?q.day:today();state.daily=q.daily===true;state.visits=Array.isArray(q.visits)?q.visits.filter(x=>FREE.includes(x)).slice(0,3):[];state.uses=Array.isArray(q.uses)?q.uses.filter(x=>FREE.includes(x)).slice(0,3):[];state.read=q.read===true;state.fav=q.fav===true;
   if(state.day!==today()){state.day=today();state.daily=false;state.visits=[];state.uses=[];state.read=false;state.fav=false;}
   save(false);renderAll();}}catch(e){}}
 function save(sync=true){try{localStorage.setItem("exus-coins-v1",JSON.stringify(state));}catch(e){}
@@ -7094,6 +7098,259 @@ setInterval(ensureInfoSections,1500);
 renderAll();route();loadDb();
 if(state.welcome){state.welcome=false;save();setTimeout(()=>toast(L().welcome),700);}
 window.__exusCoins={state:()=>state,priceOf:priceOf,free:FREE.slice(),slugs:slugs.slice(),buy:buy,buyAll:buyAll,claimDaily:claimDaily};
+})();
+</script>
+
+<!-- ===== 4.0.0 local account: 12-word recovery phrase + 6-digit PIN.
+     Static site, no account server: everything stays on this device.
+     Phrase is never stored in plain text; it is wrapped with AES-256-GCM
+     under a PBKDF2-HMAC-SHA256 key derived from the PIN. ===== -->
+<style>
+.acct-box{border:1px solid #3a3a3a;border-radius:16px;padding:18px;margin:16px 0;background:#080808}
+.acct-phrase{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.acct-word{border:1px solid #3a3a3a;border-radius:12px;padding:12px;background:#000;color:#fff;font-weight:700;direction:ltr;text-align:left}
+.acct-word small{color:#aaa;margin-inline-end:8px}
+.acct-hidden{filter:blur(8px);user-select:none}
+.acct-pin{letter-spacing:.35em;text-align:center;font-size:22px;direction:ltr}
+.acct-id{direction:ltr;unicode-bidi:isolate;font-weight:800}
+</style>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ar=()=>!english;
+const WORDS="abandon ability able about above absent absorb abstract absurd abuse access accident account accuse achieve acid acoustic acquire across act action actor actress actual adapt add addict address adjust admit adult advance advice aerobic affair afford afraid again age agent agree ahead aim air airport aisle alarm album alcohol alert alien all alley allow almost alone alpha already also alter always amateur amazing among amount amused analyst anchor ancient anger angle angry animal ankle announce annual another answer antenna antique anxiety any apart apology appear apple approve april arch arctic area arena argue arm armed armor army around arrange arrest arrive arrow art artefact artist artwork ask aspect assault asset assist assume asthma athlete atom attack attend attitude attract auction audit august aunt author auto autumn average avocado avoid awake aware away awesome awful awkward axis baby bachelor bacon badge bag balance balcony ball bamboo banana banner bar barely bargain barrel base basic basket battle beach bean beauty because become beef before begin behave behind believe below belt bench benefit best betray better between beyond bicycle bid bike bind biology bird birth bitter black blade blame blanket blast bleak bless blind blood blossom blouse blue blur blush board boat body boil bomb bone bonus book boost border boring borrow boss bottom bounce box boy bracket brain brand brass brave bread breeze brick bridge brief bright bring brisk broccoli broken bronze broom brother brown brush bubble buddy budget buffalo build bulb bulk bullet bundle bunker burden burger burst bus business busy butter buyer buzz cabbage cabin cable cactus cage cake call calm camera camp can canal cancel candy cannon canoe canvas canyon capable capital captain car carbon card cargo carpet carry cart case cash casino castle casual cat catalog catch category cattle caught cause caution cave ceiling celery cement census century cereal certain chair chalk champion change chaos chapter charge chase chat cheap check cheese chef cherry chest chicken chief child chimney choice choose chronic chuckle chunk churn cigar cinnamon circle citizen city civil claim clap clarify claw clay clean clerk clever click client cliff climb clinic clip clock clog close cloth cloud clown club clump cluster clutch coach coast coconut code coffee coil coin collect color column combine come comfort comic common company concert conduct confirm congress connect consider control convince cook cool copper copy coral core corn correct cost cotton couch country couple course cousin cover coyote crack cradle craft cram crane crash crater crawl crazy cream credit creek crew cricket crime crisp critic crop cross crouch crowd crucial cruel cruise crumble crunch crush cry crystal cube culture cup cupboard curious current curtain curve cushion custom cute cycle dad damage damp dance danger daring dash daughter dawn day deal debate debris decade december decide decline decorate decrease deer defense define defy degree delay deliver demand demise denial dentist deny depart depend deposit depth deputy derive describe desert design desk despair destroy detail detect develop device devote diagram dial diamond diary dice diesel diet differ digital dignity dilemma dinner dinosaur direct dirt disagree discover disease dish dismiss disorder display distance divert divide divorce dizzy doctor document dog doll dolphin domain donate donkey donor door dose double dove draft dragon drama drastic draw dream dress drift drill drink drip drive drop drum dry duck dumb dune during dust dutch duty dwarf dynamic eager eagle early earn earth easily east easy echo ecology economy edge edit educate effort egg eight either elbow elder electric elegant element elephant elevator elite else embark embody embrace emerge emotion employ empower empty enable enact end endless endorse enemy energy enforce engage engine enhance enjoy enlist enough enrich enroll ensure enter entire entry envelope episode equal equip era erase erode erosion error erupt escape essay essence estate eternal ethics evidence evil evoke evolve exact example excess exchange excite exclude excuse execute exercise exhaust exhibit exile exist exit exotic expand expect expire explain expose express extend extra eye eyebrow fabric face faculty fade faint faith fall false fame family famous fan fancy fantasy farm fashion fat fatal father fatigue fault favorite feature february federal fee feed feel female fence festival fetch fever few fiber fiction field figure file film filter final find fine finger finish fire firm first fiscal fish fit fitness fix flag flame flash flat flavor flee flight flip float flock floor flower fluid flush fly foam focus fog foil fold follow food foot force forest forget fork fortune forum forward fossil foster found fox fragile frame frequent fresh friend fringe frog front frost frown frozen fruit fuel fun funny furnace fury future gadget gain galaxy gallery game gap garage garbage garden garlic garment gas gasp gate gather gauge gaze general genius genre gentle genuine gesture ghost giant gift giggle ginger giraffe girl give glad glance glare glass glide glimpse globe gloom glory glove glow glue goat goddess gold good goose gorilla gospel gossip govern gown grab grace grain grant grape grass gravity great green grid grief grit grocery group grow grunt guard guess guide guilt guitar gun gym habit hair half hammer hamster hand happy harbor hard harsh harvest hat have hawk hazard head health heart heavy hedgehog height hello helmet help hen hero hidden high hill hint hip hire history hobby hockey hold hole holiday hollow home honey hood hope horn horror horse hospital host hotel hour hover hub huge human humble humor hundred hungry hunt hurdle hurry hurt husband hybrid ice icon idea identify idle ignore ill illegal illness image imitate immense immune impact impose improve impulse inch include income increase index indicate indoor industry infant inflict inform inhale inherit initial inject injury inmate inner innocent input inquiry insane insect inside inspire install intact interest into invest invite involve iron island isolate issue item ivory jacket jaguar jar jazz jealous jeans jelly jewel job join joke journey joy judge juice jump jungle junior junk just kangaroo keen keep ketchup key kick kid kidney kind kingdom kiss kit kitchen kite kitten kiwi knee knife knock know lab label labor ladder lady lake lamp language laptop large later latin laugh laundry lava law lawn lawsuit layer lazy leader leaf learn leave lecture left leg legal legend leisure lemon lend length lens leopard lesson letter level liar liberty library license life lift light like limb limit link lion liquid list little live lizard load loan lobster local lock logic lonely long loop lottery loud lounge love loyal lucky luggage lumber lunar lunch luxury lyrics machine mad magic magnet maid mail main major make mammal man manage mandate mango mansion manual maple marble march margin marine market marriage mask mass master match material math matrix matter maximum maze meadow mean measure meat mechanic medal media melody melt member memory mention menu mercy merge merit merry mesh message metal method middle midnight milk million mimic mind minimum minor minute miracle mirror misery miss mistake mix mixed mixture mobile model modify mom moment monitor monkey monster month moon moral more morning mosquito mother motion motor mountain mouse move movie much muffin mule multiply muscle museum mushroom music must mutual myself mystery myth naive name napkin narrow nasty nation nature near neck need negative neglect neither nephew nerve nest net network neutral never news next nice night noble noise nominee noodle normal north nose notable note nothing notice novel now nuclear number nurse nut oak obey object oblige obscure observe obtain obvious occur ocean october odor off offer office often oil okay old olive olympic omit once one onion online only open opera opinion oppose option orange orbit orchard order ordinary organ orient original orphan ostrich other outdoor outer output outside oval oven over own owner oxygen oyster ozone pact paddle page pair palace palm panda panel panic panther paper parade parent park parrot party pass patch path patient patrol pattern pause pave payment peace peanut pear peasant pelican pen penalty pencil people pepper perfect permit person pet phone photo phrase physical piano picnic picture piece pig pigeon pill pilot pink pioneer pipe pistol pitch pizza place planet plastic plate play please pledge pluck plug plunge poem poet point polar pole police pond pony pool popular portion position possible post potato pottery poverty powder power practice praise predict prefer prepare present pretty prevent price pride primary print priority prison private prize problem process produce profit program project promote proof property prosper protect proud provide public pudding pull pulp pulse pumpkin punch pupil puppy purchase purity purpose purse push put puzzle pyramid quality quantum quarter question quick quit quiz quote rabbit raccoon race rack radar radio rail rain raise rally ramp ranch random range rapid rare rate rather raven raw razor ready real reason rebel rebuild recall receive recipe record recycle reduce reflect reform refuse region regret regular reject relax release relief rely remain remember remind remove render renew rent reopen repair repeat replace report require rescue resemble resist resource response result retire retreat return reunion reveal review reward rhythm rib ribbon rice rich ride ridge rifle right rigid ring riot ripple risk ritual rival river road roast robot robust rocket romance roof rookie room rose rotate rough round route royal rubber rude rug rule run runway rural sad saddle sadness safe sail salad salmon salon salt salute same sample sand satisfy satoshi sauce sausage save say scale scan scare scatter scene scheme school science scissors scorpion scout scrap screen script scrub sea search season seat second secret section security seed seek segment select sell seminar senior sense sentence series service session settle setup seven shadow shaft shallow share shed shell sheriff shield shift shine ship shiver shock shoe shoot shop short shoulder shove shrimp shrug shuffle shy sibling sick side siege sight sign silent silk silly silver similar simple since sing siren sister situate six size skate sketch ski skill skin skirt skull slab slam sleep slender slice slide slight slim slogan slot slow slush small smart smile smoke smooth snack snake snap sniff snow soap soccer social sock soda soft solar soldier solid solution solve someone song soon sorry sort soul sound soup source south space spare spatial spawn speak special speed spell spend sphere spice spider spike spin spirit split spoil sponsor spoon sport spot spray spread spring spy square squeeze squirrel stable stadium staff stage stairs stamp stand start state stay steak steel stem step stereo stick still sting stock stomach stone stool story stove strategy street strike strong struggle student stuff stumble style subject submit subway success such sudden suffer sugar suggest suit summer sun sunny sunset super supply supreme sure surface surge surprise surround survey suspect sustain swallow swamp swap swarm swear sweet swift swim swing switch sword symbol symptom syrup system table tackle tag tail talent talk tank tape target task taste tattoo taxi teach team tell ten tenant tennis tent term test text thank that theme then theory there they thing this thought three thrive throw thumb thunder ticket tide tiger tilt timber time tiny tip tired tissue title toast tobacco today toddler toe together toilet token tomato tomorrow tone tongue tonight tool tooth top topic topple torch tornado tortoise toss total tourist toward tower town toy track trade traffic tragic train transfer trap trash travel tray treat tree trend trial tribe trick trigger trim trip trophy trouble truck true truly trumpet trust truth try tube tuition tumble tuna tunnel turkey turn turtle twelve twenty twice twin twist two type typical ugly umbrella unable unaware uncle uncover under undo unfair unfold unhappy uniform unique unit universe unknown unlock until unusual unveil update upgrade uphold upon upper upset urban urge usage use used useful useless usual utility vacant vacuum vague valid valley valve van vanish vapor various vast vault vehicle velvet vendor venture venue verb verify version very vessel veteran viable vibrant vicious victory video view village vintage violin virtual virus visa visit visual vital vivid vocal voice void volcano volume vote voyage wage wagon wait walk wall walnut want warfare warm warrior wash wasp waste water wave way wealth weapon wear weasel weather web wedding weekend weird welcome west wet whale what wheat wheel when where whip whisper wide width wife wild will win window wine wing wink winner winter wire wisdom wise wish witness wolf woman wonder wood wool word work world worry worth wrap wreck wrestle wrist write wrong yard year yellow you young youth zebra zero zone zoo".split(" ");
+const KEY="exus-account-v1";
+const ITER=600000;
+let session=null,sessionTimer=null,revealTimer=null;
+const T={
+ ar:{title:"حسابي في هذا الجهاز",honest:"هذا حساب محلي في جهازك فقط. الموقع ثابت ولا يوجد خادم حسابات، فلا مزامنة ولا دخول من جهاز آخر إلا إذا كتبت عبارة الاسترداد بنفسك هناك. عبارة 12 كلمة هي مفتاح حسابك: من يملكها يملك الحساب، فلا ترسلها لأحد ولا تصورها.",create:"إنشاء حساب محلي",name:"اسم يظهر لك (اختياري)",pin:"رمز التحقق من 6 أرقام",pin2:"أعد كتابة الرمز",gen:"ولّد عبارة الاسترداد",show:"إظهار العبارة",hide:"إخفاء العبارة",saved:"كتبت العبارة في مكان آمن خارج الجهاز",finish:"إنشاء الحساب وحفظه مشفرًا",unlock:"فتح الحساب",lock:"قفل الحساب",locked:"الحساب مقفل. أدخل رمزك من 6 أرقام.",open:"الحساب مفتوح في هذه الجلسة فقط، وينقفل تلقائيًا بعد 5 دقائق.",id:"معرف الحساب",reveal:"إظهار عبارة 12 كلمة",revealAsk:"ستظهر عبارة الاسترداد على شاشتك 30 ثانية. تأكد أن لا أحد ينظر أو يصور. هل تتابع؟",enterPin:"أدخل رمزك للتأكد",export:"تصدير نسخة مشفرة",import:"استيراد نسخة مشفرة",restore:"استرداد بعبارة 12 كلمة",phrase:"عبارة الاسترداد (12 كلمة إنجليزية)",newPin:"رمز جديد من 6 أرقام",restoreBtn:"استرداد الحساب في هذا الجهاز",changePin:"تغيير الرمز",oldPin:"الرمز الحالي",del:"حذف الحساب من هذا الجهاز",delAsk:"سيُحذف الحساب المحلي نهائيًا من هذا الجهاز. بلا عبارة الاسترداد لا يمكن إرجاعه. هل تتابع؟",badPin:"الرمز غير صحيح.",badPhrase:"العبارة غير صحيحة أو ناقصة. راجع الكلمات وترتيبها.",pinRule:"الرمز 6 أرقام فقط، ولا تختر 123456 أو رقمًا مكررًا.",mismatch:"الرمزان غير متطابقين.",needSaved:"علّم أنك كتبت العبارة في مكان آمن أولًا.",created:"أُنشئ حسابك المحلي وحُفظ مشفرًا في هذا الجهاز.",wait:"محاولات كثيرة خاطئة. انتظر",sec:"ثانية ثم حاول.",weak:"تنبيه صادق: رمز 6 أرقام وحده ضعيف لو وصل أحد إلى بيانات جهازك، لذلك نحفظه بتجزئة بطيئة وملح عشوائي ونقفل بعد المحاولات الخاطئة، لكن حماية جوالك نفسه تبقى الأساس.",backupNote:"النسخة المصدرة مشفرة برمزك. احفظها مع العبارة في مكان آمن، ولا ترسلها لأحد.",imported:"استُورد الحساب في هذا الجهاز.",deleted:"حُذف الحساب من هذا الجهاز.",changed:"تغيّر الرمز.",exists:"يوجد حساب محلي في هذا الجهاز. افتحه برمزك، أو احذفه أولًا إن أردت إنشاء غيره.",noAcct:"لا حساب محلي بعد في هذا الجهاز."},
+ en:{title:"My account on this device",honest:"This is a local account on your device only. The site is static with no account server, so there is no sync and no sign-in from another device unless you type the recovery phrase there yourself. The 12 words are your account key: whoever has them owns the account, so never send or photograph them.",create:"Create a local account",name:"Display name (optional)",pin:"6-digit PIN",pin2:"Type the PIN again",gen:"Generate recovery phrase",show:"Show phrase",hide:"Hide phrase",saved:"I wrote the phrase somewhere safe off this device",finish:"Create account and store it encrypted",unlock:"Unlock account",lock:"Lock account",locked:"Account locked. Enter your 6-digit PIN.",open:"Account is open for this session only and locks itself after 5 minutes.",id:"Account ID",reveal:"Show the 12 words",revealAsk:"Your recovery phrase will show for 30 seconds. Make sure nobody is watching or filming. Continue?",enterPin:"Enter your PIN to confirm",export:"Export encrypted backup",import:"Import encrypted backup",restore:"Restore with 12 words",phrase:"Recovery phrase (12 English words)",newPin:"New 6-digit PIN",restoreBtn:"Restore account on this device",changePin:"Change PIN",oldPin:"Current PIN",del:"Delete account from this device",delAsk:"The local account will be permanently deleted from this device. Without the recovery phrase it cannot come back. Continue?",badPin:"Wrong PIN.",badPhrase:"That phrase is wrong or incomplete. Check the words and their order.",pinRule:"PIN is exactly 6 digits; do not pick 123456 or a repeated digit.",mismatch:"The two PINs do not match.",needSaved:"First confirm you wrote the phrase somewhere safe.",created:"Your local account was created and stored encrypted on this device.",wait:"Too many wrong tries. Wait",sec:"seconds, then try again.",weak:"Honest warning: a 6-digit PIN alone is weak if someone reaches your device data, so it is stored with slow hashing and a random salt and locked after wrong tries, but protecting your phone itself remains the foundation.",backupNote:"The exported backup is encrypted with your PIN. Keep it with the phrase somewhere safe and send it to nobody.",imported:"Account imported on this device.",deleted:"Account deleted from this device.",changed:"PIN changed.",exists:"A local account already exists on this device. Unlock it with your PIN, or delete it first to create another.",noAcct:"No local account on this device yet."}};
+const L=()=>ar()?T.ar:T.en;
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||"null");return a&&a.v===1?a:null}catch(e){return null}}
+function store(a){localStorage.setItem(KEY,JSON.stringify(a))}
+async function sha(bytes){return new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))}
+async function derive(pin,salt,usage){
+ const base=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveBits","deriveKey"]);
+ if(usage==="bits")return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:ITER,hash:"SHA-256"},base,256));
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+function eq(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a[i]^b[i];return d===0}
+async function makePhrase(){
+ const entropy=crypto.getRandomValues(new Uint8Array(16));
+ const hash=await sha(entropy);
+ let bits="";entropy.forEach(x=>bits+=x.toString(2).padStart(8,"0"));
+ bits+=hash[0].toString(2).padStart(8,"0").slice(0,4);
+ const words=[];for(let i=0;i<12;i++)words.push(WORDS[parseInt(bits.slice(i*11,i*11+11),2)]);
+ return words.join(" ");
+}
+async function validPhrase(phrase){
+ const words=phrase.trim().toLowerCase().split(/\s+/);
+ if(words.length!==12)return false;
+ let bits="";for(const w of words){const i=WORDS.indexOf(w);if(i<0)return false;bits+=i.toString(2).padStart(11,"0")}
+ const entropy=new Uint8Array(16);
+ for(let i=0;i<16;i++)entropy[i]=parseInt(bits.slice(i*8,i*8+8),2);
+ const hash=await sha(entropy);
+ return bits.slice(128)===hash[0].toString(2).padStart(8,"0").slice(0,4);
+}
+async function accountId(phrase){
+ const h=await sha(enc.encode("EXUS-NET account:"+phrase.trim().toLowerCase()));
+ const hex=[...h.slice(0,6)].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();
+ return "EXUS-"+hex.slice(0,4)+"-"+hex.slice(4,8)+"-"+hex.slice(8,12);
+}
+function pinOk(pin){return /^\d{6}$/.test(pin)&&pin!=="123456"&&!/^(\d)\1{5}$/.test(pin)}
+async function buildAccount(name,phrase,pin){
+ const salt=crypto.getRandomValues(new Uint8Array(16));
+ const pinHash=await derive(pin,salt,"bits");
+ const wrapSalt=crypto.getRandomValues(new Uint8Array(16));
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const key=await derive(pin,wrapSalt,"key");
+ const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(phrase));
+ return {v:1,id:await accountId(phrase),name:String(name||"").slice(0,60),created:new Date().toISOString(),
+  salt:b64(salt),pinHash:b64(pinHash),wrapSalt:b64(wrapSalt),iv:b64(iv),cipher:b64(cipher),
+  fails:0,lockUntil:0,iter:ITER};
+}
+async function checkPin(acct,pin){
+ const now=Date.now();
+ if(acct.lockUntil&&now<acct.lockUntil)return {ok:false,wait:Math.ceil((acct.lockUntil-now)/1000)};
+ const hash=await derive(pin,unb64(acct.salt),"bits");
+ if(eq(hash,unb64(acct.pinHash))){acct.fails=0;acct.lockUntil=0;store(acct);return {ok:true}}
+ acct.fails=(acct.fails||0)+1;
+ if(acct.fails>=5){const mins=Math.min(60,Math.pow(2,acct.fails-5));acct.lockUntil=now+mins*60000;}
+ store(acct);
+ return {ok:false,wait:acct.lockUntil?Math.ceil((acct.lockUntil-now)/1000):0};
+}
+async function unwrap(acct,pin){
+ const key=await derive(pin,unb64(acct.wrapSalt),"key");
+ const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(acct.iv)},key,unb64(acct.cipher));
+ return dec.decode(plain);
+}
+function setSession(acct){session={id:acct.id,name:acct.name};clearTimeout(sessionTimer);
+ sessionTimer=setTimeout(()=>{session=null;render()},5*60000);}
+const page=document.createElement("div");page.className="page trust-page";page.dataset.page="account";page.hidden=true;
+document.querySelector("main").appendChild(page);
+let pendingPhrase="",phraseShown=false;
+function phraseHtml(phrase,shown){
+ return '<div class="acct-phrase" '+(shown?"":'aria-hidden="true"')+">"+phrase.split(" ").map((w,i)=>
+  '<div class="acct-word'+(shown?"":" acct-hidden")+'"><small>'+(i+1)+"</small>"+esc(shown?w:"••••••")+"</div>").join("")+"</div>";
+}
+function render(msg){
+ const acct=load(),l=L();
+ let body="<p>"+l.honest+"</p><p class=\"warn\">"+l.weak+"</p>";
+ if(!acct){
+  body+='<div class="acct-box"><h3>'+l.create+'</h3><p>'+l.noAcct+'</p>'+
+   '<label>'+l.name+'<input id="acName" maxlength="60" autocomplete="off"></label>'+
+   '<div class="ex-actions"><button type="button" id="acGen">'+l.gen+'</button></div><div id="acPhraseBox"></div>'+
+   '<label>'+l.pin+'<input id="acPin" class="acct-pin" inputmode="numeric" autocomplete="new-password" type="password" maxlength="6"></label>'+
+   '<label>'+l.pin2+'<input id="acPin2" class="acct-pin" inputmode="numeric" autocomplete="new-password" type="password" maxlength="6"></label>'+
+   '<label class="agree"><input type="checkbox" id="acSaved"><span>'+l.saved+'</span></label>'+
+   '<div class="ex-actions"><button type="button" id="acCreate">'+l.finish+'</button></div></div>'+
+   '<div class="acct-box"><h3>'+l.restore+'</h3><label>'+l.phrase+'<textarea id="acRestorePhrase" dir="ltr" autocomplete="off" spellcheck="false"></textarea></label>'+
+   '<label>'+l.newPin+'<input id="acRestorePin" class="acct-pin" inputmode="numeric" type="password" maxlength="6"></label>'+
+   '<div class="ex-actions"><button type="button" class="secondary" id="acRestore">'+l.restoreBtn+'</button></div>'+
+   '<label class="secondary" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border:1px solid #3a3a3a;border-radius:12px;cursor:pointer">'+l.import+'<input id="acImport" type="file" accept="application/json,.json" hidden></label><p><small>'+l.backupNote+'</small></p></div>';
+ }else if(!session){
+  body+='<div class="acct-box"><p>'+l.exists+'</p><p>'+l.id+': <span class="acct-id">'+esc(acct.id)+'</span></p>'+
+   (acct.name?"<p><b>"+esc(acct.name)+"</b></p>":"")+"<p>"+l.locked+"</p>"+
+   '<label>'+l.pin+'<input id="acUnlockPin" class="acct-pin" inputmode="numeric" autocomplete="current-password" type="password" maxlength="6"></label>'+
+   '<div class="ex-actions"><button type="button" id="acUnlock">'+l.unlock+'</button></div></div>';
+ }else{
+  body+='<div class="acct-box"><p class="ok">'+l.open+'</p><p>'+l.id+': <span class="acct-id">'+esc(acct.id)+'</span></p>'+
+   (acct.name?"<p><b>"+esc(acct.name)+"</b></p>":"")+
+   '<div id="acRevealBox"></div>'+
+   '<label>'+l.enterPin+'<input id="acRevealPin" class="acct-pin" inputmode="numeric" type="password" maxlength="6"></label>'+
+   '<div class="ex-actions"><button type="button" id="acReveal">'+l.reveal+'</button><button type="button" class="secondary" id="acLock">'+l.lock+'</button></div>'+
+   '<h3>'+l.changePin+'</h3><label>'+l.oldPin+'<input id="acOldPin" class="acct-pin" inputmode="numeric" type="password" maxlength="6"></label>'+
+   '<label>'+l.newPin+'<input id="acNewPin" class="acct-pin" inputmode="numeric" type="password" maxlength="6"></label>'+
+   '<div class="ex-actions"><button type="button" class="secondary" id="acChange">'+l.changePin+'</button></div>'+
+   '<div class="ex-actions"><button type="button" class="secondary" id="acExport">'+l.export+'</button></div><p><small>'+l.backupNote+'</small></p>'+
+   '<label>'+l.enterPin+'<input id="acDelPin" class="acct-pin" inputmode="numeric" type="password" maxlength="6"></label>'+
+   '<div class="ex-actions"><button type="button" class="secondary" id="acDelete">'+l.del+'</button></div></div>';
+ }
+ page.innerHTML='<div class="page-bar"><nav class="crumb"><a href="#/">'+(ar()?"الرئيسة":"Home")+'</a><span aria-hidden="true">/</span><span aria-current="page">'+l.title+'</span></nav></div><div class="tool-page-card"><h2>'+l.title+"</h2>"+body+'<p id="acMsg" aria-live="polite">'+esc(msg||"")+"</p></div>";
+ bind(acct);
+}
+function say(t){const m=$("#acMsg");if(m)m.textContent=t}
+async function pinGate(acct,pin){
+ if(!pinOk(pin)){say(L().pinRule);return false}
+ const r=await checkPin(acct,pin);
+ if(!r.ok){say(r.wait?L().wait+" "+r.wait+" "+L().sec:L().badPin);return false}
+ return true;
+}
+function bind(acct){
+ const gen=$("#acGen");
+ if(gen)gen.addEventListener("click",async()=>{
+  pendingPhrase=await makePhrase();phraseShown=false;
+  const box=$("#acPhraseBox");
+  box.innerHTML=phraseHtml(pendingPhrase,false)+'<div class="ex-actions"><button type="button" class="secondary" id="acShow">'+L().show+"</button></div>";
+  $("#acShow").addEventListener("click",()=>{
+   if(!phraseShown&&!window.confirm(L().revealAsk))return;
+   phraseShown=!phraseShown;
+   box.innerHTML=phraseHtml(pendingPhrase,phraseShown)+'<div class="ex-actions"><button type="button" class="secondary" id="acShow">'+(phraseShown?L().hide:L().show)+"</button></div>";
+   bind(acct);
+  });
+ });
+ const create=$("#acCreate");
+ if(create)create.addEventListener("click",async()=>{
+  const pin=$("#acPin").value,pin2=$("#acPin2").value;
+  if(!pendingPhrase){say(L().gen);return}
+  if(!pinOk(pin)){say(L().pinRule);return}
+  if(pin!==pin2){say(L().mismatch);return}
+  if(!$("#acSaved").checked){say(L().needSaved);return}
+  const a=await buildAccount($("#acName").value.trim(),pendingPhrase,pin);
+  store(a);pendingPhrase="";phraseShown=false;setSession(a);render(L().created);
+ });
+ const restore=$("#acRestore");
+ if(restore)restore.addEventListener("click",async()=>{
+  const phrase=$("#acRestorePhrase").value.trim().toLowerCase().split(/\s+/).join(" ");
+  const pin=$("#acRestorePin").value;
+  if(!pinOk(pin)){say(L().pinRule);return}
+  if(!(await validPhrase(phrase))){say(L().badPhrase);return}
+  const a=await buildAccount("",phrase,pin);store(a);setSession(a);render(L().imported);
+ });
+ const imp=$("#acImport");
+ if(imp)imp.addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f||f.size>65536)return;
+  try{const d=JSON.parse(await f.text());
+   if(!d||d.kind!=="exus-account-backup"||!d.account||d.account.v!==1)throw 0;
+   const a=d.account;
+   for(const k of ["id","salt","pinHash","wrapSalt","iv","cipher"])if(typeof a[k]!=="string"||a[k].length>512)throw 0;
+   a.name=String(a.name||"").slice(0,60);a.fails=0;a.lockUntil=0;store(a);session=null;render(L().imported);
+  }catch(err){say(L().badPhrase)}
+ });
+ const unlock=$("#acUnlock");
+ if(unlock)unlock.addEventListener("click",async()=>{
+  if(await pinGate(acct,$("#acUnlockPin").value)){setSession(acct);render()}
+ });
+ const lock=$("#acLock");
+ if(lock)lock.addEventListener("click",()=>{session=null;clearTimeout(revealTimer);render()});
+ const reveal=$("#acReveal");
+ if(reveal)reveal.addEventListener("click",async()=>{
+  if(!window.confirm(L().revealAsk))return;
+  const pin=$("#acRevealPin").value;
+  if(!(await pinGate(acct,pin)))return;
+  try{const phrase=await unwrap(acct,pin);
+   $("#acRevealBox").innerHTML=phraseHtml(phrase,true);
+   clearTimeout(revealTimer);revealTimer=setTimeout(()=>{const b=$("#acRevealBox");if(b)b.innerHTML=""},30000);
+  }catch(e){say(L().badPin)}
+ });
+ const change=$("#acChange");
+ if(change)change.addEventListener("click",async()=>{
+  const oldPin=$("#acOldPin").value,newPin=$("#acNewPin").value;
+  if(!pinOk(newPin)){say(L().pinRule);return}
+  if(!(await pinGate(acct,oldPin)))return;
+  try{const phrase=await unwrap(acct,oldPin);
+   const a=await buildAccount(acct.name,phrase,newPin);a.created=acct.created;store(a);setSession(a);render(L().changed);
+  }catch(e){say(L().badPin)}
+ });
+ const exp=$("#acExport");
+ if(exp)exp.addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify({app:"EXUS-NET",kind:"exus-account-backup",version:1,exported:new Date().toISOString(),account:acct},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="exus-net-account-backup.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ });
+ const del=$("#acDelete");
+ if(del)del.addEventListener("click",async()=>{
+  if(!window.confirm(L().delAsk))return;
+  if(!(await pinGate(acct,$("#acDelPin").value)))return;
+  localStorage.removeItem(KEY);session=null;render(L().deleted);
+ });
+}
+function route(){
+ if(location.hash.replace(/^#\/?/,"")==="account"){
+  $$(".page").forEach(p=>p.hidden=p!==page);
+  $$(".sidebar [data-route]").forEach(a=>{if(a.dataset.route==="account")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.title=L().title+" · NEXUS-NET";scrollTo(0,0);
+ }
+}
+const sidebar=$(".sidebar");
+if(sidebar&&!sidebar.querySelector('[data-route="account"]')){
+ const a=document.createElement("a");a.className="side-link";a.href="#/account";a.dataset.route="account";
+ a.innerHTML='<span aria-hidden="true">●</span><span data-acct-link></span>';
+ const trust=sidebar.querySelector("[data-trust-group]");sidebar.insertBefore(a,trust||null);
+}
+function labels(){$$("[data-acct-link]").forEach(el=>el.textContent=L().title)}
+
+function ensureInfo(){
+ const add=(key,html)=>{const pg=document.querySelector('[data-page="'+key+'"] .tool-page-card');if(!pg)return;
+  let box=pg.querySelector("[data-acct-info]");if(!box){box=document.createElement("div");box.dataset.acctInfo="1";pg.appendChild(box)}
+  const lang=ar()?"ar":"en";if(box.dataset.lang!==lang){box.dataset.lang=lang;box.innerHTML=html}};
+ const l=L();
+ add("guide","<h3>"+l.title+"</h3><p>"+l.honest+' <a href="#/account">'+l.title+"</a></p>");
+ add("faq","<details><summary>"+(ar()?"ما حسابي في هذا الجهاز؟":"What is my account on this device?")+"</summary><p>"+l.honest+" "+l.weak+"</p></details>");
+ add("privacy","<h3>"+l.title+"</h3><p>"+l.honest+" "+l.backupNote+"</p>");
+ add("status","<h3>"+l.title+"</h3><p>"+(ar()?"حساب محلي بعبارة 12 كلمة ورمز 6 أرقام، بلا خادم ولا مزامنة.":"Local account with 12 words and a 6-digit PIN, no server and no sync.")+' <a href="#/account">'+l.title+"</a></p>");
+}
+setInterval(ensureInfo,1500);ensureInfo();
+labels();render();route();
+addEventListener("hashchange",()=>setTimeout(route,0));
+const lang=$("#lang");if(lang)lang.addEventListener("click",()=>setTimeout(()=>{labels();render();route()},150));
+document.addEventListener("visibilitychange",()=>{if(document.hidden){session=null;pendingPhrase="";phraseShown=false;render()}});
+window.__exusAccount={words:WORDS.length};
 })();
 </script>
 </body>

@@ -1,7 +1,7 @@
-/* NEXUS-NET service worker 3.9.0: offline for local tools after first load.
+/* NEXUS-NET service worker 4.0.0: offline for local tools after first load.
    Same-origin GET only. External requests (disclosed tool sends, map tiles,
    heavy-engine downloads) are never intercepted or cached here. */
-const CACHE = "nexus-net-3.9.0";
+const CACHE = "nexus-net-4.0.0";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./og-image.svg", "./icon-maskable.svg", "./vendor/dexie/dexie.min.js?v=3.8.0", "./vendor/minisearch/minisearch.min.js?v=3.8.0"];
 
 self.addEventListener("install", (event) => {
@@ -26,7 +26,15 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; /* disclosed external sends pass through untouched */
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/version.json")) return; /* update checks always hit network */ /* disclosed external sends pass through untouched */
+  if (req.mode === "navigate") {
+    event.respondWith(fetch(req).then((res) => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("./index.html", copy)); }
+      return res;
+    }).catch(() => caches.match("./index.html")));
+    return;
+  }
   event.respondWith(
     caches.match(req, { ignoreSearch: false }).then((hit) => {
       const network = fetch(req).then((res) => {
