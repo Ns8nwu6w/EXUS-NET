@@ -14,9 +14,9 @@ def _slugs():
     return re.findall(r'\n \["([^"]+)",', tools)
 
 def test_version_bumped():
-    assert "Version 4.3.0" in INDEX
-    assert "nexus-net-4.3.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
-    assert json.loads((ROOT / "version.json").read_text()) == {"version": "4.3.0", "updated": "2027-01-01"}
+    assert "Version 4.4.0" in INDEX
+    assert "nexus-net-4.4.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert json.loads((ROOT / "version.json").read_text()) == {"version": "4.4.0", "updated": "2027-01-01"}
 
 def test_three_free_fifty_nine_coin_tools():
     slugs, free = _slugs(), _list("FREE")

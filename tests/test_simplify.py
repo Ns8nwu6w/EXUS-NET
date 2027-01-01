@@ -10,8 +10,8 @@ LAYER = INDEX.split("3.2.0 simplification layer")[1]
 
 
 def test_version_320():
-    assert "Version 4.3.0" in INDEX
-    assert "nexus-net-4.3.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 4.4.0" in INDEX
+    assert "nexus-net-4.4.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
 
 
 def test_collapsible_merged_categories():

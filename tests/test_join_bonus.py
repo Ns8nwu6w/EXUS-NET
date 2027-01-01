@@ -23,6 +23,6 @@ def test_join_bonus_once_only():
 
 
 def test_join_bonus_docs_and_version():
-    assert "joinFaqQ" in INDEX and "4.3.0" in INDEX
+    assert "joinFaqQ" in INDEX and "4.4.0" in INDEX
     assert "4.1.0 — Join the channel" in README
-    assert '"version":"4.3.0"' in (ROOT / "version.json").read_text(encoding="utf-8")
+    assert '"version":"4.4.0"' in (ROOT / "version.json").read_text(encoding="utf-8")

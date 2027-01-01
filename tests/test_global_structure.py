@@ -7,10 +7,10 @@ INDEX = (ROOT / "index.html").read_text(encoding="utf-8")
 
 
 def test_version():
-    assert "Version 4.3.0" in INDEX
-    assert "nexus-net-4.3.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 4.4.0" in INDEX
+    assert "nexus-net-4.4.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
     assert json.loads((ROOT / "version.json").read_text()) == {
-        "version": "4.3.0", "updated": "2027-01-01"}
+        "version": "4.4.0", "updated": "2027-01-01"}
 
 
 def test_quick_actions_and_search():

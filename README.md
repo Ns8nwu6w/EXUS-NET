@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 4.3.0.
+بفحصها. الإصدار 4.4.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 4.3.0.
+private networks. Version 4.4.0.
 
 ## Live web version / نسخة الويب
 
@@ -569,7 +569,8 @@ https://discord.gg/3avdDAAmg5
 أو 0.99 دولار، أسبوع 5 ريالات أو 1.99 دولار، شهر 10 ريالات أو 3.99
 دولار، 3 أشهر 25 ريالًا أو 9.99 دولار، سنة 79 ريالًا أو 29.99 دولار.
 تتفق مع الإدارة قبل إرسال الهدية الرسمية في Discord إلى راقي، وبعد
-تحققها يدويًا من وصولها تعطيك رمز تفعيل تدخله في المتجر فتنفتح كل
+تحققها يدويًا من وصولها تصنع لك رمز تفعيل فريدًا موقّعًا مرتبطًا بمعرف
+حسابك المحلي وبباقتك وحده، تدخله في المتجر مع معرف حسابك فتنفتح كل
 الأدوات في جهازك لمدة الباقة مع تاريخ انتهاء وعدّاد محليين. لا دفع
 تلقائي ولا تحقق تلقائي في الموقع. الهدية لا تُسترد بعد قبولها
 وتفعيلها إلا بحسب قواعد Discord، ولا ترسل كلمة مرور أو توكن أبدًا.
@@ -588,7 +589,8 @@ Five official-gift packages open every tool for a set time: 1 day
 3 SAR/0.99 USD, 1 week 5/1.99, 1 month 10/3.99, 3 months 25/9.99,
 1 year 79/29.99. Agree with the team before sending the official
 Discord gift to راقي; after manual checking they give you an
-activation code for the shop, opening every tool on your device for
+unique signed activation code bound to your local account ID and
+package alone for the shop, opening every tool on your device for
 the package length with a local expiry date and countdown. No
 automatic payment or checking. A gift is not refundable after
 acceptance and activation except under Discord's own rules, and never
@@ -599,6 +601,12 @@ real payment protection, because static-site code is visible. Each
 tool's terms and consent still apply after unlocking.
 
 ## Changelog
+
+- 4.4.0 — Old shared activation codes cancelled for good. Each buyer
+  gets a unique signed code bound to their local account ID and package
+  alone; the site verifies with the public key only, so codes cannot be
+  forged and a published code does not work for anyone else. Activation
+  asks for account ID and code together.
 
 - 4.3.0 — Harder coins, 95% locked (3 free, 59 locked at
   500/1500/3000, everything 25000; 50 starting, 10 daily, at most 50

@@ -26,5 +26,5 @@ def test_disclosure_and_consent_gate():
 def test_honest_fallback_and_version():
     assert "فشلت الخدمتان معًا، ولم تُختلق نتيجة" in INDEX
     assert "فشلت خدمة واحدة، وتظهر نتيجة الأخرى بصدق" in INDEX
-    assert "Version 4.3.0" in INDEX
-    assert "nexus-net-4.3.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "Version 4.4.0" in INDEX
+    assert "nexus-net-4.4.0" in (ROOT / "sw.js").read_text(encoding="utf-8")
