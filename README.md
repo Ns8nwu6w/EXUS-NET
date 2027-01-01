@@ -1,10 +1,10 @@
 # NEXUS-NET
 
 أداة اكتشاف وتشخيص ودفاع للشبكات الخاصة التي تملكها أو لديك تصريح صريح
-بفحصها. الإصدار 4.0.0.
+بفحصها. الإصدار 4.1.0.
 
 A network discovery, diagnostics, and defensive-audit toolkit for authorized
-private networks. Version 4.0.0.
+private networks. Version 4.1.0.
 
 ## Live web version / نسخة الويب
 
@@ -595,6 +595,11 @@ tool's terms and consent still apply after unlocking.
 
 ## Changelog
 
+- 4.1.0 — Join the channel and get a thousand coins: Discord join button
+  plus a one-time local claim of 1000 EXUS coins per device in the shop
+  and on the home page. The static site cannot verify Discord membership
+  automatically, so claiming is local and on trust, with a local marker
+  preventing repeats.
 - 4.0.0 — Local account on this device (`#/account`): account ID and a
   hidden BIP39-style 12-word recovery phrase (128-bit entropy + checksum)
   revealed only after tap, confirmation and PIN, auto-hidden after 30s;
